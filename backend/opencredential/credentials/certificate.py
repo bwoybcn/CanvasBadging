@@ -34,6 +34,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+from opencredential.brand import PRODUCT_NAME
+
 FONT_DIR = Path(__file__).parent / "fonts"
 REGULAR_FILE = FONT_DIR / "LiberationSans-Regular.ttf"
 BOLD_FILE = FONT_DIR / "LiberationSans-Bold.ttf"
@@ -265,7 +267,7 @@ def render(cert: Certificate) -> bytes:
     c.setTitle(f"Badge certificate: {cert.badge_name}")
     c.setAuthor(cert.issuer_name)
     c.setSubject(f"Certificate for the badge {cert.badge_name}, issued by {cert.issuer_name}")
-    c.setCreator("OpenCredential")
+    c.setCreator(PRODUCT_NAME)
 
     # Frame: a strong outer line and a fine inner one.
     c.setStrokeColor(RULE)
@@ -288,6 +290,8 @@ def render(cert: Certificate) -> bytes:
     c.setFillColor(MUTED)
     c.setFont(REGULAR, 11)
     c.drawRightString(right, top, "Badge certificate")
+    c.setFont(REGULAR, 9)
+    c.drawRightString(right, top - 14, PRODUCT_NAME)
     header_bottom = min(y, top - 22) - 2
     c.setStrokeColor(HAIRLINE)
     c.setLineWidth(0.75)

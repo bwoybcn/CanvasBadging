@@ -2,7 +2,7 @@
   "name": "@opencredential/signer",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenCredential signer: the only process that handles issuer private keys (ADR-0003)",
+  "description": "Liverpool Advantage Badging signer: the only process that handles issuer private keys (ADR-0003)",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {

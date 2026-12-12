@@ -1,6 +1,6 @@
 # Security guide
 
-This guide is for people who run OpenCredential. It explains what the application protects on
+This guide is for people who run Liverpool Advantage Badging. It explains what the application protects on
 its own, what the operator must set up, and the review to complete before going live. The
 design reasoning is in the [threat model](threat-model.md). The reporting policy is in
 [SECURITY.md](../../SECURITY.md).

@@ -30,6 +30,7 @@ from opencredential.api.routes import (
     lti,
     session,
 )
+from opencredential.brand import PRODUCT_NAME
 from opencredential.logging import configure_logging, get_logger
 from opencredential.public import routes as public_routes
 from opencredential.public import share as share_routes
@@ -50,7 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
 
     app = FastAPI(
-        title="OpenCredential API",
+        title=f"{PRODUCT_NAME} API",
         version=__version__,
         license_info={"name": "AGPL-3.0-or-later", "identifier": "AGPL-3.0-or-later"},
         lifespan=lifespan,

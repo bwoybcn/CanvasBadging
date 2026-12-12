@@ -2481,7 +2481,7 @@ describe("what a person may see", () => {
       },
     });
     renderAt("/help");
-    const nav = await screen.findByRole("navigation", { name: "OpenCredential" });
+    const nav = await screen.findByRole("navigation", { name: "Liverpool Advantage Badging" });
     expect(await within(nav).findByText("My badges")).toBeInTheDocument();
     expect(within(nav).queryByText("Award badges")).toBeNull();
     expect(within(nav).queryByText("Administration")).toBeNull();

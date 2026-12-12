@@ -1,6 +1,6 @@
-# Contributing to OpenCredential
+# Contributing to Liverpool Advantage Badging
 
-Thank you for helping. OpenCredential is licensed AGPL-3.0-or-later; by contributing you agree
+Thank you for helping. Liverpool Advantage Badging is licensed AGPL-3.0-or-later; by contributing you agree
 your contribution is licensed the same way.
 
 ## Ground rules (from the specification)
@@ -57,6 +57,13 @@ vocabulary. Code, the API, the database and the technical documents keep the sta
 | **student** | learner, recipient, holder | "Holder" is fine on the public pages, where the reader is a third party |
 | **credential file** | credential, JSON | Only the signed file a student downloads, or that someone uploads to check |
 | **award** | issue (as a verb for people) | Staff award a badge; the system issues it |
+
+The product is called **Liverpool Advantage Badging** (`PRODUCT_NAME` in
+`backend/opencredential/brand.py` and `frontend/src/brand.ts`; use the constant, never type the
+name). It was called OpenCredential until December 2026; that name stays only in code, package
+names and the repository. Describe what the product is for as achievement **beyond regular
+study**: volunteering, co-curricular activity, skills and employability. Course and grade awards
+are still features, but they are not the headline.
 
 The item in the Canvas course menu is **Badges** (`DEFAULT_LABEL` in
 `backend/opencredential/lti/config.py`), and messages that send someone back there quote it.

@@ -1,6 +1,6 @@
 # Wallet import: tested routes and limits (spec §9.1-9.2)
 
-OpenCredential issues standard **Open Badges 3.0 / W3C Verifiable Credentials 2.0** credentials
+Liverpool Advantage Badging issues standard **Open Badges 3.0 / W3C Verifiable Credentials 2.0** credentials
 (`eddsa-rdfc-2022` Data Integrity proofs, Bitstring Status List). There is no proprietary format.
 A wallet or host that accepts OB 3.0 files can take them directly.
 

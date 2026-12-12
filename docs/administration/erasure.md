@@ -19,7 +19,7 @@ from Canvas is refused too. Public verification does not need a session and keep
 ## Erasure while the person is still enrolled in Canvas
 
 Canvas still lists an enrolled person in its class lists, and they can still choose **Badges**
-in a course menu. OpenCredential does not create them again. When their data is erased it keeps
+in a course menu. Liverpool Advantage Badging does not create them again. When their data is erased it keeps
 a marker for each of their Canvas identifiers (the LTI subject, the Canvas user id and the
 student ID number). A marker is a keyed one-way fingerprint (HMAC-SHA256, keyed from
 `OC_TOKEN_ENCRYPTION_KEY`); the identifier itself is deleted and cannot be read back from it.
@@ -53,7 +53,7 @@ downloaded, or one held in a wallet, still verifies.
 
 ## Why erasure does not revoke
 
-An issued credential is a signed statement the learner holds independently of OpenCredential
+An issued credential is a signed statement the learner holds independently of Liverpool Advantage Badging
 (spec §7.7, §9.5). Revoking it on erasure would take something away from the person asking for
 their data to be removed, and would tell every verifier that the achievement is no longer
 vouched for, which is not true. If the person also wants the credential revoked, that is a
@@ -63,7 +63,7 @@ separate, explicit request.
 
 * **The credential record and its signed JSON.** They are immutable (database trigger, spec
   §12.3) so the institution can always answer for what it signed and revoke it later if needed.
-  OpenCredential credentials contain **no name** by default; the recipient is a salted SHA-256
+  Liverpool Advantage Badging credentials contain **no name** by default; the recipient is a salted SHA-256
   hash of the email address (ADR-0007), which cannot be reversed without the email.
 * **The award decision** (who decided, when, on what basis), needed to justify the credential.
 * **The revocation status and status list.** Public verification infrastructure must keep
@@ -74,7 +74,7 @@ separate, explicit request.
   Canvas identifiers, kept so that the erasure holds while they are still enrolled.
 
 After erasure, records show the learner as "Erased learner"; a verifier who holds the learner's
-copy can still verify it, but OpenCredential can no longer link it to a named person.
+copy can still verify it, but Liverpool Advantage Badging can no longer link it to a named person.
 
 ## Legal basis note
 

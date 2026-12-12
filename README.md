@@ -1,15 +1,22 @@
-# OpenCredential (CanvasBadging)
+# Liverpool Advantage Badging (CanvasBadging)
 
-Open-source micro-credentialling and digital badging for Canvas LMS. OpenCredential launches
-inside Canvas over LTI 1.3, lets staff define badges with clear criteria, evaluates award rules
-against real Canvas data, and issues signed [Open Badges 3.0](https://www.imsglobal.org/spec/ob/v3p0/)
-verifiable credentials that learners own and can share.
+Digital badges for what students achieve beyond their regular studies: volunteering,
+co-curricular activity, skills and employability. Liverpool Advantage Badging runs inside Canvas
+over LTI 1.3. Services and schemes such as the Library, Careers and faculty schemes award badges
+from a register of who took part, and course staff can also award badges from real Canvas
+data. Every badge is a signed [Open Badges 3.0](https://www.imsglobal.org/spec/ob/v3p0/)
+credential that the student owns and can share, tagged with the University of Liverpool's
+graduate attributes.
+
+It is being built for the University of Liverpool. It is **not** yet an official University
+service. The software was called OpenCredential until December 2026, and the Python package,
+database and repository keep that internal name (`opencredential`).
 
 Licence: [AGPL-3.0-or-later](LICENSE). Documentation: CC BY-SA 4.0.
 
 ## Status
 
-OpenCredential works end to end and is tested on every change, but it has **not yet been used
+Liverpool Advantage Badging works end to end and is tested on every change, but it has **not yet been used
 with real students**. It is at version 0.1.0 with no published release.
 
 What works today:
@@ -19,13 +26,15 @@ What works today:
   marks.
 - **Creating badges.** A step-by-step wizard with ready-made templates, artwork, review by a
   second person where the institution asks for it, and versions.
-- **Awarding.** Automatically from Canvas data, confirmed by course staff, or by hand for one
-  student or a list of student ID numbers. Badges for activity outside a module (library,
-  volunteering, schemes) are supported.
+- **Beyond regular study.** Badges for volunteering, co-curricular activity, skills and
+  employability, run by services and schemes (Library, Careers, faculties) from a Canvas course
+  set up for each provider, and awarded from a register of student ID numbers or emails.
+- **Awarding.** By hand for one student or a list, confirmed by staff, or automatically from
+  Canvas data (modules, assignments and released marks) where a badge follows a module.
 - **Genuine Open Badges 3.0.** Every award is a signed verifiable credential
   (`eddsa-rdfc-2022`) that can be revoked. On every change, 1EdTech's own validator and the
   Digital Credentials Consortium verifier check the badges the product issues
-  ([conformance report](docs/reports/conformance.md)). OpenCredential is **not 1EdTech
+  ([conformance report](docs/reports/conformance.md)). Liverpool Advantage Badging is **not 1EdTech
   certified**.
 - **For students.** Progress towards each badge, badges private until the student shares
   them, a public page anyone can check, a download of the credential, a badge image, a

@@ -1,6 +1,6 @@
 # Administration guide
 
-How an institution governs its credential scheme in OpenCredential (spec §2.3, §2.4, §10,
+How an institution governs its credential scheme in Liverpool Advantage Badging (spec §2.3, §2.4, §10,
 §12.5; Phase 7). Everything below is done in the **Administration** area of the app
 (`/app/admin`) or through the `/api/v1/admin/...` API; nothing requires editing the database.
 
@@ -27,7 +27,7 @@ the current state, so a step is ticked when the thing itself is true, in any ord
 
 | Step | Ticked when | Where |
 | --- | --- | --- |
-| Canvas is connected | A registered Canvas is active and the tool may read it | The service operator: [Connecting OpenCredential to Canvas](../integrations/canvas.md), step 6 |
+| Canvas is connected | A registered Canvas is active and the tool may read it | The service operator: [Connecting Liverpool Advantage Badging to Canvas](../integrations/canvas.md), step 6 |
 | The public address for checking badges is set | The verification domain is set | The service operator: section 1 below |
 | A faculty, department or service may issue badges | At least one area, and every area above it, has **May issue badges** | **Faculties and departments** |
 | An issuer has been created | Any issuer exists | **Issuers** |
@@ -45,7 +45,7 @@ the setup checklist**; it unticks a step again if, say, the only issuer is suspe
 A Canvas account administrator gets no role here from Canvas. When one opens **Badges**, the
 home page says so and names the institution administrators who can grant them a role under
 **Staff roles**; before there are any, it says that the service operator makes the first one
-(`oc admin grant`, [Connecting OpenCredential to Canvas](../integrations/canvas.md), step 6).
+(`oc admin grant`, [Connecting Liverpool Advantage Badging to Canvas](../integrations/canvas.md), step 6).
 
 The administration menu follows the same order: **Faculties and departments**, **Courses**,
 **Staff roles**, **Issuers**, then the rules (**Approval and awarding policy**, **Colleague
@@ -126,7 +126,7 @@ step of the create wizard to use one of the ready-made templates.
 Students join through a self-enrolment link or an SIS feed.
 
 Many staff often share such a course. Switch on **Badge teams** (course home page in
-OpenCredential) so each badge is edited and awarded only by its owner, the colleagues they add
+Liverpool Advantage Badging) so each badge is edited and awarded only by its owner, the colleagues they add
 on the badge's **Team** tab ("edit and award" or "award only") and administrators over the
 course. Other staff in the course can still see every badge. Any lecturer in the course can
 switch badge teams on (after a confirmation that explains colleagues lose access); only an
@@ -220,7 +220,7 @@ student** tab); with the second-approval policy on, a different member of staff 
 on the **Waiting to confirm** tab, one at a time.
 
 The **A list of students** tab handles evidence kept outside Canvas (volunteering hours, workshop
-registers). Staff paste student ID numbers or university emails; OpenCredential shows who
+registers). Staff paste student ID numbers or university emails; Liverpool Advantage Badging shows who
 matches a student in the badge's course, who already has the badge and which entries match no
 student in the course, then makes one manual award per student with the same
 justification. Second approval applies as for single awards. The audit log records one

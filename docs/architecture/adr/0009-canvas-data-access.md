@@ -1,4 +1,4 @@
-# ADR-0009: How OpenCredential reads Canvas data
+# ADR-0009: How Liverpool Advantage Badging reads Canvas data
 
 Date: 2026-11-13 · Status: Accepted
 

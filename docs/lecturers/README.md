@@ -1,20 +1,27 @@
 # Creating and awarding badges (lecturer guide)
 
-This guide is for lecturers, teaching assistants and course designers. You need no technical
-knowledge. Everything happens inside your Canvas course.
+This guide is for lecturers, teaching assistants, course designers and the staff who run
+services and schemes. You need no technical knowledge. Everything happens inside a Canvas course.
+
+Liverpool Advantage Badging recognises what students achieve beyond their regular studies:
+volunteering, co-curricular activity, skills and employability. A service or scheme, such as
+the Library, Careers or a faculty's mentoring scheme, usually runs its badges from a Canvas
+course set up for the purpose, and awards them from a register of who took part (see
+[Award badges](#award-badges)). Badges can also follow activity in a module, read from Canvas,
+where a module develops something worth recognising beyond its mark.
 
 ## Before you start
 
 1. In your Canvas course, choose **Badges** in the course menu. If you cannot see it,
    turn it on under **Settings → Navigation**, or ask your Canvas administrator.
 2. The first time, you may see **Switch on badges for this course**. Choose it.
-   OpenCredential then reads your students' progress from Canvas straight away, and again every
+   Liverpool Advantage Badging then reads your students' progress from Canvas straight away, and again every
    30 minutes. You can switch it off later. Badges already issued are not affected.
 3. Your department needs an **issuer** (the body whose name appears on the badge, for example
    "Academic Skills Centre") that has been delegated to your course. If the wizard says there is
    none, ask your department administrator.
 
-OpenCredential only reads Canvas. It never changes marks, submissions or modules.
+Liverpool Advantage Badging only reads Canvas. It never changes marks, submissions or modules.
 
 ## Create a badge
 
@@ -152,7 +159,7 @@ add it to LinkedIn. See the [student guide](../students/README.md).
 ## Shared courses: badge teams
 
 In a course that many staff share, such as a library or CPD course, switch on **Badge teams**
-from the course home page in OpenCredential. Each badge is then edited and awarded only by its
+from the course home page in Liverpool Advantage Badging. Each badge is then edited and awarded only by its
 owner and the colleagues they add on the badge's **Team** tab, either "edit and award" or
 "award only". Other staff can still see the badge. Ask an administrator if badge teams need
 switching off again. To pass a badge on, for example when you leave, use **Hand this badge to a

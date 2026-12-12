@@ -73,6 +73,7 @@ def test_certificate_is_one_landscape_a4_page_with_the_facts() -> None:
         "Does not expire",
         "urn:uuid:3f0c2d3e-7a54-4b5e-9a1e-2f6b8f1c9d10",
         "Scan to check this badge",
+        "Liverpool Advantage Badging",
         PUBLIC,
         "Produced on 15 November 2026",
         "This certificate is a copy for printing",

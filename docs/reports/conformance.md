@@ -1,9 +1,9 @@
 # Open Badges 3.0 conformance report (spec §19.4, RTM R-0.2, R-19.4, C-OB3-01)
 
-**OpenCredential is not 1EdTech certified.** Certification needs 1EdTech membership and a
+**Liverpool Advantage Badging is not 1EdTech certified.** Certification needs 1EdTech membership and a
 submission to 1EdTech (Conformance and Certification Guide), and that has not been done. This
 report records what we tested with 1EdTech's own validator and other independent tools, so that
-an institution can decide whether to apply. Nothing in OpenCredential's interface or
+an institution can decide whether to apply. Nothing in Liverpool Advantage Badging's interface or
 documentation may claim certification unless it is granted.
 
 ## What was tested
@@ -16,7 +16,7 @@ is in [tests/conformance/README.md](../../tests/conformance/README.md). In short
    after a copy has been downloaded.
 3. Every demo learner signs in and downloads their credentials from the student export endpoint,
    and also fetches them from the public share URL, as a wallet would.
-4. Two verifiers that OpenCredential's developers did not write check every file.
+4. Two verifiers that Liverpool Advantage Badging's developers did not write check every file.
 
 ## Results (CI run 43, 13 November 2026, commit `f25d01a`)
 
@@ -60,5 +60,5 @@ can re-check them, for example with 1EdTech's web validator.
 2. Put the production verification domain and `did:web` issuer in place.
 3. Issue a credential to `conformance@imsglobal.org` as the guide describes, and record the
    recipient retrieving it.
-4. Submit the results to 1EdTech. Only after certification is granted may OpenCredential be
+4. Submit the results to 1EdTech. Only after certification is granted may Liverpool Advantage Badging be
    described as certified.

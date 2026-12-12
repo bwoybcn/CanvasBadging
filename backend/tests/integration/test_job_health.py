@@ -105,8 +105,8 @@ def test_alert_task_reports_new_failures_once_and_reminds_daily(clean_jobs, monk
     (url, message, fmt) = sent.pop()
     assert url == "https://chat.example/hooks/abc" and fmt == "text"
     assert message == (
-        "OpenCredential (https://badges.example.ac.uk): 3 background jobs failed in the last "
-        "10 minutes (health_test_issue x2, health_test_sync x1). In total, 3 background jobs "
+        "Liverpool Advantage Badging (https://badges.example.ac.uk): 3 background jobs failed "
+        "in the last 10 minutes (health_test_issue x2, health_test_sync x1). In total, 3 background jobs "
         "waiting for an administrator: open Badges in Canvas, then Administration, "
         "Reconciliation."
     )

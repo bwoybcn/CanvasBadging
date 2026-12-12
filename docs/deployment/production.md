@@ -1,6 +1,6 @@
 # Production installation guide (spec §18.4)
 
-This guide installs OpenCredential for one institution, or for several on one installation,
+This guide installs Liverpool Advantage Badging for one institution, or for several on one installation,
 next to a Canvas LMS. It covers the thirteen topics in spec §18.4. Read the
 [security guide](../security/security-guide.md) alongside it, and complete its
 pre-production review before go-live.
@@ -48,7 +48,7 @@ certificate for that name.
 5. **Check it.** `https://<host>/readyz` answers `{"status":"ok", …}`, `https://<host>/healthz/jobs`
    answers `ok` once the worker has started, and `POST https://<host>/dev/login` answers 404.
 6. **Carry on with** section 2 (register the tool in Canvas and make the first
-   administrator), section 3 (what OpenCredential may read from Canvas), section 6 (the
+   administrator), section 3 (what Liverpool Advantage Badging may read from Canvas), section 6 (the
    institution's signing key), section 7 (backups), section 9 (monitoring: point your
    monitoring tool at `/healthz/jobs`, and set `OC_ALERT_WEBHOOK_URL`) and the
    [pre-production review](../security/security-guide.md).
@@ -112,7 +112,7 @@ with `oc admin grant`. If you ever move the tool to a new host, see
 
 ## 3. OAuth permissions
 
-OpenCredential reads Canvas through an API developer key with **only** the read scopes listed in
+Liverpool Advantage Badging reads Canvas through an API developer key with **only** the read scopes listed in
 [canvas.md, step 3](../integrations/canvas.md#3-create-the-api-developer-key). It never writes to
 Canvas. An integration account authorises it once (step 4 and step 6). Tokens are stored
 encrypted under `OC_TOKEN_ENCRYPTION_KEY`, refreshed on the server, and never sent to a browser.
@@ -227,7 +227,7 @@ Everything a third party needs is public, has no authentication, and is served b
 | `/status/<issuer>/<list id>` | Signed Bitstring Status Lists (revocation) |
 
 Credentials stay verifiable as long as the DID documents and status lists are served from the
-verification domain. If OpenCredential is ever shut down or replaced, follow
+verification domain. If Liverpool Advantage Badging is ever shut down or replaced, follow
 [../administration/preserving-verification.md](../administration/preserving-verification.md).
 
 ## 12. Data export
@@ -251,4 +251,4 @@ See the incident table in
 For about 30,000 learners: two `api` replicas (1 vCPU, 1 GB each) or one with `OC_API_WORKERS=4`
 (the kit's default), one `worker` (1 vCPU, 1 GB),
 one `signer` (0.5 vCPU, 256 MB), and PostgreSQL with 2 vCPU, 4 GB and 50 GB of storage. Canvas's
-API rate limit, not OpenCredential, is usually what limits how fast it can sync.
+API rate limit, not Liverpool Advantage Badging, is usually what limits how fast it can sync.

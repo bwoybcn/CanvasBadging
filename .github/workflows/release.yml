@@ -100,5 +100,5 @@ jobs:
             echo "Install or upgrade with \`docker/compose.production.yaml\` and \`OC_VERSION=$VERSION\`:"
             echo "see docs/deployment/production.md."
           } > "$RUNNER_TEMP/release.md"
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "OpenCredential $VERSION" \
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Liverpool Advantage Badging $VERSION" \
             --notes-file "$RUNNER_TEMP/release.md"

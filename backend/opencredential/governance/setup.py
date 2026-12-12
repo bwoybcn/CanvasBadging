@@ -18,6 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from opencredential.authz import policy as authz
+from opencredential.brand import PRODUCT_NAME
 from opencredential.db.models import (
     CanvasIntegration,
     CanvasToken,
@@ -75,12 +76,12 @@ def _canvas(db: Session) -> dict[str, Any]:
             "Canvas can open this tool, but the tool cannot read "
             f"{_names([i.name for i in integrations])} yet, so progress and class lists stay "
             f"empty. {OPERATOR} They finish it with "
-            'step 6 of the guide "Connecting OpenCredential to Canvas".'
+            f'step 6 of the guide "Connecting {PRODUCT_NAME} to Canvas".'
         )
     else:
         detail = (
             f"No Canvas has been registered. {OPERATOR} They follow the guide "
-            '"Connecting OpenCredential to Canvas".'
+            f'"Connecting {PRODUCT_NAME} to Canvas".'
         )
     return _step("canvas", "Canvas is connected", bool(connected), detail, operator=True)
 

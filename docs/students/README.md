@@ -2,6 +2,10 @@
 
 This is the long version of the in-app page **My badges → How to keep your badges**.
 
+Liverpool Advantage Badging recognises what you achieve beyond your regular studies:
+volunteering, co-curricular activity, skills and employability. Each badge says what you did,
+who confirmed it, and which of the university's graduate attributes it shows.
+
 ## What you get
 
 Each badge you earn comes with a **credential file**: the badge in signed **Open Badges 3.0**

@@ -1,6 +1,6 @@
 # Backup, restore and incident recovery
 
-OpenCredential has two things to keep: the PostgreSQL database and the badge artwork store.
+Liverpool Advantage Badging has two things to keep: the PostgreSQL database and the badge artwork store.
 Everything else (the SPA, the services) is rebuilt from the release. The secrets are kept
 separately (see below).
 
@@ -75,7 +75,7 @@ copy of the database, never against the live one.
 |---|---|
 | Database lost or corrupted | Restore the latest backup (above). Credentials issued since that backup are still valid in learners' hands, because they are signed and their public keys are published, but their records are gone. Learners can still verify them. Re-issue only on request. |
 | Signer host compromised, or `SIGNER_KEK` exposed | Follow [key-compromise.md](../security/key-compromise.md) |
-| Canvas token leaked | Revoke it in Canvas (Admin, Developer Keys, or the user's Approved Integrations), then re-authorise in OpenCredential, Administration, Canvas |
+| Canvas token leaked | Revoke it in Canvas (Admin, Developer Keys, or the user's Approved Integrations), then re-authorise in Liverpool Advantage Badging, Administration, Canvas |
 | Wrong credentials issued (for example, a misconfigured rule) | Fix the badge (a new version), revoke the wrong credentials with reason `issued_in_error`, and re-evaluate the course |
 | Status lists stale (verifiers say "Unable to verify") | Check the worker and signer. Retry the failed jobs from Administration, Failed issuance. The hourly job republishes every list. |
 | Worker down | Nothing is lost. Jobs wait in the queue and run when the worker comes back. Stalled jobs are recovered automatically. |

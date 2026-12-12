@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **Renamed to Liverpool Advantage Badging** (was OpenCredential), and repositioned around what
+  students achieve beyond their regular studies: volunteering, co-curricular activity, skills
+  and employability. The new name appears in the app, the Canvas developer key title and
+  description, the certificate, the public badge pages, the guides, the README and the website.
+  The Canvas course menu item stays **Badges**. The Python package, database, Docker images and
+  repository keep the internal name `opencredential`. An existing Canvas developer key keeps
+  its old title until it is pasted again from `oc lti config`.
+
 ### Added
 - **An explainer website** in `site/`: one static page (no build step, no third-party requests)
   for course staff, students, technology-enhanced learning teams and decision makers. It

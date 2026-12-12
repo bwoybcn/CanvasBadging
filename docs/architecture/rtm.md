@@ -1,6 +1,6 @@
 # Requirements traceability matrix (MVP / MUST)
 
-Source: OpenCredential specification v1.0 (13 Nov 2026). Every requirement the spec marks MVP / MUST, or states with "must" inside an MVP section, has one row. LATER items (§21, §9 "additional direct integrations") are excluded except where the spec asks for an extension point.
+Source: Liverpool Advantage Badging specification v1.0 (13 Nov 2026). Every requirement the spec marks MVP / MUST, or states with "must" inside an MVP section, has one row. LATER items (§21, §9 "additional direct integrations") are excluded except where the spec asks for an extension point.
 
 **How to read this.** *Component* names refer to [architecture.md §2](architecture.md#2-components). *Acceptance test* names the test that proves the row; IDs map to the test plan in [architecture.md §11](architecture.md#11-test-strategy):
 

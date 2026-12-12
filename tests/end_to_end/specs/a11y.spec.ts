@@ -144,7 +144,7 @@ test("keyboard: skip link first, every navigation item reachable, focus visible"
   // Tab order from the top reaches every navigation link, and each shows a focus outline
   await page.goto("/app/admin");
   await page.waitForLoadState("networkidle");
-  const names = await page.getByRole("navigation", { name: "OpenCredential" }).getByRole("link").allInnerTexts();
+  const names = await page.getByRole("navigation", { name: "Liverpool Advantage Badging" }).getByRole("link").allInnerTexts();
   const reached: string[] = [];
   for (let i = 0; i < names.length + 1; i++) {
     await page.keyboard.press("Tab");
@@ -165,9 +165,9 @@ test("screen-reader structure: landmarks, one h1, navigation exposed as links", 
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     await expect(page.getByRole("main")).toHaveCount(1);
-    await expect(page.getByRole("navigation", { name: "OpenCredential" })).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Liverpool Advantage Badging" })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    const nav = page.getByRole("navigation", { name: "OpenCredential" });
+    const nav = page.getByRole("navigation", { name: "Liverpool Advantage Badging" });
     await expect(nav.getByRole("button")).toHaveCount(0);
     expect(await nav.getByRole("link").count()).toBeGreaterThan(1);
     await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);

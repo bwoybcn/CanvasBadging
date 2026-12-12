@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Development helper: registers OpenCredential on a Canvas through Canvas's documented APIs
+# Development helper: registers Liverpool Advantage Badging on a Canvas through Canvas's documented APIs
 # (docs/integrations/canvas.md steps 1-5): LTI 1.3 developer key from /lti/config.json, binding
 # on, account-level install by client id, REST API developer key with enforced scopes, optional
 # course tab enabled, then `oc canvas register`.
@@ -23,7 +23,7 @@ CFG=$(curl -sf "$OC/lti/config.json")
 LTI=$(python3 - "$CFG" <<'EOF'
 import json, sys
 cfg = json.loads(sys.argv[1])
-print(json.dumps({"developer_key": {"name": "OpenCredential (LTI)", "redirect_uris": cfg["target_link_uri"],
+print(json.dumps({"developer_key": {"name": "Liverpool Advantage Badging (LTI)", "redirect_uris": cfg["target_link_uri"],
                                     "scopes": cfg["scopes"]},
                   "tool_configuration": {"settings": cfg}}))
 EOF
@@ -66,7 +66,7 @@ scopes = [
 ]
 import os
 cb = os.environ["OC"] + "/api/v1/canvas/oauth/callback"
-print(json.dumps({"developer_key": {"name": "OpenCredential (API)", "redirect_uri": cb, "redirect_uris": cb,
+print(json.dumps({"developer_key": {"name": "Liverpool Advantage Badging (API)", "redirect_uri": cb, "redirect_uris": cb,
                                     "scopes": scopes, "require_scopes": True}}))
 EOF
 )
@@ -84,7 +84,7 @@ curl -sf "${H[@]}" -X PUT "$C/api/v1/courses/$COURSE/tabs/$TAB" -d '{"hidden":fa
 echo "course tab $TAB enabled"
 fi
 
-# 5. Record in OpenCredential (secret passed by env, never on the command line or in files)
+# 5. Record in Liverpool Advantage Badging (secret passed by env, never on the command line or in files)
 docker compose exec -T -e OC_CANVAS_API_CLIENT_SECRET="$API_SECRET" api \
   oc canvas register --institution "$INST" --create-institution "University of Liverpool (Development)" \
   --base-url "$C" --client-id "$LTI_ID" --deployment-id "$DEP_ID" \

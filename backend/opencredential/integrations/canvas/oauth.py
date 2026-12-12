@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Canvas REST OAuth2 (authorization code) for the API developer key (ADR-0009).
 
-* An institution admin starts the flow from OpenCredential; the browser goes to Canvas, signs in
+* An institution admin starts the flow from the app; the browser goes to Canvas, signs in
   as the designated integration account and approves the scopes.
 * The callback exchanges the code server-side. Access and refresh tokens are sealed with
   :mod:`opencredential.secretbox` and stored in ``canvas_tokens``. They never reach a browser,

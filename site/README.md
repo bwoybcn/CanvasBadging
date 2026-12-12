@@ -1,4 +1,4 @@
-# OpenCredential website
+# Liverpool Advantage Badging website
 
 A single static page that explains the project to course staff, students, technology-enhanced
 learning teams and institutional decision makers. Plain HTML, CSS and a few lines of JavaScript: no build step, no dependencies,

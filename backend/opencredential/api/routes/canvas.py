@@ -19,6 +19,7 @@ from starlette.responses import HTMLResponse
 from opencredential import audit
 from opencredential.api.deps import ActorDep, ClaimsDep, SettingsDep, TenantDb
 from opencredential.api.errors import ApiError
+from opencredential.brand import PRODUCT_NAME
 from opencredential.db.models import CanvasIntegration, CanvasToken, LtiNonceUsed
 from opencredential.db.session import tenant_session
 from opencredential.integrations.base import LmsError
@@ -141,7 +142,7 @@ def oauth_callback(request: Request, settings: SettingsDep) -> HTMLResponse:
         return pages.error(exc.code, "Canvas did not accept the authorisation.", 502, rid)
     return HTMLResponse(
         "<!doctype html><html lang='en-GB'><meta charset='utf-8'><title>Canvas connected</title>"
-        "<body><main><h1>Canvas is connected</h1><p>OpenCredential can now read course "
+        f"<body><main><h1>Canvas is connected</h1><p>{PRODUCT_NAME} can now read course "
         "progress. You can close this window.</p></main></body></html>",
         headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"},
     )

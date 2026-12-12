@@ -1,6 +1,6 @@
 # Standards conformance
 
-Evidence that credentials issued by OpenCredential are valid Open Badges 3.0 credentials, checked
+Evidence that credentials issued by Liverpool Advantage Badging are valid Open Badges 3.0 credentials, checked
 by verifiers that we did not write. Everything below runs in the CI job **Independent OB 3.0
 verifiers** (`.github/workflows/ci.yml`, job `conformance`) on every pull request.
 

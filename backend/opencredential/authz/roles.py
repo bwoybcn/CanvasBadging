@@ -22,7 +22,7 @@ Role = Literal[
     "dept_admin",
     "inst_admin",
 ]
-#: Roles granted in OpenCredential itself. Students come from Canvas enrolments only.
+#: Roles granted in the app itself. Students come from Canvas enrolments only.
 GrantableRole = Literal[
     "lecturer", "course_admin", "issuer_manager", "reviewer", "dept_admin", "inst_admin"
 ]
@@ -54,7 +54,7 @@ DEPT_GRANTABLE: Final[tuple[str, ...]] = (
     "reviewer",
     "dept_admin",
 )
-#: Roles granted in OpenCredential itself, in the order the screens offer them.
+#: Roles granted in the app itself, in the order the screens offer them.
 GRANTABLE: Final[tuple[str, ...]] = (*DEPT_GRANTABLE, "inst_admin")
 
 

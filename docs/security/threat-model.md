@@ -22,7 +22,7 @@ integration or key type is added. The pre-production checklist in
 
 Trust boundaries:
 1. Browser (inside the Canvas iframe) to API, via a bearer session token.
-2. Canvas to OpenCredential, via an LTI 1.3 launch and the REST API.
+2. Canvas to Liverpool Advantage Badging, via an LTI 1.3 launch and the REST API.
 3. API and worker to the signer, on an internal network with a shared secret.
 4. Public internet to the verification pages, status lists and DID documents.
 5. Application role to database, with row-level security per institution.

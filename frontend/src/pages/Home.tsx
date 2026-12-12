@@ -21,6 +21,7 @@ import {
   type Me,
 } from "../api";
 import { useAuth } from "../auth";
+import { PRODUCT_NAME } from "../brand";
 import { AppLink } from "../components/AppLink";
 import { ConfirmButton } from "../components/ConfirmButton";
 import { Nav, roleFlags, useMe } from "../components/Page";
@@ -80,6 +81,11 @@ export function Home() {
           Welcome, {user.display_name ?? "there"}
         </Heading>
         <Text as="p">{user.institution.name}</Text>
+        <Text as="p">
+          {staff
+            ? `${PRODUCT_NAME} recognises what students achieve beyond their regular studies, such as volunteering, co-curricular activity, skills and employability, with badges the students own and can share.`
+            : `${PRODUCT_NAME} recognises what you achieve beyond your regular studies, such as volunteering, co-curricular activity, skills and employability. Your badges are yours, and you choose who sees them.`}
+        </Text>
         {user.canvas_admin_without_access && (
           <CanvasAdminSetup admins={user.institution_admins ?? []} />
         )}

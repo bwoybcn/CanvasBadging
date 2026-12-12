@@ -1,4 +1,4 @@
-# OpenCredential architecture
+# Liverpool Advantage Badging architecture
 
 Status: proposed (W1), 13 Nov 2026. Target first deployment: University of Liverpool, trialled on a local Canvas install before any production Canvas. Decisions are recorded in [`adr/`](adr/); this document is the overview that ties them together. Schema: [data-model.md](data-model.md). API: [api.md](api.md). Requirements: [rtm.md](rtm.md). Standards findings: [../standards/standards-check.md](../standards/standards-check.md).
 
@@ -55,7 +55,7 @@ A **modular monolith** in Python (FastAPI) plus two small satellites: a **worker
 ## 3. LTI 1.3 launch flow
 
 ```text
-Canvas                         OpenCredential api                          Browser
+Canvas                         Liverpool Advantage Badging api                          Browser
   │ 1. POST /lti/login (iss, login_hint, target_link_uri, lti_message_hint, client_id, lti_deployment_id, [lti_storage_target])
   │──────────────────────────────▶│ look up Platform by (iss, client_id); create state + nonce row (5 min TTL)
   │                                │ 2. redirect → Canvas /api/lti/authorize_redirect (scope=openid, response_type=id_token, response_mode=form_post, prompt=none, state, nonce)
