@@ -16,6 +16,13 @@ All notable changes to this project are documented here. The format follows
   its old title until it is pasted again from `oc lti config`.
 
 ### Added
+- **Liverpool Hallmarks** beside graduate attributes (migration 0018). Institution administrators
+  keep the list under Administration, Liverpool Hallmarks; authors tick the hallmarks a badge's
+  activity reflects; issued badges carry them as Open Badges alignments with `targetType`
+  `ext:Hallmark`; the student's and public pages list them. The University of Liverpool pack now
+  adds the three hallmarks of the Liverpool Curriculum Framework (Research-connected teaching,
+  Active learning, Authentic assessment) with draft descriptions, and tags its templates.
+- **Grouping by graduate attribute or Liverpool Hallmark** in My badges and the Badges list.
 - **An explainer website** in `site/`: one static page (no build step, no third-party requests)
   for course staff, students, technology-enhanced learning teams and decision makers. It
   describes the product as it is on `main`, with screenshots from the demonstration stack, and

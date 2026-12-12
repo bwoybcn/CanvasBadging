@@ -79,6 +79,10 @@ class CredentialSummary(BaseModel):
     course: CourseRef | None
     image: ImageOut
     share: ShareState
+    #: Names of the graduate attributes and hallmarks the badge carries, for grouping "My
+    #: badges" (as issued: a published version never changes).
+    attribute_names: list[str] = []
+    hallmark_names: list[str] = []
 
 
 def _image(db: Session, version: AchievementVersion) -> ImageOut:
@@ -126,6 +130,8 @@ def _summary(db: Session, cred: Credential, settings: Settings) -> CredentialSum
         course=_course(db, version),
         image=_image(db, version),
         share=_share_state(db, cred, settings),
+        attribute_names=[a["name"] for a in version.graduate_attributes or []],
+        hallmark_names=[h["name"] for h in version.hallmarks or []],
     )
 
 
@@ -178,6 +184,7 @@ class CredentialDetail(CredentialSummary):
     learning_outcomes: list[str]
     skills: list[dict[str, Any]]
     graduate_attributes: list[dict[str, Any]] = []
+    hallmarks: list[dict[str, Any]] = []
     evidence: list[dict[str, Any]]
     issuer: dict[str, Any]
     verification: dict[str, Any]
@@ -220,6 +227,7 @@ def detail(
         learning_outcomes=list(version.learning_outcomes or []),
         skills=view["skills"],
         graduate_attributes=view["graduate_attributes"],
+        hallmarks=view["hallmarks"],
         evidence=view["evidence"],
         issuer=view["issuer"],
         verification=verify_signed(signer, settings, cred.signed_json),

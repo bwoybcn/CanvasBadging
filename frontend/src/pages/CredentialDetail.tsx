@@ -388,6 +388,19 @@ export function CredentialDetail() {
                 </List>
               </>
             )}
+            {(d.hallmarks ?? []).length > 0 && (
+              <>
+                <Heading level="h3">Liverpool Hallmarks it reflects</Heading>
+                <List>
+                  {(d.hallmarks ?? []).map((a) => (
+                    <List.Item key={a.name ?? ""}>
+                      <Text weight="bold">{a.name}</Text>
+                      {a.description ? `: ${a.description}` : ""}
+                    </List.Item>
+                  ))}
+                </List>
+              </>
+            )}
             {d.evidence.length > 0 && (
               <>
                 <Heading level="h3">Evidence in this badge</Heading>

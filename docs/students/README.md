@@ -4,7 +4,9 @@ This is the long version of the in-app page **My badges → How to keep your bad
 
 Liverpool Advantage Badging recognises what you achieve beyond your regular studies:
 volunteering, co-curricular activity, skills and employability. Each badge says what you did,
-who confirmed it, and which of the university's graduate attributes it shows.
+who confirmed it, which of the university's graduate attributes it shows and which Liverpool
+Hallmarks it reflects. In **My badges** you can group your badges by where they came from, by
+graduate attribute or by Liverpool Hallmark.
 
 ## What you get
 

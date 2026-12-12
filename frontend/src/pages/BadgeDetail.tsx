@@ -789,6 +789,9 @@ export function BadgeDetail() {
               Graduate attributes: {v.graduate_attributes.map((a) => a.name).join(", ")}
             </Text>
           )}
+          {(v.hallmarks ?? []).length > 0 && (
+            <Text as="p">Liverpool Hallmarks: {(v.hallmarks ?? []).map((a) => a.name).join(", ")}</Text>
+          )}
           <Heading level="h2">Requirements</Heading>
           {def.rules ? (
             <Text as="p">

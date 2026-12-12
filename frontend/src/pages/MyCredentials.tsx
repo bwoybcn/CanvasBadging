@@ -7,6 +7,7 @@ import { useState } from "react";
 import { apiFetch, CREDENTIAL_STATE, type CredentialSummary, downloadFile, formatDate, problemText } from "../api";
 import { useAuth } from "../auth";
 import { AppLink } from "../components/AppLink";
+import { canGroup, GroupByChoice, type Grouping, groupItems } from "../components/GroupBy";
 import { ErrorAlert, Loading, Page } from "../components/Page";
 
 export function CredentialCard({ c }: { c: CredentialSummary }) {
@@ -64,15 +65,12 @@ export function MyCredentials() {
     queryKey: ["my-credentials"],
     queryFn: () => apiFetch<CredentialSummary[]>("/api/v1/learners/me/credentials", token),
   });
-  const groups = new Map<string, CredentialSummary[]>();
-  for (const c of q.data ?? []) {
-    const key = c.course?.title ?? "Other badges";
-    groups.set(key, [...(groups.get(key) ?? []), c]);
-  }
+  const [by, setBy] = useState<Grouping>("source");
+  const groups = groupItems(q.data ?? [], by, (c) => c.course?.title ?? "Other badges");
   return (
     <Page title="My badges">
       <Text as="p">
-        Every badge you have earned, from all of your courses. Badges are private until you choose to share
+        Every badge you have earned, from every course, service and scheme. Badges are private until you choose to share
         one. You can download a certificate for any of them and keep it, even after you leave. <AppLink to="/me/keeping">How to keep your badges</AppLink>
       </Text>
       {q.isPending && <Loading what="your badges" />}
@@ -82,10 +80,15 @@ export function MyCredentials() {
           You have not earned any badges yet. <AppLink to="/me/progress">See the badges available in your courses</AppLink>.
         </Text>
       )}
-      {[...groups.entries()].map(([course, items]) => (
-        <View as="section" key={course} aria-label={course} display="block" margin="medium 0 0">
+      {q.data && canGroup(q.data) && (
+        <View as="div" margin="small 0 0" display="block">
+          <GroupByChoice value={by} onChange={setBy} sourceLabel="Where it came from" />
+        </View>
+      )}
+      {groups.map(([group, items]) => (
+        <View as="section" key={group} aria-label={group} display="block" margin="medium 0 0">
           <Heading level="h2" margin="0 0 small">
-            {course}
+            {group}
           </Heading>
           {items.map((c) => (
             <CredentialCard key={c.id} c={c} />

@@ -47,6 +47,7 @@ export const FIELD_NAMES: Record<string, string> = {
   validity_days: "validity period",
   skills: "skills",
   graduate_attributes: "graduate attributes",
+  hallmarks: "Liverpool Hallmarks",
   asset_id: "artwork",
   award_policy: "how it is awarded",
   artwork: "artwork conventions",
@@ -213,7 +214,7 @@ function TemplatePacks({ onInstalled }: { onInstalled: () => void }) {
   });
   const install = useMutation({
     mutationFn: (key: string) =>
-      apiSend<{ attributes: GraduateAttribute[]; templates: BadgeTemplate[] }>(
+      apiSend<{ attributes: GraduateAttribute[]; hallmarks?: GraduateAttribute[]; templates: BadgeTemplate[] }>(
         `/api/v1/admin/template-packs/${key}/install`,
         token,
         "POST",
@@ -222,6 +223,7 @@ function TemplatePacks({ onInstalled }: { onInstalled: () => void }) {
     onSuccess: () => {
       onInstalled();
       qc.invalidateQueries({ queryKey: ["graduate-attributes"] });
+      qc.invalidateQueries({ queryKey: ["hallmarks"] });
       qc.invalidateQueries({ queryKey: ["categories"] });
     },
   });
@@ -232,7 +234,7 @@ function TemplatePacks({ onInstalled }: { onInstalled: () => void }) {
         Template packs
       </Heading>
       <Text as="p">
-        A pack adds graduate attributes and templates written around them. Anything you already have with the same name
+        A pack adds graduate attributes, Liverpool Hallmarks and templates written around them. Anything you already have with the same name
         is left alone, and you can change everything afterwards.
       </Text>
       {packs.data.map((p) => (
@@ -244,6 +246,11 @@ function TemplatePacks({ onInstalled }: { onInstalled: () => void }) {
           <Text as="p" size="small">
             Graduate attributes: {p.attributes.join(", ")}.
           </Text>
+          {(p.hallmarks ?? []).length > 0 && (
+            <Text as="p" size="small">
+              Liverpool Hallmarks: {(p.hallmarks ?? []).join(", ")}.
+            </Text>
+          )}
           <Text as="p" size="small">
             Templates: {p.templates.join(", ")}.
           </Text>
@@ -254,8 +261,8 @@ function TemplatePacks({ onInstalled }: { onInstalled: () => void }) {
       ))}
       {install.isSuccess && (
         <Text as="p" role="status">
-          {install.data.attributes.length + install.data.templates.length
-            ? `Added ${install.data.attributes.length} graduate attribute${install.data.attributes.length === 1 ? "" : "s"} and ${install.data.templates.length} template${install.data.templates.length === 1 ? "" : "s"}.`
+          {install.data.attributes.length + (install.data.hallmarks ?? []).length + install.data.templates.length
+            ? `Added ${install.data.attributes.length} graduate attribute${install.data.attributes.length === 1 ? "" : "s"}, ${(install.data.hallmarks ?? []).length} hallmark${(install.data.hallmarks ?? []).length === 1 ? "" : "s"} and ${install.data.templates.length} template${install.data.templates.length === 1 ? "" : "s"}.`
             : "You already have everything in this pack."}
         </Text>
       )}

@@ -213,6 +213,25 @@ hours, workshop attendance, event participation and CPD activity. They are insti
 skip any template you already have with the same name, and use placeholders in [brackets] for
 the author to replace.
 
+### Graduate attributes and Liverpool Hallmarks
+
+Two institution-wide lists that badges are tagged with and grouped by, each kept by an
+institution administrator under **Administration**:
+
+- **Graduate attributes**: the qualities a badge develops, such as Confidence.
+- **Liverpool Hallmarks**: the hallmarks of the Liverpool Curriculum Framework (Research-connected
+  teaching, Active learning, Authentic assessment) that a badge's activity reflects.
+
+Authors tick entries from each list in step 3 of the wizard. Every badge issued carries them as
+Open Badges alignments (`targetType` `ext:GraduateAttribute` or `ext:Hallmark`), the student's
+and public pages list them, and **My badges** and the **Badges** list can be grouped by either.
+A badge keeps its own copy, so renaming or removing an entry never changes a published badge.
+
+The **University of Liverpool** template pack, under **Badge templates → Template packs**, adds
+both lists and six templates in one go. The names are the University's own; the descriptions,
+and which hallmarks each template carries, are a draft to agree with the Centre for Innovation
+in Education. Installing a pack only adds what is missing.
+
 ## 6. Manual awards
 
 Lecturers make manual awards with a written justification from **Award badges** (the **One

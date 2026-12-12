@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Template packs: an institution's graduate attributes and badge templates in one go.
+"""Template packs: an institution's graduate attributes, hallmarks and badge templates in one go.
 
 A pack is a TOML file in ``packs/`` so its wording can be edited without touching code (the
 Liverpool pack is a draft to agree with the University). Installing a pack only adds what is
@@ -18,7 +18,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from opencredential.authoring.attributes import GraduateAttribute
+from opencredential.authoring.attributes import GRADUATE_ATTRIBUTES, HALLMARKS, GraduateAttribute
 from opencredential.authz import policy as authz
 from opencredential.db.models import BadgeTemplate
 from opencredential.errors import NotFound
@@ -45,6 +45,7 @@ class Pack(BaseModel):
     model_config = ConfigDict(extra="forbid")
     pack: PackInfo
     attributes: list[GraduateAttribute] = []
+    hallmarks: list[GraduateAttribute] = []
     templates: list[PackTemplate] = []
 
 
@@ -69,6 +70,7 @@ def listing() -> list[dict[str, Any]]:
         {
             **p.pack.model_dump(),
             "attributes": [a.name for a in p.attributes],
+            "hallmarks": [h.name for h in p.hallmarks],
             "templates": [t.name for t in p.templates],
         }
         for p in load_all().values()
@@ -82,12 +84,17 @@ def install(
     *,
     org_unit_id: uuid.UUID | None = None,
     request_id: str | None = None,
-) -> tuple[list[dict[str, Any]], list[BadgeTemplate]]:
-    """Add the pack's missing attributes (institution admins only, as the list is
-    institution-wide) and its missing templates. Returns what was added."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[BadgeTemplate]]:
+    """Add the pack's missing attributes and hallmarks (institution admins only, as the lists
+    are institution-wide) and its missing templates. Returns what was added."""
     pack = get(key)
     authz.require_inst_admin(actor)
-    added_attributes = attributes.add_missing(db, actor, pack.attributes, request_id=request_id)
+    added_attributes = attributes.add_missing(
+        db, actor, pack.attributes, request_id=request_id, kind=GRADUATE_ATTRIBUTES
+    )
+    added_hallmarks = attributes.add_missing(
+        db, actor, pack.hallmarks, request_id=request_id, kind=HALLMARKS
+    )
     added_templates = templates.install(
         db,
         actor,
@@ -95,4 +102,4 @@ def install(
         org_unit_id=org_unit_id,
         request_id=request_id,
     )
-    return added_attributes, added_templates
+    return added_attributes, added_hallmarks, added_templates

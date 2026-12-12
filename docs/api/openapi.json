@@ -1126,6 +1126,14 @@
             ],
             "title": "Achievement Type"
           },
+          "attribute_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Attribute Names",
+            "type": "array"
+          },
           "course": {
             "anyOf": [
               {
@@ -1163,6 +1171,23 @@
               "type": "object"
             },
             "title": "Graduate Attributes",
+            "type": "array"
+          },
+          "hallmark_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Hallmark Names",
+            "type": "array"
+          },
+          "hallmarks": {
+            "default": [],
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Hallmarks",
             "type": "array"
           },
           "id": {
@@ -1285,6 +1310,14 @@
       },
       "CredentialSummary": {
         "properties": {
+          "attribute_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Attribute Names",
+            "type": "array"
+          },
           "course": {
             "anyOf": [
               {
@@ -1298,6 +1331,14 @@
           "credential_id": {
             "title": "Credential Id",
             "type": "string"
+          },
+          "hallmark_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Hallmark Names",
+            "type": "array"
           },
           "id": {
             "format": "uuid",
@@ -1701,6 +1742,14 @@
       },
       "DefinitionSummary": {
         "properties": {
+          "attribute_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Attribute Names",
+            "type": "array"
+          },
           "award_policy": {
             "title": "Award Policy",
             "type": "string"
@@ -1736,6 +1785,14 @@
               }
             ],
             "title": "Course Title"
+          },
+          "hallmark_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Hallmark Names",
+            "type": "array"
           },
           "id": {
             "format": "uuid",
@@ -2015,6 +2072,22 @@
             ],
             "description": "Keys from the institution's graduate attribute list",
             "title": "Graduate Attributes"
+          },
+          "hallmarks": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Keys from the institution's hallmark list",
+            "title": "Hallmarks"
           },
           "learning_outcomes": {
             "anyOf": [
@@ -2477,6 +2550,23 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HallmarksIn": {
+        "properties": {
+          "hallmarks": {
+            "items": {
+              "$ref": "#/components/schemas/AttributeIn"
+            },
+            "maxItems": 20,
+            "title": "Hallmarks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "hallmarks"
+        ],
+        "title": "HallmarksIn",
         "type": "object"
       },
       "HelpOut": {
@@ -4429,6 +4519,22 @@
             "description": "Keys from the institution's graduate attribute list",
             "title": "Graduate Attributes"
           },
+          "hallmarks": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Keys from the institution's hallmark list",
+            "title": "Hallmarks"
+          },
           "learning_outcomes": {
             "anyOf": [
               {
@@ -4821,6 +4927,14 @@
               "$ref": "#/components/schemas/GraduateAttribute"
             },
             "title": "Graduate Attributes",
+            "type": "array"
+          },
+          "hallmarks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/GraduateAttribute"
+            },
+            "title": "Hallmarks",
             "type": "array"
           },
           "id": {
@@ -7081,6 +7195,77 @@
         ]
       }
     },
+    "/api/v1/admin/hallmarks": {
+      "get": {
+        "operationId": "list_hallmarks_api_v1_admin_hallmarks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Hallmarks Api V1 Admin Hallmarks Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Hallmarks",
+        "tags": [
+          "institutional administration"
+        ]
+      },
+      "put": {
+        "description": "Save the institution's whole hallmark list, in order, by the same rules as graduate\nattributes.",
+        "operationId": "save_hallmarks_api_v1_admin_hallmarks_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HallmarksIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Save Hallmarks Api V1 Admin Hallmarks Put",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Hallmarks",
+        "tags": [
+          "institutional administration"
+        ]
+      }
+    },
     "/api/v1/admin/issuer-delegations/{delegation_id}": {
       "delete": {
         "operationId": "undelegate_issuer_api_v1_admin_issuer_delegations__delegation_id__delete",
@@ -8530,7 +8715,7 @@
     },
     "/api/v1/admin/template-packs/{pack_key}/install": {
       "post": {
-        "description": "Add a pack's graduate attributes and templates that are not there yet.",
+        "description": "Add a pack's graduate attributes, hallmarks and templates that are not there yet.",
         "operationId": "install_template_pack_api_v1_admin_template_packs__pack_key__install_post",
         "parameters": [
           {

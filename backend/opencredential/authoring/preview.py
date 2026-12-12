@@ -132,6 +132,7 @@ def build(
             "requirements": requirements,
             "skills": version.skills,
             "graduate_attributes": version.graduate_attributes,
+            "hallmarks": version.hallmarks,
             "validity_days": version.validity_days,
         },
         "issuer": {

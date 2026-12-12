@@ -18,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from opencredential import audit
-from opencredential.authoring.attributes import institution_list
+from opencredential.authoring.attributes import KINDS, institution_list
 from opencredential.authoring.service import DraftFields
 from opencredential.authz import policy as authz
 from opencredential.db.models import BadgeTemplate, Course, OrgUnit
@@ -171,11 +171,12 @@ def apply(
     if t.status != "active" or not _applies_to(db, t, course):
         raise Forbidden("TEMPLATE_NOT_AVAILABLE", "That template is not available for this course.")
     base = {k: v for k, v in (t.defaults or {}).items() if k in DraftFields.model_fields}
-    if base.get("graduate_attributes"):
-        # Only the attributes still on the institution's list: an administrator may have
-        # removed one since the template was written.
-        known = {a["key"] for a in institution_list(db, actor.institution_id)}
-        base["graduate_attributes"] = [k for k in base["graduate_attributes"] if k in known]
+    for kind in KINDS:
+        if base.get(kind.field):
+            # Only the entries still on the institution's list: an administrator may have
+            # removed one since the template was written.
+            known = {a["key"] for a in institution_list(db, actor.institution_id, kind)}
+            base[kind.field] = [k for k in base[kind.field] if k in known]
     # Everything the author sent wins, an emptied field included: dropping empty values here
     # brought the template's wording back into a field the author had cleared.
     typed = fields.model_dump(exclude_unset=True)

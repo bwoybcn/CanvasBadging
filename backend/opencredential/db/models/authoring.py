@@ -139,6 +139,10 @@ class AchievementVersion(TenantMixin, Base):
     graduate_attributes: Mapped[list[dict[str, Any]]] = mapped_column(
         JSONB, default=list, server_default=text("'[]'::jsonb")
     )
+    #: The hallmarks this badge reflects, copied the same way (migration 0018).
+    hallmarks: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
     asset_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
     credit_claim_approved: Mapped[bool] = mapped_column(Boolean, default=False)
     #: Awarding policy chosen for this version. ``NULL`` while drafting means "use the

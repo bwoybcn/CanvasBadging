@@ -97,6 +97,38 @@ describe("student collection", () => {
     expect(within(card).getByRole("button", { name: "Download certificate for Academic Writing Foundations" })).toBeInTheDocument();
     expect(within(other).queryByRole("button", { name: /Download certificate/ })).toBeNull();
   });
+  it("regroups badges by graduate attribute or Liverpool Hallmark", async () => {
+    stubApi({
+      "GET /api/v1/learners/me": STUDENT_ME,
+      "GET /api/v1/learners/me/credentials": [
+        summary({ attribute_names: ["Confidence", "Digital Fluency"], hallmark_names: ["Active learning"] }),
+        summary({ id: "cr-2", name: "Library Volunteer", course: { id: "c-9", title: "Library" }, attribute_names: ["Confidence"] }),
+      ],
+    });
+    renderAt("/me/credentials");
+    await screen.findByRole("region", { name: "Study Skills 101" });
+    await userEvent.click(screen.getByRole("radio", { name: "Graduate attribute" }));
+    const confidence = screen.getByRole("region", { name: "Confidence" });
+    expect(within(confidence).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Academic Writing Foundations",
+      "Library Volunteer",
+    ]);
+    expect(screen.getByRole("region", { name: "Digital Fluency" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("radio", { name: "Liverpool Hallmark" }));
+    expect(screen.getByRole("region", { name: "Active learning" })).toBeInTheDocument();
+    const none = screen.getByRole("region", { name: "No Liverpool Hallmark" });
+    expect(within(none).getByRole("heading", { level: 3 })).toHaveTextContent("Library Volunteer");
+  });
+
+  it("offers no grouping when no badge has an attribute or hallmark", async () => {
+    stubApi({
+      "GET /api/v1/learners/me": STUDENT_ME,
+      "GET /api/v1/learners/me/credentials": [summary()],
+    });
+    renderAt("/me/credentials");
+    await screen.findByRole("region", { name: "Study Skills 101" });
+    expect(screen.queryByRole("radio", { name: "Graduate attribute" })).toBeNull();
+  });
 });
 
 describe("download and keep", () => {
