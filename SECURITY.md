@@ -10,7 +10,7 @@ Include the affected version or commit, steps to reproduce, and the impact you e
 
 ## Supported versions
 
-OpenCredential is pre-release. Only the latest `main` receives fixes.
+Liverpool Advantage Badging is pre-release. Only the latest `main` receives fixes.
 
 ## Security design in brief
 

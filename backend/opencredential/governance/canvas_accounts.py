@@ -25,6 +25,7 @@ from sqlalchemy.orm import Session
 
 from opencredential import audit
 from opencredential.authz import policy as authz
+from opencredential.brand import PRODUCT_NAME
 from opencredential.db.models import CanvasAccount, CanvasIntegration, Course, OrgUnit
 from opencredential.errors import DomainError, Invalid, NotFound
 from opencredential.governance import people
@@ -91,8 +92,8 @@ def refresh(db: Session, actor: authz.Actor, *, request_id: str | None = None) -
                 "CANVAS_ACCOUNTS_FORBIDDEN",
                 "Canvas refused to list its sub-accounts.",
                 "Add the scopes url:GET|/api/v1/accounts and "
-                "url:GET|/api/v1/accounts/:account_id/sub_accounts to the OpenCredential API "
-                "developer key in Canvas, then reconnect Canvas under Canvas connection. The "
+                "url:GET|/api/v1/accounts/:account_id/sub_accounts to the API developer key for "
+                f"{PRODUCT_NAME} in Canvas, then reconnect Canvas under Canvas connection. The "
                 "person who connects must be a Canvas account administrator.",
                 status=409,
             ) from exc

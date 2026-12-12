@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Course roster from LTI Names and Roles (spec §4.3 "use NRPS where suitable", ADR-0009).
 
-Learners appear in OpenCredential before they ever open the tool, so lecturers see the whole
+Learners appear in the app before they ever open the tool, so lecturers see the whole
 class and automatic awards can reach everyone. Course roles follow Canvas: members that NRPS no
 longer lists (or lists as ``Inactive``/``Deleted``) lose their Canvas-derived course roles.
 """

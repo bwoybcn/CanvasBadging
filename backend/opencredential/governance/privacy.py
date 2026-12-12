@@ -82,7 +82,7 @@ def _user(db: Session, actor: authz.Actor, user_id: uuid.UUID, *, self_ok: bool)
 def export(
     db: Session, actor: authz.Actor, user_id: uuid.UUID, request_id: str | None = None
 ) -> dict[str, Any]:
-    """Everything OpenCredential holds about one person, in a portable JSON document."""
+    """Everything the app holds about one person, in a portable JSON document."""
     user = _user(db, actor, user_id, self_ok=True)
 
     def rows(model: Any, *conds: Any) -> list[dict[str, Any]]:

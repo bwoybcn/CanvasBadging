@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import urlsplit
 
+from opencredential.brand import PRODUCT_NAME, PRODUCT_SUMMARY
 from opencredential.lti.keys import public_jwk
 from opencredential.settings import Settings
 
@@ -40,8 +41,8 @@ def canvas_tool_config(
     ep = endpoints(settings)
     domain = urlsplit(settings.public_base_url).netloc
     config: dict[str, Any] = {
-        "title": "OpenCredential",
-        "description": "Digital badges (Open Badges 3.0) for Canvas courses.",
+        "title": PRODUCT_NAME,
+        "description": PRODUCT_SUMMARY,
         "oidc_initiation_url": ep["login"],
         "target_link_uri": ep["launch"],
         "scopes": [NRPS_SCOPE],

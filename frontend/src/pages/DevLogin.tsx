@@ -72,7 +72,7 @@ export function DevLogin() {
         Development sign-in
       </Heading>
       <Alert variant="warning" margin="0 0 medium">
-        This page exists only in development. Real users open OpenCredential from Canvas. Every
+        This page exists only in development. Real users open Badges from the Canvas course menu. Every
         person listed here is synthetic.
       </Alert>
       {users.data && (

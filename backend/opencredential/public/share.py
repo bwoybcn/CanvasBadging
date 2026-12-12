@@ -31,6 +31,7 @@ from sqlalchemy import select, text
 from starlette.concurrency import run_in_threadpool
 
 from opencredential.api.deps import SettingsDep, SignerDep
+from opencredential.brand import PRODUCT_NAME
 from opencredential.credentials import sharing as svc
 from opencredential.credentials.state import state_of
 from opencredential.db.models import (
@@ -96,7 +97,8 @@ WHAT_IT_MEANS = (
 STYLE = """
 :root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 line-height:1.5;color:#1b1f24;background:#f5f6f8}
-body{margin:0}main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+body{margin:0}main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 1rem}
+footer{max-width:46rem;margin:0 auto;padding:0 1rem 2rem;color:#4a5563;font-size:.9rem}
 .card{background:#fff;border:1px solid #d6dae0;border-radius:.5rem;padding:1.25rem;margin:0 0 1rem}
 .head{display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap}
 .head img{width:7.5rem;height:7.5rem;object-fit:contain}
@@ -123,7 +125,8 @@ def _page(
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta name="robots" content="noindex, nofollow, noarchive">'
         f"<title>{escape(title)}</title>{head_extra}<style>{STYLE}</style>{script_tag}</head>"
-        f"<body><main>{body}</main></body></html>"
+        f"<body><main>{body}</main>"
+        f"<footer><p>{escape(PRODUCT_NAME)}</p></footer></body></html>"
     )
     return HTMLResponse(html, status_code=status, headers=PAGE_HEADERS)
 
@@ -199,7 +202,7 @@ def _og(view: dict[str, Any], url: str) -> str:
     )
     tags = {
         "og:type": "website",
-        "og:site_name": "OpenCredential verification",
+        "og:site_name": f"{PRODUCT_NAME} verification",
         "og:title": title,
         "og:description": desc,
         "og:url": url,

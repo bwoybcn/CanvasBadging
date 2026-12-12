@@ -37,7 +37,7 @@ _MEMBERSHIP = "http://purl.imsglobal.org/vocab/lis/v2/membership#"
 _MEMBERSHIP_SUB = "http://purl.imsglobal.org/vocab/lis/v2/membership/"
 TEST_USER_ROLE = "http://purl.imsglobal.org/vocab/lti/system/person#TestUser"
 
-#: Context (course) roles → OpenCredential course roles. Institution and system roles are
+#: Context (course) roles → app course roles. Institution and system roles are
 #: deliberately ignored: org-wide roles are granted in the app, never inferred from Canvas.
 _ROLE_MAP = {
     "Administrator": "course_admin",
@@ -63,7 +63,7 @@ def _principal(role: str) -> tuple[str, str | None]:
 
 
 #: Canvas sends these for account (institution) and site administrators. They never grant an
-#: OpenCredential role (org-wide roles are granted in the app, ADR-0013); they only let the app
+#: app role (org-wide roles are granted in the app, ADR-0013); they only let the app
 #: tell a Canvas administrator how to get set up, instead of showing them nothing.
 PLATFORM_ADMIN_ROLES = frozenset(
     {

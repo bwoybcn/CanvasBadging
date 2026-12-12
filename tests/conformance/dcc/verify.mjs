@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Usage: node verify.mjs <expected: active|revoked> <credential.json>...
 // Verifies each credential with @digitalcredentials/verifier-core, an implementation maintained
-// by the Digital Credentials Consortium (independent of OpenCredential), and fails unless the
+// by the Digital Credentials Consortium (independent of Liverpool Advantage Badging), and fails unless the
 // signature is valid, the credential is unexpired, and the revocation result matches.
 // With DCC_REQUIRE_SCHEMA=1 (CI, which can reach purl.imsglobal.org) every credentialSchema the
 // credential lists must also validate with the verifier's own JSON Schema check.

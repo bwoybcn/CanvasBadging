@@ -8,7 +8,9 @@ from pathlib import Path
 
 import typer
 
-app = typer.Typer(help="OpenCredential operator commands", no_args_is_help=True)
+from opencredential.brand import PRODUCT_NAME
+
+app = typer.Typer(help=f"{PRODUCT_NAME} operator commands", no_args_is_help=True)
 
 
 @app.command()

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Turn a validated launch into OpenCredential records: user, Canvas identities, course and
+"""Turn a validated launch into app records: user, Canvas identities, course and
 course memberships (spec §4.1, §12.2, ADR-0013).
 
 * Users are found by the LTI ``sub`` for this Canvas integration, never by email.

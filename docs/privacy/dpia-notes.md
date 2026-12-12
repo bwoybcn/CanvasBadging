@@ -1,7 +1,7 @@
 # Data protection notes for a DPIA (spec §15.1, §15.2)
 
 These notes help an institution's data protection officer complete a Data Protection Impact
-Assessment (DPIA) for OpenCredential under UK GDPR (and EU GDPR where it applies). They describe
+Assessment (DPIA) for Liverpool Advantage Badging under UK GDPR (and EU GDPR where it applies). They describe
 what the software does. **The institution decides** the lawful basis, the retention periods
 and its operational responsibilities. Nothing here is legal advice.
 
@@ -10,9 +10,9 @@ and its operational responsibilities. Nothing here is legal advice.
 Issuing digital micro-credentials (Open Badges 3.0) to learners for achievements recorded in
 Canvas, letting learners keep and share them, and letting third parties verify them.
 
-**Roles.** The institution is the controller. If OpenCredential is run for the institution by
+**Roles.** The institution is the controller. If Liverpool Advantage Badging is run for the institution by
 someone else (a hosting provider or a shared service), that party is a processor and needs a
-processing agreement. Instructure (Canvas) is already the institution's processor. OpenCredential
+processing agreement. Instructure (Canvas) is already the institution's processor. Liverpool Advantage Badging
 only reads from Canvas, through permissions the institution grants.
 
 **Possible lawful bases** (for the institution to decide): public task or legitimate interests

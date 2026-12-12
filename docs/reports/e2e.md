@@ -70,7 +70,7 @@ redirects); what a real Canvas sends is covered by section 2.
 machine. The stack ran under `docker compose up -d --build` from branch
 `claude/project-thread-droesb` at commit `777a6d6`, with `OC_PUBLIC_BASE_URL=https://localhost:8443`
 behind the development Caddy front door. Canvas was the open-source build of 30 April 2026 at
-`http://localhost:3000`, course 4 "OpenCredential W3 Test Course". The browser was Microsoft
+`http://localhost:3000`, course 4 "Liverpool Advantage Badging W3 Test Course". The browser was Microsoft
 Edge, headless, driven by Playwright. Caddy's local CA was not trusted, so certificate errors
 were ignored for the run.
 
@@ -82,7 +82,7 @@ is expected.
 | 1. HTTPS LTI launch for a teacher, a TA and a student: `/lti/login`, then `/lti/launch`, then `/app` with the right name, course and role | Pass. The `SameSite=None; Secure` state cookie was accepted. With the cookie deleted, the platform-storage path (`POST /lti/verify`) also worked. | [teacher-launch-https.png](evidence/real-canvas/teacher-launch-https.png) |
 | 2. Author, review and publish against a real Canvas module | Pass. The module "Seminar Skills (E2E)" (Canvas id 22, `must_view`) was synced. The teacher built the badge in the seven-step wizard with a real module requirement and automatic award. The TA (a second institution admin, so not self-approval) approved it, and the teacher published it. The issuer was created and authorised through the admin API (development `did:key`). | [teacher-requirement-real-canvas-module.png](evidence/real-canvas/teacher-requirement-real-canvas-module.png), [ta-approved.png](evidence/real-canvas/ta-approved.png), [teacher-published.png](evidence/real-canvas/teacher-published.png) |
 | 3. Completion, then a credential, then "Verified" | Pass. The student viewed the page and Canvas marked module 22 complete. "Refresh from Canvas" ran sync, evaluation (met), issuance and status-list publication in the worker with no errors. Credential `urn:uuid:01a1d5b3-eb2d-7eba-a759-ac870ade9c27` was issued at 16:18:20 UTC and shows as Valid in My credentials. The shared page shows "Verified", without the holder's name. | [student-module-complete-in-canvas.png](evidence/real-canvas/student-module-complete-in-canvas.png), [teacher-refresh-from-canvas.png](evidence/real-canvas/teacher-refresh-from-canvas.png), [student-my-credentials.png](evidence/real-canvas/student-my-credentials.png), [verify-page.png](evidence/real-canvas/verify-page.png) |
-| 4. NRPS roster | Expected failure. The token was issued, but Canvas answered `GET /api/lti/courses/4/names_and_roles` with HTTP 500 (`URI::InvalidComponentError`, a port in the domain). OpenCredential recorded `sync.roster_failed code=LMS_TRANSIENT`, kept the existing roster (a partial roster never revokes), and the sync finished `ok`. | Worker log |
+| 4. NRPS roster | Expected failure. The token was issued, but Canvas answered `GET /api/lti/courses/4/names_and_roles` with HTTP 500 (`URI::InvalidComponentError`, a port in the domain). Liverpool Advantage Badging recorded `sync.roster_failed code=LMS_TRANSIENT`, kept the existing roster (a partial roster never revokes), and the sync finished `ok`. | Worker log |
 
 ### Findings from the real-Canvas run
 
@@ -91,7 +91,7 @@ is expected.
 | a | There was no way to switch a course on: no endpoint and no button, although the home page told lecturers to "activate the course". Scheduled reconciliation only reads active courses, so a real course would never refresh on its own. | **Fixed in W8.** `POST /api/v1/courses/{id}/activate` and `/deactivate`, a button on the launch page, an initial sync on activation, and the institution policy `course_activation_required` honoured on first launch. Tests: `test_course_activation.py`, frontend "lets a lecturer switch micro-credentials on from the launch page". |
 | b | When a refresh was refused as too soon, the message did not say that nothing new had been read from Canvas | **Fixed in W8.** Course progress shows the last successful read and the last attempt. A refused refresh now says the figures come from the earlier read. |
 | c | Moving the tool to a new URL (here, to HTTPS at :8443) needed a separate API call to update the deployed tool, because Canvas keeps the old launch URL on the installed tool with no sign of it in the UI | **Documented** in [Canvas install guide, "Changing the tool's address"](../integrations/canvas.md#changing-the-tools-address) |
-| d | NRPS returns 500 on Canvas installs whose domain includes a port | Canvas defect, outside OpenCredential. The local roster path copes with it. Production Canvas (Instructure-hosted, no port) is not affected. |
+| d | NRPS returns 500 on Canvas installs whose domain includes a port | Canvas defect, outside Liverpool Advantage Badging. The local roster path copes with it. Production Canvas (Instructure-hosted, no port) is not affected. |
 
 ### Not covered by the real-Canvas run
 

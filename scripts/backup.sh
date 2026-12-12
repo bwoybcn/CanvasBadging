@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Back up everything OpenCredential needs to recover (docs/operations/backup-restore.md):
+# Back up everything Liverpool Advantage Badging needs to recover (docs/operations/backup-restore.md):
 #   1. the whole PostgreSQL database (schemas app, jobs and keys) as a pg_dump custom archive,
 #   2. the badge artwork store (OC_STORAGE_DIR).
 # Secrets (SIGNER_KEK, OC_SECRET_KEY, OC_TOKEN_ENCRYPTION_KEY, role passwords) are NOT in the

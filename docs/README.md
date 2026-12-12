@@ -1,4 +1,4 @@
-# OpenCredential documentation
+# Liverpool Advantage Badging documentation
 
 Start with the [demonstration environment](demo.md): it takes a new developer from a clean clone
 to the full walk-through in about five minutes.
@@ -60,4 +60,4 @@ to the full walk-through in about five minutes.
 | Dependency scan | [reports/dependency-scan.md](reports/dependency-scan.md) |
 | Delivery notes W5, W6, W7 | [w5](architecture/w5-delivery.md), [w6](architecture/w6-delivery.md), [w7](architecture/w7-delivery.md) |
 
-Source specification: OpenCredential v1.0 (13 Nov 2026).
+Source specification: Liverpool Advantage Badging v1.0 (13 Nov 2026).

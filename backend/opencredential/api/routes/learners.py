@@ -68,7 +68,7 @@ class MeOut(BaseModel):
     memberships: list[MembershipOut]
     session_method: str
     launch_course: LaunchCourseOut | None = None
-    #: Canvas account administrator without an OpenCredential administrator role: the app
+    #: Canvas account administrator without an app administrator role: the app
     #: explains how to get one. Grants nothing (ADR-0013).
     canvas_admin_without_access: bool = False
     #: Who to ask for that access (institution administrators' names), only in that case.

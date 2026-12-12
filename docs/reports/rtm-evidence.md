@@ -62,10 +62,10 @@ Backend test files are under `backend/tests/`. Short names used below:
 | ID | Status | Evidence |
 |---|---|---|
 | R-0.1 | Pass | CONF: credentials issued by the running stack pass the 1EdTech inspector and DCC verifier-core. The only signing path is the signer; test doubles live under `tests/` |
-| R-0.2 | Pass | [conformance.md](conformance.md) ties every claim to CI run evidence and says plainly that OpenCredential is **not certified** |
+| R-0.2 | Pass | [conformance.md](conformance.md) ties every claim to CI run evidence and says plainly that Liverpool Advantage Badging is **not certified** |
 | R-0.3 | Pass | RTM, [standards-check.md](../standards/standards-check.md), [architecture.md](../architecture/architecture.md) and [open-questions.md](../architecture/open-questions.md) merged in PR1 before code |
 | R-0.4 | Pass | ADRs in `docs/architecture/adr/`, [dependencies.md](../architecture/dependencies.md), [open-questions.md](../architecture/open-questions.md), delivery notes W5–W7 |
-| R-1.1 | Partial | The Canvas menu label is configurable (`oc lti config --label`, `test_tool_jwks_and_canvas_config`) and so is the institution's name and branding (`test_institution_configuration`). The product name "OpenCredential" in the app header is fixed. Minor; not a release blocker |
+| R-1.1 | Partial | The Canvas menu label is configurable (`oc lti config --label`, `test_tool_jwks_and_canvas_config`) and so is the institution's name and branding (`test_institution_configuration`). The product name "Liverpool Advantage Badging" in the app header is fixed. Minor; not a release blocker |
 
 ## §2 Users and permissions
 

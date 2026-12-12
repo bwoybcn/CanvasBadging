@@ -1,6 +1,6 @@
-# Connecting OpenCredential to Canvas
+# Connecting Liverpool Advantage Badging to Canvas
 
-This guide installs OpenCredential in a Canvas instance: one **LTI 1.3 developer key** (launch,
+This guide installs Liverpool Advantage Badging in a Canvas instance: one **LTI 1.3 developer key** (launch,
 course menu item, roster) and one **API developer key** (read-only REST access for module
 progress, assignments and released grades). It was written and checked against a local Canvas
 (open-source build of 30 April 2026) at `http://localhost:3000`; differences for
@@ -13,7 +13,7 @@ REST API, authorised once by an integration account.
 ## What you need
 
 - Canvas root-account admin rights (to create developer keys).
-- OpenCredential running and reachable by browsers at its public URL (`OC_PUBLIC_BASE_URL`).
+- Liverpool Advantage Badging running and reachable by browsers at its public URL (`OC_PUBLIC_BASE_URL`).
   Locally that is `http://localhost:8000` (or `https://localhost:8443` through Caddy).
 - A Canvas user to act as the **integration account** (see step 4).
 
@@ -31,7 +31,7 @@ REST API, authorised once by an integration account.
    (the tool's own messages still say "Badges").
 
 2. In Canvas: **Admin → (root account) → Developer Keys → + Developer Key → + LTI Key**.
-   Choose **Method: Paste JSON**, paste the file, set **Key Name** to `OpenCredential` and
+   Choose **Method: Paste JSON**, paste the file, set **Key Name** to `Liverpool Advantage Badging` and
    **Redirect URIs** to `<public URL>/lti/launch`. Save.
 3. Switch the key **On**. Note the **Client ID** shown in the Details column (for example
    `10000000000012`).
@@ -62,7 +62,7 @@ developer key and reconnect Canvas, or reading sub-accounts fails with a scope e
 
 Deploy it at the root account so every course can use it (spec §4.1):
 
-- **Current Canvas (LTI Registrations, 2025+)**: **Admin → Apps → Manage → OpenCredential (LTI)
+- **Current Canvas (LTI Registrations, 2025+)**: **Admin → Apps → Manage → Liverpool Advantage Badging (LTI)
   → Availability & Exceptions → Deploy**. API: `POST /api/v1/accounts/1/lti_registrations/<registration id>/deployments`.
   On the local Canvas the classic "install by client ID" answers *"This app has been locked by
   an administrator"* for keys created this way, so use this path.
@@ -76,10 +76,10 @@ screens show it, and the API returns it.
 
 **Developer Keys → + Developer Key → + API Key**:
 
-- **Key Name**: `OpenCredential API`
+- **Key Name**: `Liverpool Advantage Badging API`
 - **Redirect URIs**: `<public URL>/api/v1/canvas/oauth/callback`
 - **Enforce Scopes**: on, then tick only these (all GET).
-- **Allow Include Parameters**: tick it. OpenCredential asks Canvas whether a course has ended
+- **Allow Include Parameters**: tick it. Liverpool Advantage Badging asks Canvas whether a course has ended
   (`include[]=concluded` and `term` on the course). Without the tick Canvas drops those, and
   a course is only seen to have ended when it was concluded by hand or is past its own end
   date; a course that simply ran to the end of its term would go on being read.
@@ -103,7 +103,7 @@ Save, switch the key **On**, and note its **Client ID** and **Key** (secret).
 
 ## 4. Create the integration account
 
-A Canvas user whose token OpenCredential uses for REST reads (ADR-0009). Give it an account
+A Canvas user whose token Liverpool Advantage Badging uses for REST reads (ADR-0009). Give it an account
 role with only:
 
 - *Courses – view list* (`read_course_list`)
@@ -112,11 +112,11 @@ role with only:
 - *Grades – view all grades* (`view_all_grades`), needed for other students' module progress
   and submissions.
 
-**Admin → Permissions → Account Roles → + Role** (`OpenCredential read-only`), enable the four
+**Admin → Permissions → Account Roles → + Role** (`Liverpool Advantage Badging read-only`), enable the four
 permissions, then **Admin → Settings → Admins → + Account Admins** and add the integration
-user with that role. Scope it to a sub-account if only some courses use OpenCredential.
+user with that role. Scope it to a sub-account if only some courses use Liverpool Advantage Badging.
 
-## 5. Register Canvas in OpenCredential
+## 5. Register Canvas in Liverpool Advantage Badging
 
 ```bash
 export OC_CANVAS_API_CLIENT_SECRET='<API key secret>'   # read from env, never stored in plain text
@@ -141,7 +141,7 @@ more with `--deployment-id` (the command is idempotent).
 ## 6. Bootstrap an administrator and authorise the API
 
 1. Open any course, enable **Badges** in **Settings → Navigation** (it starts
-   hidden), and launch it once as the person who will administer OpenCredential.
+   hidden), and launch it once as the person who will administer Liverpool Advantage Badging.
 2. Grant them the institution admin role:
    `docker compose exec api oc admin grant --institution uol-dev --email <their Canvas email>`
 3. Create the one-time authorisation link and open it in a browser **signed in to Canvas as the
@@ -161,7 +161,7 @@ it with `PUT /api/v1/courses/:id/tabs/context_external_tool_<tool id>` `hidden=f
 Launching shows the user's name, the course, and their role, and opens the lecturer view for
 Teachers, TAs, Designers and course admins, and the student view for students.
 
-| Canvas role (LTI) | OpenCredential course role |
+| Canvas role (LTI) | Liverpool Advantage Badging course role |
 |---|---|
 | Teacher (`membership#Instructor`) | lecturer |
 | TA (`membership/Instructor#TeachingAssistant`) | lecturer |
@@ -169,7 +169,7 @@ Teachers, TAs, Designers and course admins, and the student view for students.
 | Course admin context role (`membership#Administrator`) | course_admin + lecturer |
 | Student (`membership#Learner`) | student |
 | Student View test user (`person#TestUser`) | student only |
-| Account admin, observer, institution roles | none (org roles are granted in OpenCredential) |
+| Account admin, observer, institution roles | none (org roles are granted in Liverpool Advantage Badging) |
 
 Roles are re-read from the signed launch every time and from NRPS on every sync; Canvas
 removals revoke them (ADR-0013).
@@ -187,10 +187,10 @@ off, every course joins at its first launch.
 
 The menu text is stored in Canvas, in the developer key, so an installation made before
 15 November 2026 still shows **Micro-Credentials** until the key is edited. No reinstall and no
-change to OpenCredential's registration is needed:
+change to Liverpool Advantage Badging's registration is needed:
 
 1. In Canvas: **Admin → (root account) → Developer Keys**, and choose the pencil (**Edit**) on
-   the `OpenCredential` LTI key.
+   the `Liverpool Advantage Badging` LTI key.
 2. If the key was made with **Paste JSON**, change both `"text": "Micro-Credentials"` values to
    `"text": "Badges"` (one under `settings`, one in the `course_navigation` placement). If it was
    made with **Manual entry**, change the **Text** box under **Course Navigation**. Leave
@@ -199,7 +199,7 @@ change to OpenCredential's registration is needed:
    and the menu shows **Badges**. Courses keep the item switched on or hidden as they had it.
 
 On newer Canvas versions the same text can be changed under **Admin → Apps → Manage**, by
-editing the OpenCredential app's **Course Navigation** label.
+editing the Liverpool Advantage Badging app's **Course Navigation** label.
 
 ## Changing the tool's address
 

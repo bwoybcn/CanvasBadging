@@ -5,6 +5,7 @@ import { type ReactNode, useEffect } from "react";
 
 import { ApiError, apiFetch, problemLines, SESSION_ENDED, type Me } from "../api";
 import { useAuth } from "../auth";
+import { PRODUCT_NAME } from "../brand";
 import { AppLink } from "./AppLink";
 
 /** The signed-in user's profile, shared by every page through the query cache. */
@@ -42,7 +43,7 @@ export function Nav() {
   const me = useMe();
   const f = roleFlags(me.data);
   return (
-    <View as="nav" aria-label="OpenCredential" display="block" padding="small 0" borderWidth="0 0 small 0" margin="0 0 medium">
+    <View as="nav" aria-label={PRODUCT_NAME} display="block" padding="small 0" borderWidth="0 0 small 0" margin="0 0 medium">
       <Flex wrap="wrap">
         <NavLink to="/">Home</NavLink>
         {f.isStudent && <NavLink to="/me/progress">Badges in my courses</NavLink>}

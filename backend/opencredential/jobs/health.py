@@ -22,6 +22,7 @@ from typing import Any
 import httpx
 from sqlalchemy import Connection, text
 
+from opencredential.brand import PRODUCT_NAME
 from opencredential.logging import get_logger
 
 log = get_logger("jobs.health")
@@ -109,12 +110,12 @@ def alert_text(health: JobHealth, *, site: str, minutes: int, reminder: bool) ->
     if health.failed_recent_count:
         tasks = ", ".join(f"{name} x{n}" for name, n in sorted(health.failed_recent.items()))
         return (
-            f"OpenCredential ({site}): {_jobs(health.failed_recent_count)} failed in the last "
+            f"{PRODUCT_NAME} ({site}): {_jobs(health.failed_recent_count)} failed in the last "
             f"{minutes} minutes ({tasks}). In total, {waiting}"
         )
     if reminder and health.failed_total:
         return (
-            f"OpenCredential ({site}): daily reminder. "
+            f"{PRODUCT_NAME} ({site}): daily reminder. "
             f"There {_is_are(health.failed_total)} {waiting}"
         )
     return None
