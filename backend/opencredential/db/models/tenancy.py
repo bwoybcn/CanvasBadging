@@ -83,6 +83,10 @@ class Institution(Base):
     graduate_attributes: Mapped[list[dict[str, Any]]] = mapped_column(
         JSONB, default=list, server_default=text("'[]'::jsonb")
     )
+    #: The institution's hallmarks (migration 0018), the same shape as graduate attributes.
+    hallmarks: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
     is_demo: Mapped[bool] = mapped_column(Boolean, default=False)
     status: Mapped[str] = mapped_column(
         choice("active", "suspended", name="status"), default="active"

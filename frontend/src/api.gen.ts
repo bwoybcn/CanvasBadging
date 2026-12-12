@@ -220,6 +220,8 @@ export interface CredentialDetail {
   course: CourseRef | null;
   image: ImageOut;
   share: ShareState;
+  attribute_names: string[];
+  hallmark_names: string[];
   withdrawal: Withdrawal | null;
   description: string;
   criteria: string;
@@ -227,6 +229,7 @@ export interface CredentialDetail {
   learning_outcomes: string[];
   skills: Record<string, unknown>[];
   graduate_attributes: Record<string, unknown>[];
+  hallmarks: Record<string, unknown>[];
   evidence: Record<string, unknown>[];
   issuer: Record<string, unknown>;
   verification: Record<string, unknown>;
@@ -244,6 +247,8 @@ export interface CredentialSummary {
   course: CourseRef | null;
   image: ImageOut;
   share: ShareState;
+  attribute_names: string[];
+  hallmark_names: string[];
 }
 
 export interface DecideRequestIn {
@@ -309,6 +314,8 @@ export interface DefinitionSummary {
   updated_at: string;
   course_title: string | null;
   can_award: boolean;
+  attribute_names: string[];
+  hallmark_names: string[];
 }
 
 export interface DelegationIn {
@@ -352,6 +359,8 @@ export interface DraftFields {
   skills?: Skill[] | null;
   /** Keys from the institution's graduate attribute list */
   graduate_attributes?: string[] | null;
+  /** Keys from the institution's hallmark list */
+  hallmarks?: string[] | null;
   asset_id?: string | null;
   /** automatic | lecturer_confirmed | manual | null (default) */
   award_policy?: string | null;
@@ -427,6 +436,10 @@ export interface Group {
 
 export interface HTTPValidationError {
   detail: ValidationError[];
+}
+
+export interface HallmarksIn {
+  hallmarks: AttributeIn[];
 }
 
 /** Who to ask for help with badges here, as set by an institution administrator. */
@@ -750,6 +763,8 @@ export interface TemplateDefaults {
   skills?: Skill[] | null;
   /** Keys from the institution's graduate attribute list */
   graduate_attributes?: string[] | null;
+  /** Keys from the institution's hallmark list */
+  hallmarks?: string[] | null;
   asset_id?: string | null;
   /** automatic | lecturer_confirmed | manual | null (default) */
   award_policy?: string | null;
@@ -808,6 +823,7 @@ export interface VersionOut {
   validity_days: number | null;
   skills: Record<string, unknown>[];
   graduate_attributes: GraduateAttribute[];
+  hallmarks: GraduateAttribute[];
   asset_id: string | null;
   award_policy: string | null;
   credit_claim_approved: boolean;

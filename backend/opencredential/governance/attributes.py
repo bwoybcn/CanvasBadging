@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""The institution's graduate attribute list, kept by institution administrators.
+"""The institution's graduate attribute and hallmark lists, kept by institution administrators.
 
 Badges refer to an attribute by its key and keep their own copy of it (see
 ``opencredential.authoring.attributes``), so editing or removing an attribute here changes what
@@ -15,9 +15,11 @@ from sqlalchemy.orm import Session
 
 from opencredential import audit
 from opencredential.authoring.attributes import (
+    GRADUATE_ATTRIBUTES,
     KEY_RE,
     MAX_ATTRIBUTES,
     GraduateAttribute,
+    ListKind,
     institution_list,
     slug,
 )
@@ -37,8 +39,10 @@ class AttributeIn(BaseModel):
     url: str | None = Field(default=None, max_length=500)
 
 
-def listing(db: Session, actor: authz.Actor) -> list[dict[str, Any]]:
-    return institution_list(db, actor.institution_id)
+def listing(
+    db: Session, actor: authz.Actor, kind: ListKind = GRADUATE_ATTRIBUTES
+) -> list[dict[str, Any]]:
+    return institution_list(db, actor.institution_id, kind)
 
 
 def replace(
@@ -47,13 +51,12 @@ def replace(
     items: list[AttributeIn],
     *,
     request_id: str | None = None,
+    kind: ListKind = GRADUATE_ATTRIBUTES,
 ) -> list[dict[str, Any]]:
-    """Save the whole list, in the order given. A new attribute gets a key from its name."""
+    """Save the whole list, in the order given. A new entry gets a key from its name."""
     authz.require_inst_admin(actor)
     if len(items) > MAX_ATTRIBUTES:
-        raise Invalid(
-            "GRADUATE_ATTRIBUTES_TOO_MANY", f"List at most {MAX_ATTRIBUTES} graduate attributes."
-        )
+        raise Invalid(f"{kind.code}S_TOO_MANY", f"List at most {MAX_ATTRIBUTES} {kind.plural}.")
     taken = {i.key for i in items if i.key}
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -66,7 +69,7 @@ def replace(
             while key in taken or key in seen:
                 key, n = f"{base[:36]}-{n}", n + 1
         if key in seen:
-            raise Invalid("GRADUATE_ATTRIBUTE_DUPLICATE", "Two graduate attributes share a key.")
+            raise Invalid(f"{kind.code}_DUPLICATE", f"Two {kind.plural} share a key.")
         seen.add(key)
         url = (item.url or "").strip() or None
         if url and not url.startswith("https://"):
@@ -81,14 +84,14 @@ def replace(
         out.append(attribute.model_dump(exclude_none=True))
     names = [a["name"].casefold() for a in out]
     if len(set(names)) != len(names):
-        raise Invalid("GRADUATE_ATTRIBUTE_DUPLICATE", "Two graduate attributes have the same name.")
+        raise Invalid(f"{kind.code}_DUPLICATE", f"Two {kind.plural} have the same name.")
     inst = db.get(Institution, actor.institution_id)
     assert inst is not None
-    before = {a["key"] for a in inst.graduate_attributes or []}
-    inst.graduate_attributes = out
+    before = {a["key"] for a in getattr(inst, kind.field) or []}
+    setattr(inst, kind.field, out)
     audit.record(
         db,
-        action="institution.graduate_attributes_update",
+        action=f"institution.{kind.field}_update",
         resource_type="institution",
         resource_id=inst.id,
         institution_id=inst.id,
@@ -109,9 +112,10 @@ def add_missing(
     attributes: list[GraduateAttribute],
     *,
     request_id: str | None = None,
+    kind: ListKind = GRADUATE_ATTRIBUTES,
 ) -> list[dict[str, Any]]:
-    """Append the attributes whose key is not on the list yet. Returns the ones added."""
-    current = institution_list(db, actor.institution_id)
+    """Append the entries whose key is not on the list yet. Returns the ones added."""
+    current = institution_list(db, actor.institution_id, kind)
     keys = {a["key"] for a in current}
     names = {a["name"].casefold() for a in current}
     added = [
@@ -125,5 +129,6 @@ def add_missing(
             actor,
             [AttributeIn.model_validate(a) for a in current + added],
             request_id=request_id,
+            kind=kind,
         )
     return added

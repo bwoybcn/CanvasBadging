@@ -540,18 +540,27 @@ describe("administration", () => {
           name: "University of Liverpool",
           description: "Graduate attributes and six templates.",
           attributes: ["Confidence", "Digital Fluency", "Global Citizenship"],
+          hallmarks: ["Research-connected teaching", "Active learning", "Authentic assessment"],
           templates: ["Confidence in practice", "AI literacy"],
         },
       ],
       "POST /api/v1/admin/template-packs/liverpool/install": {
         attributes: [{ key: "confidence", name: "Confidence" }],
+        hallmarks: [
+          { key: "research-connected", name: "Research-connected teaching" },
+          { key: "active-learning", name: "Active learning" },
+          { key: "authentic-assessment", name: "Authentic assessment" },
+        ],
         templates: [{ id: "t-1", name: "AI literacy" }, { id: "t-2", name: "Confidence in practice" }],
       },
     });
     renderAt("/admin/templates");
     expect(await screen.findByText("Graduate attributes: Confidence, Digital Fluency, Global Citizenship.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Add the University of Liverpool pack" }));
-    expect(await screen.findByText("Added 1 graduate attribute and 2 templates.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Liverpool Hallmarks: Research-connected teaching, Active learning, Authentic assessment."),
+    ).toBeInTheDocument();
+    expect(await screen.findByText("Added 1 graduate attribute, 3 hallmarks and 2 templates.")).toBeInTheDocument();
     expect(calls.some((c) => c.method === "POST" && c.url.endsWith("/liverpool/install"))).toBe(true);
   });
 
@@ -578,6 +587,25 @@ describe("administration", () => {
         { key: "confidence", name: "Confidence", description: null, framework: null, url: null },
         { key: null, name: "Teamwork", description: null, framework: null, url: null },
       ],
+    });
+  });
+  it("saves the Liverpool Hallmarks as a list of their own", async () => {
+    const calls = admin({
+      "GET /api/v1/admin/hallmarks": [],
+      "PUT /api/v1/admin/hallmarks": (body: unknown) =>
+        (body as { hallmarks: { key: string | null; name: string }[] }).hallmarks.map((a) => ({
+          ...a,
+          key: a.key ?? "active-learning",
+        })),
+    });
+    renderAt("/admin/hallmarks");
+    expect(await screen.findByText("No Liverpool Hallmarks yet.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Add a hallmark" }));
+    await userEvent.type(screen.getByLabelText("Name"), "Active learning");
+    await userEvent.click(screen.getByRole("button", { name: "Save Liverpool Hallmarks" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PUT")).toBe(true));
+    expect(calls.find((c) => c.method === "PUT")!.body).toEqual({
+      hallmarks: [{ key: null, name: "Active learning", description: null, framework: null, url: null }],
     });
   });
 });

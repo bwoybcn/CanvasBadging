@@ -102,6 +102,7 @@ interface FormState {
     learning_outcomes: string[];
     skills: Skill[];
     graduate_attributes: string[]; // keys from the institution's list
+    hallmarks: string[]; // keys from the institution's hallmark list
     asset_id: string | null;
     award_policy: string; // "" = institution default
   };
@@ -125,6 +126,7 @@ const EMPTY: FormState = {
     learning_outcomes: [""],
     skills: [],
     graduate_attributes: [],
+    hallmarks: [],
     asset_id: null,
     award_policy: "",
   },
@@ -152,6 +154,7 @@ function fromDefinition(d: Definition): FormState {
         : [""],
       skills: v.skills,
       graduate_attributes: (v.graduate_attributes ?? []).map((a) => a.key),
+      hallmarks: (v.hallmarks ?? []).map((a) => a.key),
       asset_id: v.asset_id,
       award_policy: v.award_policy ?? "",
     },
@@ -188,6 +191,9 @@ export function fromTemplate(t: BadgeTemplate, current: FormState): FormState {
       graduate_attributes: Array.isArray(d.graduate_attributes)
         ? d.graduate_attributes.filter((k): k is string => typeof k === "string")
         : [],
+      hallmarks: Array.isArray(d.hallmarks)
+        ? d.hallmarks.filter((k): k is string => typeof k === "string")
+        : [],
       asset_id: current.fields.asset_id,
     },
   };
@@ -209,6 +215,7 @@ export function toDraftFields(f: FormState["fields"]): DraftFields {
     learning_outcomes: f.learning_outcomes.map((o) => o.trim()).filter(Boolean),
     skills: f.skills.filter((k) => k.name.trim()),
     graduate_attributes: f.graduate_attributes,
+    hallmarks: f.hallmarks,
     asset_id: f.asset_id,
     award_policy: (f.award_policy || null) as DraftFields["award_policy"],
   };
@@ -1041,6 +1048,14 @@ export function CreateBadge() {
             current={existing.data?.working_version.graduate_attributes ?? []}
             onChange={(keys) => setF({ graduate_attributes: keys })}
           />
+          <GraduateAttributePicker
+            name="hallmarks"
+            description="Liverpool Hallmarks this badge's activity reflects (optional)"
+            available={cat?.hallmarks ?? []}
+            chosen={f.hallmarks}
+            current={existing.data?.working_version.hallmarks ?? []}
+            onChange={(keys) => setF({ hallmarks: keys })}
+          />
           <NumberInput
             renderLabel="Valid for (days, leave empty if it does not expire)"
             showArrows={false}
@@ -1131,6 +1146,16 @@ export function CreateBadge() {
                   f.graduate_attributes,
                   cat?.graduate_attributes ?? [],
                   existing.data?.working_version.graduate_attributes ?? [],
+                ).join(", ")}
+              </List.Item>
+            )}
+            {f.hallmarks.length > 0 && (
+              <List.Item>
+                Liverpool Hallmarks:{" "}
+                {attributeNames(
+                  f.hallmarks,
+                  cat?.hallmarks ?? [],
+                  existing.data?.working_version.hallmarks ?? [],
                 ).join(", ")}
               </List.Item>
             )}
@@ -1231,11 +1256,15 @@ export function attributeNames(
  * never drops it by surprise.
  */
 function GraduateAttributePicker({
+  name = "graduate-attributes",
+  description = "Graduate attributes this badge develops (optional)",
   available,
   chosen,
   current,
   onChange,
 }: {
+  name?: string;
+  description?: string;
   available: GraduateAttribute[];
   chosen: string[];
   current: GraduateAttribute[];
@@ -1249,8 +1278,8 @@ function GraduateAttributePicker({
   return (
     <View as="div" margin="small 0">
       <CheckboxGroup
-        name="graduate-attributes"
-        description="Graduate attributes this badge develops (optional)"
+        name={name}
+        description={description}
         value={chosen}
         onChange={(value) =>
           // Keep the institution's order whatever order they were ticked in.

@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# University of Liverpool starter pack: graduate attributes and badge templates.
+# University of Liverpool starter pack: graduate attributes, Liverpool Hallmarks and badge
+# templates.
 #
-# DRAFT WORDING. This is a starting point to check with the Centre for Innovation in Education
+# DRAFT WORDING. The names of the three graduate attributes and the three hallmarks are the
+# University's own (Liverpool Curriculum Framework, checked 12 December 2026). The descriptions,
+# and which hallmarks each template carries, are ours. This is a starting point to check with the Centre for Innovation in Education
 # (CIE) before a pilot, not wording the University has agreed. Check in particular whether the
 # graduate attributes changed when the Liverpool Curriculum Framework was relaunched as the
 # Liverpool Learning Framework.
@@ -20,7 +23,7 @@
 [pack]
 key = "liverpool"
 name = "University of Liverpool"
-description = "The three graduate attributes of the Liverpool Curriculum Framework (Confidence, Digital Fluency, Global Citizenship) and six badge templates written around them: one for each attribute, plus sustainability literacy, AI literacy and Year in Industry."
+description = "The three graduate attributes of the Liverpool Curriculum Framework (Confidence, Digital Fluency, Global Citizenship), its three Liverpool Hallmarks (Research-connected teaching, Active learning, Authentic assessment) and six badge templates written around them: one for each attribute, plus sustainability literacy, AI literacy and Year in Industry."
 
 # ---- graduate attributes ------------------------------------------------------------------
 # key: a short fixed identifier. Never change a key once badges use it; change the name instead.
@@ -46,8 +49,34 @@ framework = "Liverpool Curriculum Framework"
 url = "https://www.liverpool.ac.uk/centre-for-innovation-in-education/curriculum-resources/"
 description = "Students understand the global and local contexts of their discipline. They act ethically, value diversity and different perspectives, and consider the social and environmental effects of what they do."
 
+# ---- Liverpool Hallmarks ------------------------------------------------------------------
+# The hallmarks of the Liverpool Curriculum Framework. A badge carries one when the activity it
+# recognises has that character. Same rules as attributes: never change a key once badges use it.
+
+[[hallmarks]]
+key = "research-connected"
+name = "Research-connected teaching"
+framework = "Liverpool Curriculum Framework"
+url = "https://www.liverpool.ac.uk/centre-for-innovation-in-education/curriculum-resources/"
+description = "Brings current research into what students learn, and develops students as producers of knowledge, not only consumers of it. A badge reflects it when the student took part in real research or enquiry, such as a research internship or a student-led project."
+
+[[hallmarks]]
+key = "active-learning"
+name = "Active learning"
+framework = "Liverpool Curriculum Framework"
+url = "https://www.liverpool.ac.uk/centre-for-innovation-in-education/curriculum-resources/"
+description = "Students learn by doing: taking part, working with others, reflecting and using feedback to judge their own progress. A badge reflects it when the student took an active, hands-on role."
+
+[[hallmarks]]
+key = "authentic-assessment"
+name = "Authentic assessment"
+framework = "Liverpool Curriculum Framework"
+url = "https://www.liverpool.ac.uk/centre-for-innovation-in-education/curriculum-resources/"
+description = "Tasks that mirror real work beyond university and ask students to apply what they know in a meaningful, joined-up way. A badge reflects it when the evidence is real-world work, such as a placement, a project for a partner or a public-facing role."
+
 # ---- badge templates ----------------------------------------------------------------------
-# Each template pre-fills a new badge. "graduate_attributes" lists attribute keys from above.
+# Each template pre-fills a new badge. "graduate_attributes" lists attribute keys from above,
+# and "hallmarks" lists hallmark keys.
 # demonstration_kind: attending | participating | completing | demonstrating | assessed
 # award_policy (optional): automatic | lecturer_confirmed | manual. Left out, the institution's
 # default applies.
@@ -71,6 +100,7 @@ achievement_type = "Badge"
 demonstration_kind = "demonstrating"
 evidence_description = "The presentation, role or task, confirmed by a member of staff, and the student's reflection."
 graduate_attributes = ["confidence"]
+hallmarks = ["active-learning"]
 skills = [{ name = "Communication" }, { name = "Leadership" }, { name = "Resilience" }]
 
 [templates.defaults.artwork]
@@ -96,6 +126,7 @@ achievement_type = "Badge"
 demonstration_kind = "demonstrating"
 evidence_description = "The digital artefact and the student's commentary, checked against the brief."
 graduate_attributes = ["digital-fluency"]
+hallmarks = ["active-learning"]
 skills = [{ name = "Digital content creation" }, { name = "Information literacy" }]
 
 [templates.defaults.artwork]
@@ -121,6 +152,7 @@ achievement_type = "Badge"
 demonstration_kind = "demonstrating"
 evidence_description = "Confirmation of the student's contribution from a member of staff or the project lead, and the student's reflection."
 graduate_attributes = ["global-citizenship"]
+hallmarks = ["authentic-assessment"]
 skills = [{ name = "Intercultural awareness" }, { name = "Ethical reasoning" }, { name = "Teamwork" }]
 
 [templates.defaults.artwork]
@@ -146,6 +178,7 @@ achievement_type = "Badge"
 demonstration_kind = "demonstrating"
 evidence_description = "The student's analysis and proposal, checked against the brief."
 graduate_attributes = ["global-citizenship"]
+hallmarks = ["active-learning"]
 skills = [{ name = "Sustainability" }, { name = "Critical thinking" }, { name = "Systems thinking" }]
 
 [templates.defaults.artwork]
@@ -172,6 +205,7 @@ achievement_type = "Badge"
 demonstration_kind = "demonstrating"
 evidence_description = "The student's work and their AI-use log or commentary, checked against the brief."
 graduate_attributes = ["digital-fluency"]
+hallmarks = ["active-learning"]
 skills = [{ name = "AI literacy" }, { name = "Critical evaluation" }, { name = "Academic integrity" }]
 
 [templates.defaults.artwork]
@@ -198,6 +232,7 @@ demonstration_kind = "completing"
 evidence_description = "Employer's end-of-placement report and the student's reflective report, both confirmed by the placement tutor."
 award_policy = "manual"
 graduate_attributes = ["confidence", "global-citizenship"]
+hallmarks = ["authentic-assessment"]
 skills = [{ name = "Professional practice" }, { name = "Teamwork" }, { name = "Communication" }]
 
 [templates.defaults.artwork]

@@ -30,6 +30,7 @@ function form(fields: Record<string, unknown> = {}) {
       learning_outcomes: ["LO"],
       skills: [],
       graduate_attributes: [],
+      hallmarks: [],
       asset_id: null,
       award_policy: "",
       ...fields,
@@ -137,12 +138,13 @@ describe("graduate attributes on a badge", () => {
         org_unit_id: null,
         org_unit_name: null,
         status: "active",
-        defaults: { title: "Year in Industry: [organisation]", graduate_attributes: ["confidence", 3] },
+        defaults: { title: "Year in Industry: [organisation]", graduate_attributes: ["confidence", 3], hallmarks: ["authentic-assessment"] },
       },
       form(),
     );
     expect(s.fields.graduate_attributes).toEqual(["confidence"]);
     expect(toDraftFields(s.fields).graduate_attributes).toEqual(["confidence"]);
+    expect(toDraftFields(s.fields).hallmarks).toEqual(["authentic-assessment"]);
   });
 
   it("are named from the list, or from the draft's own copy once the list has moved on", () => {

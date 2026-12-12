@@ -115,7 +115,11 @@ def test_the_liverpool_pack_installs_once_and_its_templates_tag_new_badges(
         "Year in Industry",
     ]
     # Installing again adds nothing and leaves what is there alone.
-    assert w.post("admin", INSTALL, {}).json() == {"attributes": [], "templates": []}
+    assert w.post("admin", INSTALL, {}).json() == {
+        "attributes": [],
+        "hallmarks": [],
+        "templates": [],
+    }
     assert w.post("admin", "/api/v1/admin/template-packs/nope/install", {}).status_code == 404
 
     # Authors see the list next to the categories.

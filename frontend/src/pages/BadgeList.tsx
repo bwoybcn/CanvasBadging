@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Button, Pill, Table, Text } from "@instructure/ui";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "../api";
 import { useAuth } from "../auth";
 import { AppLink } from "../components/AppLink";
+import { canGroup, GroupByChoice, type Grouping, groupItems } from "../components/GroupBy";
 import { ErrorAlert, Loading, Page } from "../components/Page";
 import { TableScroll } from "../components/TableScroll";
 
@@ -73,6 +75,7 @@ function BadgeTable({
 export function BadgeList() {
   const { token } = useAuth();
   const navigate = useNavigate();
+  const [by, setBy] = useState<Grouping>("source");
   const q = useQuery({
     queryKey: ["achievements"],
     queryFn: () =>
@@ -92,9 +95,14 @@ export function BadgeList() {
       {q.data && q.data.items.length === 0 && (
         <Text as="p">No badges yet. Create one to get started.</Text>
       )}
-      {q.data && q.data.items.length > 0 && (
-        <BadgeTable items={q.data.items} caption="Badges in your courses" />
+      {q.data && q.data.items.length > 0 && canGroup(q.data.items) && (
+        <GroupByChoice value={by} onChange={setBy} sourceLabel="No grouping" />
       )}
+      {q.data &&
+        q.data.items.length > 0 &&
+        groupItems(q.data.items, by, () => "Badges in your courses").map(([group, items]) => (
+          <BadgeTable key={group} items={items} caption={group} />
+        ))}
     </Page>
   );
 }

@@ -119,6 +119,8 @@ export interface Catalogue {
   review_checklist: string[];
   /** The institution's graduate attributes, to tag a badge with. */
   graduate_attributes?: GraduateAttribute[];
+  /** The institution's Liverpool Hallmarks, to tag a badge with (same shape). */
+  hallmarks?: GraduateAttribute[];
 }
 
 export type Skill = Api.Skill;
@@ -131,6 +133,7 @@ export interface TemplatePack {
   name: string;
   description: string;
   attributes: string[];
+  hallmarks?: string[];
   templates: string[];
 }
 
@@ -148,6 +151,8 @@ export interface DraftFields {
   skills?: Skill[] | null;
   /** Keys from the institution's graduate attribute list. */
   graduate_attributes?: string[] | null;
+  /** Keys from the institution's hallmark list. */
+  hallmarks?: string[] | null;
   asset_id?: string | null;
   award_policy?: AwardPolicy | null;
 }
@@ -202,6 +207,7 @@ export interface Version {
   validity_days: number | null;
   skills: Skill[];
   graduate_attributes: GraduateAttribute[];
+  hallmarks?: GraduateAttribute[];
   asset_id: string | null;
   award_policy: AwardPolicy | null;
   credit_claim_approved: boolean;
@@ -257,6 +263,9 @@ export interface DefinitionSummary {
   updated_at: string;
   course_title?: string | null;
   can_award?: boolean;
+  /** Graduate attribute and hallmark names on the version listed, for grouping. */
+  attribute_names?: string[];
+  hallmark_names?: string[];
 }
 
 export type Asset = Api.AssetOut;
@@ -498,6 +507,7 @@ export interface CredentialDetail extends CredentialSummary {
   learning_outcomes: string[];
   skills: { name: string | null; url: string | null; framework?: string | null }[];
   graduate_attributes?: { name: string | null; description?: string | null; framework?: string | null }[];
+  hallmarks?: { name: string | null; description?: string | null; framework?: string | null }[];
   evidence: Evidence[];
   issuer: { name: string; id: string; url: string | null; institution: string };
   verification: Verification;

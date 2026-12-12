@@ -25,7 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from opencredential import audit
-from opencredential.authoring.attributes import GRADUATE_ATTRIBUTE_TYPE
+from opencredential.authoring.attributes import GRADUATE_ATTRIBUTE_TYPE, HALLMARK_TYPE
 from opencredential.db.models import (
     AchievementVersion,
     Credential,
@@ -193,7 +193,8 @@ def public_view(
                 "framework": a.get("targetFramework"),
             }
             for a in achievement.get("alignment") or []
-            if isinstance(a, dict) and a.get("targetType") != GRADUATE_ATTRIBUTE_TYPE
+            if isinstance(a, dict)
+            and a.get("targetType") not in (GRADUATE_ATTRIBUTE_TYPE, HALLMARK_TYPE)
         ],
         # Graduate attributes travel as alignments too, marked with their own target type.
         "graduate_attributes": [
@@ -204,6 +205,16 @@ def public_view(
             }
             for a in achievement.get("alignment") or []
             if isinstance(a, dict) and a.get("targetType") == GRADUATE_ATTRIBUTE_TYPE
+        ],
+        # Hallmarks (0018), the same way.
+        "hallmarks": [
+            {
+                "name": a.get("targetName"),
+                "description": a.get("targetDescription"),
+                "framework": a.get("targetFramework"),
+            }
+            for a in achievement.get("alignment") or []
+            if isinstance(a, dict) and a.get("targetType") == HALLMARK_TYPE
         ],
         "issuer": {
             "name": issuer_doc.get("name") or issuer.name,

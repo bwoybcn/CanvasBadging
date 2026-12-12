@@ -4,6 +4,9 @@
  * or Digital Fluency. Authors tag badges with them; issued badges carry them, so anyone checking
  * a badge sees which attributes it develops. Editing the list never changes a badge already
  * published.
+ *
+ * Liverpool Hallmarks are a second list with the same rules (migration 0018), edited by the
+ * same editor on their own page.
  */
 import { Alert, Button, Flex, Heading, Text, TextInput, View } from "@instructure/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -47,12 +50,61 @@ export function toAttributesIn(rows: Row[]): GraduateAttributeIn[] {
     }));
 }
 
-export function GraduateAttributes() {
+/** How one of the institution's lists is fetched, saved and named on screen. */
+interface ListKind {
+  path: string;
+  bodyKey: "attributes" | "hallmarks";
+  queryKey: string;
+  singular: string; // "attribute"
+  plural: string; // "graduate attributes"
+}
+
+const ATTRIBUTES: ListKind = {
+  path: "/api/v1/admin/graduate-attributes",
+  bodyKey: "attributes",
+  queryKey: "graduate-attributes",
+  singular: "attribute",
+  plural: "graduate attributes",
+};
+
+const HALLMARKS: ListKind = {
+  path: "/api/v1/admin/hallmarks",
+  bodyKey: "hallmarks",
+  queryKey: "hallmarks",
+  singular: "hallmark",
+  plural: "Liverpool Hallmarks",
+};
+
+function useList(kind: ListKind) {
   const { token } = useAuth();
-  const q = useQuery({
-    queryKey: ["graduate-attributes"],
-    queryFn: () => apiFetch<GraduateAttribute[]>("/api/v1/admin/graduate-attributes", token),
+  return useQuery({
+    queryKey: [kind.queryKey],
+    queryFn: () => apiFetch<GraduateAttribute[]>(kind.path, token),
   });
+}
+
+export function Hallmarks() {
+  const q = useList(HALLMARKS);
+  return (
+    <AdminPage title="Liverpool Hallmarks" instOnly>
+      <Text as="p">
+        The hallmarks of the Liverpool Curriculum Framework, such as Active learning. Authors tick the ones a badge&apos;s
+        activity reflects, every badge awarded from it names them, and students can group their badges by them. Changing
+        this list never changes a badge that is already published.
+      </Text>
+      <Text as="p">
+        To add the three Liverpool Hallmarks with draft descriptions, install the University of Liverpool pack on{" "}
+        <AppLink to="/admin/templates">Badge templates</AppLink>.
+      </Text>
+      {q.isPending && <Loading what="hallmarks" />}
+      {q.isError && <ErrorAlert error={q.error} />}
+      {q.data && <Editor key={q.data.map((a) => a.key).join()} initial={q.data} kind={HALLMARKS} />}
+    </AdminPage>
+  );
+}
+
+export function GraduateAttributes() {
+  const q = useList(ATTRIBUTES);
   return (
     <AdminPage title="Graduate attributes" instOnly>
       <Text as="p">
@@ -66,12 +118,12 @@ export function GraduateAttributes() {
       </Text>
       {q.isPending && <Loading what="graduate attributes" />}
       {q.isError && <ErrorAlert error={q.error} />}
-      {q.data && <Editor key={q.data.map((a) => a.key).join()} initial={q.data} />}
+      {q.data && <Editor key={q.data.map((a) => a.key).join()} initial={q.data} kind={ATTRIBUTES} />}
     </AdminPage>
   );
 }
 
-function Editor({ initial }: { initial: GraduateAttribute[] }) {
+function Editor({ initial, kind }: { initial: GraduateAttribute[]; kind: ListKind }) {
   const { token } = useAuth();
   const qc = useQueryClient();
   const [rows, setRows] = useState<Row[]>(initial.map(toRow));
@@ -79,17 +131,17 @@ function Editor({ initial }: { initial: GraduateAttribute[] }) {
     setRows(rows.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
   const save = useMutation({
     mutationFn: () =>
-      apiSend<GraduateAttribute[]>("/api/v1/admin/graduate-attributes", token, "PUT", {
-        attributes: toAttributesIn(rows),
+      apiSend<GraduateAttribute[]>(kind.path, token, "PUT", {
+        [kind.bodyKey]: toAttributesIn(rows),
       }),
     onSuccess: (d) => {
-      qc.setQueryData(["graduate-attributes"], d);
+      qc.setQueryData([kind.queryKey], d);
       qc.invalidateQueries({ queryKey: ["categories"] });
     },
   });
   return (
     <View as="div" maxWidth="40rem">
-      {rows.length === 0 && <Text as="p">No graduate attributes yet.</Text>}
+      {rows.length === 0 && <Text as="p">No {kind.plural} yet.</Text>}
       {rows.map((r, i) => (
         <View
           key={r.key ?? `new-${i}`}
@@ -101,7 +153,7 @@ function Editor({ initial }: { initial: GraduateAttribute[] }) {
           display="block"
         >
           <Heading level="h2" margin="0 0 x-small">
-            {r.name.trim() || `New attribute ${i + 1}`}
+            {r.name.trim() || `New ${kind.singular} ${i + 1}`}
           </Heading>
           <TextInput maxLength={80} renderLabel="Name" value={r.name} onChange={change(i, "name")} />
           <LimitedTextArea
@@ -130,10 +182,10 @@ function Editor({ initial }: { initial: GraduateAttribute[] }) {
               interaction={i === 0 ? "disabled" : "enabled"}
               onClick={() => setRows([...rows.slice(0, i - 1), rows[i], rows[i - 1], ...rows.slice(i + 1)])}
             >
-              Move {r.name.trim() || `attribute ${i + 1}`} up
+              Move {r.name.trim() || `${kind.singular} ${i + 1}`} up
             </Button>
             <Button size="small" onClick={() => setRows(rows.filter((_, j) => j !== i))}>
-              Remove {r.name.trim() || `attribute ${i + 1}`}
+              Remove {r.name.trim() || `${kind.singular} ${i + 1}`}
             </Button>
           </Flex>
         </View>
@@ -142,7 +194,7 @@ function Editor({ initial }: { initial: GraduateAttribute[] }) {
         interaction={rows.length >= MAX ? "disabled" : "enabled"}
         onClick={() => setRows([...rows, { key: null, name: "", description: "", framework: "", url: "" }])}
       >
-        Add an attribute
+        Add {kind.singular === "attribute" ? "an attribute" : "a hallmark"}
       </Button>
       {save.isError && <ErrorAlert error={save.error} />}
       {save.isSuccess && (
@@ -152,7 +204,7 @@ function Editor({ initial }: { initial: GraduateAttribute[] }) {
       )}
       <View as="div" margin="small 0">
         <Button color="primary" onClick={() => save.mutate()} interaction={save.isPending ? "disabled" : "enabled"}>
-          Save graduate attributes
+          Save {kind.plural}
         </Button>
       </View>
     </View>

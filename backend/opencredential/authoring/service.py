@@ -106,6 +106,7 @@ CONTENT_FIELDS = (
     "validity_days",
     "skills",
     "graduate_attributes",
+    "hallmarks",
     "asset_id",
     "award_policy",
 )
@@ -139,6 +140,11 @@ class DraftFields(BaseModel):
         default=None,
         max_length=20,
         description="Keys from the institution's graduate attribute list",
+    )
+    hallmarks: list[str] | None = Field(
+        default=None,
+        max_length=20,
+        description="Keys from the institution's hallmark list",
     )
     asset_id: uuid.UUID | None = None
     award_policy: str | None = Field(
@@ -217,6 +223,10 @@ def _apply(db: Session, version: AchievementVersion, fields: DraftFields) -> Non
             value = attributes.snapshot(
                 db, version.institution_id, value or [], version.graduate_attributes
             )
+        if key == "hallmarks":
+            value = attributes.snapshot(
+                db, version.institution_id, value or [], version.hallmarks, attributes.HALLMARKS
+            )
         if key == "achievement_type":
             value = value or "Badge"
         if key == "demonstration_kind":
@@ -276,6 +286,7 @@ def create(
         demonstration_kind="completing",
         skills=[],
         graduate_attributes=[],
+        hallmarks=[],
     )
     _apply(db, version, fields)
     db.add(version)
@@ -651,6 +662,9 @@ def _content_hash(db: Session, version: AchievementVersion) -> str:
     # the hash they were reviewed with.
     if not content["graduate_attributes"]:
         del content["graduate_attributes"]
+    # Likewise for hallmarks (0018).
+    if not content["hallmarks"]:
+        del content["hallmarks"]
     content["rules"] = rules_store.strip_ids(rules) if rules else None
     blob = json.dumps(content, sort_keys=True, default=str, separators=(",", ":"))
     return hashlib.sha256(blob.encode()).hexdigest()
