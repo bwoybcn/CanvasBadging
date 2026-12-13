@@ -6,7 +6,7 @@ Email is never an identifier (§12.2): it is nullable so erasure can clear it.
 
 from __future__ import annotations
 
-from sqlalchemy import Index, UniqueConstraint, false, text
+from sqlalchemy import Index, UniqueConstraint, false, text, true
 
 from opencredential.db.base import Base, TenantMixin, choice, tenant_args, tenant_fk
 from opencredential.db.models._types import (
@@ -50,6 +50,13 @@ class User(TenantMixin, Base):
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     #: Canvas's Student View "Test Student": may look around, but is never listed or awarded.
     is_test_user: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    #: Email choices (migration 0020, product review recommendation 5). Each person can switch
+    #: off either kind of email; the institution can switch all email off in its policy.
+    email_badges: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    email_tasks: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    #: When the last "waiting for you" email went to this person. Only work that arrived since
+    #: then makes another one, so nobody is sent the same list every morning.
+    tasks_emailed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ExternalIdentity(TenantMixin, Base):

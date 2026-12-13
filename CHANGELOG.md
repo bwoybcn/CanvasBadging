@@ -16,6 +16,14 @@ All notable changes to this project are documented here. The format follows
   its old title until it is pasted again from `oc lti config`.
 
 ### Added
+- **Email notifications** (product review recommendation 5, migration 0020). Students are
+  emailed when a badge is issued to them or withdrawn (batched: one email per person for
+  everything waiting, after `OC_MAIL_BATCH_MINUTES`); staff get a weekday
+  morning email listing what is waiting for them, only when something new arrived. Plain text,
+  one-click unsubscribe, per-person choices on the home page (`/api/v1/learners/me/email`), an
+  institution-wide switch (`email_notifications` in the awarding policy), and nothing sent to
+  Test Student, demonstration data or erased people. Sent through the university's SMTP relay
+  (`OC_SMTP_*`); `OC_MAIL_BACKEND=off` by default.
 - **The home page starts with what is waiting for you** (product review recommendation 6).
   Staff see awards to confirm, badges to review, their badges sent back by a reviewer, badges
   whose Canvas requirement changed and, for institution administrators, unfinished setup steps;

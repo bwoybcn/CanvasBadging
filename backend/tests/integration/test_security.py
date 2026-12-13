@@ -43,6 +43,9 @@ STUDENT_OWN_COURSE = {("POST", "/api/v1/courses/{course_id}/sync")}
 # Anyone signed in may swap their own valid session token for a fresh one. It changes nothing
 # but their own session (limits are covered in test_session_renewal.py).
 OWN_SESSION = {("POST", "/api/v1/session/renew")}
+# Anyone signed in may change which emails they themselves get (recommendation 5). The route
+# takes no ids, so it can only ever change the caller's own choices.
+OWN_SETTINGS = {("PUT", "/api/v1/learners/me/email")}
 
 # Mutating routes a student may legitimately call. With another learner's ids they must still
 # answer 404 (checked below); with their own they succeed.
@@ -166,7 +169,7 @@ def test_student_cannot_change_anything_that_is_not_theirs(two_worlds: dict[str,
         if method not in MUTATING or (method, path) == ("POST", "/api/v1/verify"):
             continue
         r = _call(a.client, method, _fill(path, ids), a.h("s1"))
-        if (method, path) in OWN_SESSION:
+        if (method, path) in OWN_SESSION | OWN_SETTINGS:
             assert r.status_code == 200, (path, r.status_code)
             continue
         if (method, path) in STUDENT_OWN_COURSE:

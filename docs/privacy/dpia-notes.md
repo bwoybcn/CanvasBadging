@@ -36,9 +36,20 @@ choice.
 | Audit events (actor, action, resource, time) | System | `audit_events` (append-only) | Institution administrators | 7 years (`audit_event_years`, minimum 1) |
 | Canvas OAuth tokens (for the integration account) | Canvas | encrypted at rest | Nobody (server use only) | Until revoked |
 | Failed job records | System | job queue | Administrators | 90 days (`failed_job_days`) |
+| Emails owed to a student about their badges (which badge, issued or withdrawn, when sent; no address) | Issuance and revocation | `email_outbox` | Administrators | Kept with the credential; queued ones are cancelled on erasure |
+| Email choices (badge emails on or off, "waiting for you" emails on or off, when the last one went) | The person | `users` | The person | While the account is active |
 | LTI launch state | System | `lti_launch_state` | Nobody | 10 minutes (`OC_LTI_STATE_TTL_SECONDS`; the clean-up job follows the same setting) |
 
 No special category data is processed. Marks are processed only once released in Canvas.
+
+**Email** (product review recommendation 5, sent only when the service has a mail relay): the
+address Canvas gave is used to tell a student a badge was issued to them or withdrawn, and to
+tell staff what is waiting for them. An email holds badge titles, the issuer's name, a
+withdrawal's reason and counts of waiting work; never a mark, another student's name or a
+Canvas identifier. The address is read at the moment of sending, so an erased person is never
+emailed. Each person can switch either kind off (home page, or the link in every email), and
+the institution can switch all email off. The emails pass through the university's own mail
+relay; no other mail service is involved.
 
 ## 3. What goes into a credential, and what becomes public
 

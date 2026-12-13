@@ -28,6 +28,13 @@ In **My badges** you can, for each badge:
 | **Stop sharing** | Turns the link off straight away. Your badge is **not** revoked, and credential files you downloaded keep verifying. Turning sharing on again creates a new link. |
 | **Add to LinkedIn** | Copyable values for LinkedIn's "Add license or certification" form, and a button that opens that form pre-filled. |
 
+## Emails about your badges
+
+When a badge is awarded to you, Badges emails the address Canvas has for you, once, a few
+minutes later (several badges awarded together arrive as one email). If a badge of yours is
+ever withdrawn, you are told why. To stop these emails, use the link at the foot of any of
+them, or untick the choice under **Email from Badges** on the home page.
+
 ## The certificate and the credential file
 
 The certificate is a copy for people to read. It says so at the bottom, and it shows the date it

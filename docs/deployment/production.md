@@ -96,6 +96,32 @@ was created in development or is wrapped with the committed development key-encr
 | `OC_RATE_LIMIT_SIGNIN_PER_MINUTE` | `600`: LTI login and launch steps one client address may make a minute. A whole campus can share an address, so keep it generous. | no |
 | `OC_ALERT_WEBHOOK_URL` / `OC_ALERT_WEBHOOK_FORMAT` | a chat channel webhook told when background jobs fail; `text` (Slack-style) or `teams` (a Microsoft Teams workflow) | no |
 | `OC_CANVAS_TIMEOUT_SECONDS` / `OC_CANVAS_MAX_RETRIES` | `20` / `4` | no |
+| `OC_MAIL_BACKEND` | `smtp` to send email, `off` (the default) to send none. See [Email](#email). | no |
+| `OC_MAIL_FROM` / `OC_MAIL_REPLY_TO` | `Badges <badges@liverpool.ac.uk>` / the badges help address | with `smtp` |
+| `OC_SMTP_HOST` / `OC_SMTP_PORT` / `OC_SMTP_SECURITY` | the university relay, `587`, `starttls` (or `465` and `tls`) | with `smtp` |
+| `OC_SMTP_USERNAME` / `OC_SMTP_PASSWORD` | the relay account, if it needs one | no |
+| `OC_MAIL_BATCH_MINUTES` | `10`: how long a badge email waits, so awards made together arrive as one email | no |
+
+### Email
+
+With `OC_MAIL_BACKEND=smtp` the worker sends two kinds of plain-text email:
+
+- **To students**, about their own badges: one email when a badge is issued to them, and one
+  if a badge of theirs is withdrawn, with the reason given. Emails wait
+  `OC_MAIL_BATCH_MINUTES` and go out every five minutes, one email per person for everything
+  waiting, so a cohort's awards confirmed together arrive as one email each.
+- **To staff**, at 07:00 UTC on weekdays: what is waiting for them (the home page's
+  "Waiting for you" list), only when something new has arrived since their last such email.
+
+Emails go to the address Canvas gives at launch or in the class list (the course's LTI
+privacy level must include email). Nobody without one is emailed, nor is Canvas's Test
+Student, nor anyone in a demonstration institution. Every email has an unsubscribe link (also
+offered to mail programs as one-click `List-Unsubscribe`), each person can switch either kind
+off on the home page, and an institution administrator can switch all email off under
+Administration, Awarding policy. While `OC_MAIL_BACKEND` is `off`, badge emails stay queued
+and go once email is switched on. Production refuses `file`, the placeholder sender address,
+and `OC_SMTP_SECURITY=none` except for a relay on the same host. The unsubscribe links use
+`OC_PUBLIC_BASE_URL`.
 
 Signer: `OC_ENV`, `SIGNER_DATABASE_URL` (as `oc_signer`), `SIGNER_KEK` (32 bytes, base64),
 `OC_SIGNER_SHARED_SECRET`, and optionally `SIGNER_PORT`.

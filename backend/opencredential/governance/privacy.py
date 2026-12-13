@@ -33,6 +33,7 @@ from opencredential.db.models import (
     CredentialEvidence,
     CredentialStatus,
     EligibilityEvaluation,
+    EmailOutbox,
     ErasedIdentity,
     ExternalIdentity,
     LmsModuleProgress,
@@ -121,6 +122,7 @@ def export(
         "credential_status": rows(CredentialStatus, CredentialStatus.credential_id.in_(cred_ids)),
         "evidence": rows(CredentialEvidence, CredentialEvidence.credential_id.in_(cred_ids)),
         "share_links": rows(ShareGrant, ShareGrant.credential_id.in_(cred_ids)),
+        "emails": rows(EmailOutbox, EmailOutbox.user_id == user_id),
     }
     audit.record(
         db,
@@ -245,6 +247,14 @@ def erase(
             update(Membership)
             .where(Membership.user_id == user_id, Membership.revoked_at.is_(None))
             .values(revoked_at=now)
+        )
+    )
+    # Nothing more is emailed to them, even what was queued before the erasure.
+    counts["emails_cancelled"] = _n(
+        db.execute(
+            update(EmailOutbox)
+            .where(EmailOutbox.user_id == user_id, EmailOutbox.status == "pending")
+            .values(status="skipped", note="personal data erased")
         )
     )
     user.display_name = None

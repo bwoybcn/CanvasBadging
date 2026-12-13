@@ -66,6 +66,8 @@ export type GrantableRole = Api.GrantableRoleOut;
 /** One line of the home page's to-do list, and the list itself. */
 export type Task = Api.TaskOut;
 export type Todo = Api.TodoOut;
+/** Which emails the signed-in person gets. */
+export type EmailChoices = Api.EmailChoicesOut;
 
 /** The course a Canvas launch opened Badges in. */
 export type LaunchCourse = Api.LaunchCourseOut;

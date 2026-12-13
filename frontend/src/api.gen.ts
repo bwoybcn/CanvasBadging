@@ -85,6 +85,7 @@ export interface AwardPolicyIn {
   revokers?: ("lecturer" | "issuer_manager" | "dept_admin" | "inst_admin")[] | null;
   dept_admins_may_delegate?: boolean | null;
   course_activation_required?: boolean | null;
+  email_notifications?: boolean | null;
 }
 
 export interface AwardsRejectIn {
@@ -374,6 +375,20 @@ export interface DraftFields {
   asset_id?: string | null;
   /** automatic | lecturer_confirmed | manual | null (default) */
   award_policy?: string | null;
+}
+
+export interface EmailChoicesIn {
+  badges?: boolean | null;
+  tasks?: boolean | null;
+}
+
+/** Which emails this person gets (product review recommendation 5). */
+export interface EmailChoicesOut {
+  address: string | null;
+  badges: boolean;
+  tasks: boolean;
+  offer_tasks: boolean;
+  service_on: boolean;
 }
 
 export interface EraseIn {

@@ -34,6 +34,7 @@ from opencredential.brand import PRODUCT_NAME
 from opencredential.logging import configure_logging, get_logger
 from opencredential.public import routes as public_routes
 from opencredential.public import share as share_routes
+from opencredential.public import unsubscribe as unsubscribe_routes
 from opencredential.settings import Settings, get_settings
 from opencredential.startup import check_production_safety
 
@@ -78,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(credentials.router)
     app.include_router(public_routes.router)
     app.include_router(share_routes.router)
+    app.include_router(unsubscribe_routes.router)
     if settings.dev_login_enabled:
         app.include_router(dev.router)
 

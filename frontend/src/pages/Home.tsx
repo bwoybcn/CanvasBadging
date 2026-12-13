@@ -2,6 +2,7 @@
 import {
   Alert,
   Button,
+  Checkbox,
   Heading,
   List,
   Spinner,
@@ -18,6 +19,7 @@ import {
   problemText,
   roleLabel,
   type Course,
+  type EmailChoices,
   type Me,
   type Task,
   type Todo,
@@ -116,6 +118,7 @@ export function Home() {
               ? "Use the links above to create, review and award badges, and to see your students' progress."
               : 'Use the links above to see the badges in your courses and your progress. In "My badges" you can download, share and add your badges to LinkedIn.'}
         </Text>
+        <EmailChoicesSection />
         {user.session_method === "dev" && (
           <Button margin="medium 0 0" onClick={() => setToken(null)}>
             Sign out
@@ -487,6 +490,70 @@ function TaskLine({ task }: { task: Task }) {
         {task.detail}
         {since}
       </Text>
+    </View>
+  );
+}
+
+/** Which emails this person gets (product review recommendation 5). Each choice saves at once. */
+function EmailChoicesSection() {
+  const { token } = useAuth();
+  const qc = useQueryClient();
+  const choices = useQuery({
+    queryKey: ["email-choices", token],
+    queryFn: () => apiFetch<EmailChoices>("/api/v1/learners/me/email", token),
+  });
+  const save = useMutation({
+    mutationFn: (change: { badges?: boolean; tasks?: boolean }) =>
+      apiSend<EmailChoices>("/api/v1/learners/me/email", token, "PUT", change),
+    onSuccess: (data) => qc.setQueryData(["email-choices", token], data),
+  });
+  const c = choices.data;
+  if (!c || typeof c.badges !== "boolean") return null;
+  return (
+    <View
+      as="section"
+      aria-labelledby="oc-email"
+      display="block"
+      margin="medium 0"
+      data-testid="email-choices"
+    >
+      <Heading level="h2" id="oc-email" margin="0 0 small">
+        Email from Badges
+      </Heading>
+      {!c.service_on && (
+        <Text as="p">
+          Badges does not send email here at the moment. Your choices are kept
+          for when it does.
+        </Text>
+      )}
+      {c.service_on && (
+        <Text as="p">
+          {c.address
+            ? `Emails go to ${c.address}, the address Canvas has for you.`
+            : "Canvas has not given Badges an email address for you, so no email can be sent."}
+        </Text>
+      )}
+      <Checkbox
+        label="Email me when I am awarded a badge, or a badge of mine is withdrawn"
+        checked={c.badges}
+        disabled={save.isPending}
+        onChange={(e) => save.mutate({ badges: e.target.checked })}
+      />
+      {c.offer_tasks && (
+        <View as="div" margin="x-small 0 0">
+          <Checkbox
+            label="On weekday mornings, email me what is waiting for me, when something new has arrived"
+            checked={c.tasks}
+            disabled={save.isPending}
+            onChange={(e) => save.mutate({ tasks: e.target.checked })}
+          />
+        </View>
+      )}
+      {save.isError && (
+        <Text as="p" color="danger">
+          {problemText(save.error)}
+        </Text>
+      )}
     </View>
   );
 }

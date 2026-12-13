@@ -30,6 +30,11 @@ has sent you to review, your own badges a reviewer has sent back, and badges who
 or assignment has changed. Each line says how many there are and how long the oldest has
 waited, and links to the page where you deal with it. When nothing is waiting, it says so.
 
+If your university has switched email on, you also get the same list by email on weekday
+mornings, but only when something new has arrived since the last one. Students are emailed
+when a badge is awarded to them. Either email can be switched off under **Email from Badges** on
+the home page.
+
 ## Create a badge
 
 Choose **Badges → Create a badge**. The wizard has seven steps. You cannot move on

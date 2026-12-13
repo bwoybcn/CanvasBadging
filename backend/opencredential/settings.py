@@ -85,6 +85,25 @@ class Settings(BaseSettings):
     #: ``text`` for Slack-style incoming webhooks, ``teams`` for a Microsoft Teams workflow.
     alert_webhook_format: Literal["text", "teams"] = "text"
 
+    # ---- Email (mail/, docs/deployment/production.md "Email") -----------------------------
+    #: ``off`` sends nothing (the outbox still fills, and nothing is lost); ``file`` writes each
+    #: email to ``mail_dir`` as an .eml file, for development and tests; ``smtp`` sends it.
+    mail_backend: Literal["off", "file", "smtp"] = "off"
+    #: The sender students and staff see. Use an address of the university that can receive
+    #: replies, or set ``mail_reply_to`` to the badges help address.
+    mail_from: str = "Badges <badges@example.ac.uk>"
+    mail_reply_to: str | None = None
+    mail_dir: str = str(BACKEND_DIR / "var" / "mail")
+    #: Badge emails wait this long before going, so awards made together arrive as one email.
+    mail_batch_minutes: int = Field(default=10, ge=0, le=1440)
+    smtp_host: str | None = None
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    #: ``starttls`` (port 587), ``tls`` (port 465) or ``none`` (a relay on the same host only).
+    smtp_security: Literal["starttls", "tls", "none"] = "starttls"
+    smtp_timeout_seconds: float = Field(default=20.0, gt=0)
+
     # ---- Canvas / LTI (W3, ADR-0008, ADR-0009) -------------------------------------------
     #: PEM file holding the tool's RSA private key (LTI client assertions). Development
     #: generates it on first use; production refuses to start without it.
@@ -139,6 +158,15 @@ class Settings(BaseSettings):
             problems.append("OC_TOKEN_ENCRYPTION_KEY must be at least 32 characters")
         if self.alert_webhook_url and not self.alert_webhook_url.startswith("https://"):
             problems.append("OC_ALERT_WEBHOOK_URL must be an https address")
+        if self.mail_backend == "file":
+            problems.append("OC_MAIL_BACKEND=file is for development; use smtp or off")
+        if self.mail_backend == "smtp":
+            if not self.smtp_host:
+                problems.append("OC_MAIL_BACKEND=smtp needs OC_SMTP_HOST")
+            if "example.ac.uk" in self.mail_from:
+                problems.append("OC_MAIL_FROM is the placeholder address")
+            if self.smtp_security == "none" and self.smtp_host not in ("localhost", "127.0.0.1"):
+                problems.append("OC_SMTP_SECURITY=none is only for a relay on the same host")
         if problems:
             raise ValueError("Refusing to start in production: " + "; ".join(problems))
         return self
