@@ -19,6 +19,8 @@ import {
   roleLabel,
   type Course,
   type Me,
+  type Task,
+  type Todo,
 } from "../api";
 import { useAuth } from "../auth";
 import { PRODUCT_NAME } from "../brand";
@@ -81,6 +83,7 @@ export function Home() {
           Welcome, {user.display_name ?? "there"}
         </Heading>
         <Text as="p">{user.institution.name}</Text>
+        <WaitingForYou staff={staff} />
         <Text as="p">
           {staff
             ? `${PRODUCT_NAME} recognises what students achieve beyond their regular studies, such as volunteering, co-curricular activity, skills and employability, with badges the students own and can share.`
@@ -402,6 +405,88 @@ function BadgeTeamsToggle({ courseId }: { courseId: string }) {
           {problemText(set.error)}
         </Text>
       )}
+    </View>
+  );
+}
+
+/**
+ * What is waiting for this person, first thing on the page (product review recommendation 6).
+ * Each line links to the page where it is done, and its count follows that page's own rules.
+ */
+function WaitingForYou({ staff }: { staff: boolean }) {
+  const { token } = useAuth();
+  const todo = useQuery({
+    queryKey: ["todo", token],
+    queryFn: () => apiFetch<Todo>("/api/v1/learners/me/todo", token),
+  });
+  // Read defensively: a page that cannot list the to-dos must still show everything else.
+  const tasks = Array.isArray(todo.data?.tasks) ? todo.data.tasks : null;
+  return (
+    <View
+      as="section"
+      aria-labelledby="oc-todo"
+      display="block"
+      margin="medium 0"
+      data-testid="todo"
+    >
+      <Heading level="h2" id="oc-todo" margin="0 0 small">
+        Waiting for you
+      </Heading>
+      {todo.isPending && (
+        <Spinner renderTitle="Loading what is waiting for you" size="x-small" />
+      )}
+      {todo.isError && (
+        <Text as="p">
+          The list of what is waiting for you could not be loaded. The links
+          above still work.
+        </Text>
+      )}
+      {tasks && tasks.length === 0 && (
+        <Text as="p">
+          {staff
+            ? "Nothing is waiting for you. Awards to confirm and badges to review will appear here."
+            : "Nothing new. Badges you earn will appear here."}
+        </Text>
+      )}
+      {tasks && tasks.length > 0 && (
+        <List isUnstyled margin="0">
+          {tasks.map((t) => (
+            <List.Item key={t.key} margin="0 0 small">
+              <TaskLine task={t} />
+            </List.Item>
+          ))}
+        </List>
+      )}
+    </View>
+  );
+}
+
+function TaskLine({ task }: { task: Task }) {
+  const since =
+    task.key !== "new_badges" && task.oldest_at
+      ? ` The oldest has waited since ${formatDate(task.oldest_at)}.`
+      : "";
+  return (
+    <View
+      as="div"
+      padding="small"
+      borderWidth="small"
+      borderRadius="medium"
+      data-testid={`task-${task.key}`}
+    >
+      <Text as="p" weight="bold">
+        <AppLink to={task.to}>{task.title}</AppLink>
+      </Text>
+      {task.examples.length > 0 && (
+        <Text as="p" size="small">
+          {task.examples.join(", ")}
+          {task.count > task.examples.length ? " and more" : ""}
+        </Text>
+      )}
+      <Text as="p" size="small">
+        {task.detail}
+        {since}
+      </Text>
     </View>
   );
 }

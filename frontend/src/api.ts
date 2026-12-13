@@ -63,6 +63,10 @@ export type ScopeType = Api.MembershipOut["scope_type"];
 /** A role an administrator may grant, with the kind of thing it is granted over. */
 export type GrantableRole = Api.GrantableRoleOut;
 
+/** One line of the home page's to-do list, and the list itself. */
+export type Task = Api.TaskOut;
+export type Todo = Api.TodoOut;
+
 /** The course a Canvas launch opened Badges in. */
 export type LaunchCourse = Api.LaunchCourseOut;
 

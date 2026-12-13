@@ -34,6 +34,7 @@ files marked "signer" use the real signer too.
 | Award rules | `unit/test_rules_engine.py`, `unit/test_expected_outcomes.py` |
 | Review by a colleague, badge teams, two people editing one draft | `integration/test_area_review.py`, `integration/test_badge_teams.py`, `integration/test_draft_edit_conflict.py` |
 | Form errors, restoring an archived badge | `integration/test_form_errors.py`, `integration/test_restore_archived.py` |
+| The home page's to-do list ("Waiting for you") | `integration/test_todo_list.py` |
 | Awarding to a list, confirming all waiting awards | `integration/test_bulk_award.py`, `integration/test_confirm_all.py` |
 | Canvas's Test Student | `integration/test_test_student.py` |
 | Signing, Open Badges 3.0 content, revocation, checking a badge (signer) | `integration/test_issuance_and_verification.py`, `unit/test_ob3.py`, `unit/test_bitstring.py`, `unit/test_verifier_status.py`, `unit/test_verification_sources.py` |

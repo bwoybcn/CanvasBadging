@@ -83,6 +83,9 @@ export function stubApi(
       }
       if (method === "GET" && url === "/api/v1/learners/me")
         return json(STAFF_ME);
+      // The home page's to-do list: empty unless a test says otherwise.
+      if (method === "GET" && url === "/api/v1/learners/me/todo")
+        return json({ tasks: [] });
       return json(
         { status: 404, code: "NOT_FOUND", title: `No stub for ${key}` },
         404,

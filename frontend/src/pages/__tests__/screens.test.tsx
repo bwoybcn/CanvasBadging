@@ -2488,3 +2488,41 @@ describe("what a person may see", () => {
     expect(within(nav).queryByText("Review queue")).toBeNull();
   });
 });
+
+describe("Home page to-do list (product review recommendation 6)", () => {
+  it("puts what is waiting first, each line linking to where it is done", async () => {
+    stubApi({
+      "GET /api/v1/learners/me/todo": {
+        tasks: [
+          {
+            key: "awards_to_confirm",
+            title: "3 awards to confirm",
+            detail: "Check and confirm the awards so the badges are issued.",
+            count: 3,
+            to: "/awards",
+            oldest_at: "2026-12-01T09:00:00Z",
+            newest_at: "2026-12-10T09:00:00Z",
+            examples: ["Essay Writing"],
+          },
+        ],
+      },
+    });
+    renderAt("/");
+    const link = await screen.findByRole("link", { name: "3 awards to confirm" });
+    expect(link).toHaveAttribute("href", "/awards");
+    const line = screen.getByTestId("task-awards_to_confirm");
+    expect(line).toHaveTextContent("Essay Writing and more");
+    expect(line).toHaveTextContent("waited since 1 December 2026");
+    // The list comes before the roles.
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings.indexOf("Waiting for you")).toBeLessThan(headings.indexOf("Your roles"));
+  });
+
+  it("says plainly when nothing is waiting", async () => {
+    stubApi({ "GET /api/v1/learners/me": STUDENT_ME });
+    renderAt("/");
+    expect(
+      await screen.findByText("Nothing new. Badges you earn will appear here."),
+    ).toBeInTheDocument();
+  });
+});
