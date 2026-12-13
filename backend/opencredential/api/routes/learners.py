@@ -234,3 +234,55 @@ def my_todo(actor: ActorDep, db: TenantDb) -> TodoOut:
     """
     tasks = worklist.for_actor(db, actor, production=get_settings().is_production)
     return TodoOut(tasks=[TaskOut.model_validate(t, from_attributes=True) for t in tasks])
+
+
+class EmailChoicesOut(BaseModel):
+    """Which emails this person gets (product review recommendation 5)."""
+
+    #: Where the emails go: the address Canvas gave. ``None`` when Canvas gave none.
+    address: str | None
+    #: Emails about my badges (issued, withdrawn).
+    badges: bool
+    #: The weekday "waiting for you" email; offered only to staff.
+    tasks: bool
+    offer_tasks: bool
+    #: Whether email is sent at all here: switched on by whoever runs the service, and not
+    #: switched off by the institution.
+    service_on: bool
+
+
+class EmailChoicesIn(BaseModel):
+    badges: bool | None = None
+    tasks: bool | None = None
+
+
+def _email_choices(db: TenantDb, actor: policy.Actor, user: User) -> EmailChoicesOut:
+    from opencredential import mail
+    from opencredential.mail import notices
+
+    return EmailChoicesOut(
+        address=user.email,
+        badges=user.email_badges,
+        tasks=user.email_tasks,
+        offer_tasks=roles.is_staff({r for r, _, _ in actor.memberships}),
+        service_on=mail.enabled(get_settings())
+        and notices.institution_allows(db, actor.institution_id),
+    )
+
+
+@router.get("/me/email", response_model=EmailChoicesOut)
+def my_email_choices(actor: ActorDep, db: TenantDb) -> EmailChoicesOut:
+    user = db.get(User, actor.user_id)
+    assert user is not None
+    return _email_choices(db, actor, user)
+
+
+@router.put("/me/email", response_model=EmailChoicesOut)
+def set_my_email_choices(body: EmailChoicesIn, actor: ActorDep, db: TenantDb) -> EmailChoicesOut:
+    user = db.get(User, actor.user_id)
+    assert user is not None
+    if body.badges is not None:
+        user.email_badges = body.badges
+    if body.tasks is not None:
+        user.email_tasks = body.tasks
+    return _email_choices(db, actor, user)

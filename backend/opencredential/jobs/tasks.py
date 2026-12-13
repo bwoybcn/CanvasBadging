@@ -586,3 +586,44 @@ def apply_retention(timestamp: int) -> dict[str, dict[str, int]]:
             out[str(iid)] = retention.apply(db, iid)
     log.info("retention.applied", institutions=len(out))
     return out
+
+
+# ---- Email (product review recommendation 5) --------------------------------------------------
+
+
+@blueprint.periodic(cron="*/5 * * * *", periodic_id="send_badge_emails")
+@blueprint.task(name="send_badge_emails", queue="maintenance", queueing_lock="send_badge_emails")
+def send_badge_emails(timestamp: int) -> dict[str, int]:
+    """Send students the emails waiting in the outbox: one email per person for everything due."""
+    from opencredential.mail import notices
+
+    settings = get_settings()
+    totals = {"sent": 0, "skipped": 0, "failed": 0}
+    if settings.mail_backend == "off":
+        return totals
+    for iid in _each_institution():
+        with tenant_session(iid) as db:
+            for k, v in notices.send_badge_emails(db, settings, iid).items():
+                totals[k] += v
+    return totals
+
+
+#: Weekday mornings at 07:00 UTC: 07:00 in a British winter, 08:00 in summer.
+STAFF_DIGEST_CRON = "0 7 * * 1-5"
+
+
+@blueprint.periodic(cron=STAFF_DIGEST_CRON, periodic_id="send_staff_digests")
+@blueprint.task(name="send_staff_digests", queue="maintenance", queueing_lock="send_staff_digests")
+def send_staff_digests(timestamp: int) -> dict[str, int]:
+    """Email staff what is waiting for them, when something new arrived since the last email."""
+    from opencredential.mail import notices
+
+    settings = get_settings()
+    totals = {"sent": 0, "nothing_new": 0, "skipped": 0, "failed": 0}
+    if settings.mail_backend == "off":
+        return totals
+    for iid in _each_institution():
+        with tenant_session(iid) as db:
+            for k, v in notices.send_staff_digests(db, settings, iid).items():
+                totals[k] += v
+    return totals

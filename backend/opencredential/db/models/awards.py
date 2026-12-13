@@ -260,3 +260,35 @@ class ShareGrant(TenantMixin, Base):
     show_evidence: Mapped[bool] = mapped_column(Boolean, default=False)
     created_by: Mapped[uuid.UUID] = mapped_column(Uuid)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EmailOutbox(TenantMixin, Base):
+    """An email a student is owed about one of their badges (migration 0020).
+
+    Written in the same transaction as the event (the badge issued or withdrawn), so a rollback
+    never sends an email about something that did not happen. The ``send_badge_emails`` job
+    waits ``mail_batch_minutes``, then sends one email per person for everything waiting, so
+    a cohort's awards confirmed together arrive as one email each, not one per badge.
+    Holds identifiers only; the address is read from the user when the email is sent, so
+    erasing the person (which clears the address) also stops anything still waiting.
+    """
+
+    __tablename__ = "email_outbox"
+    __table_args__ = tenant_args(
+        "email_outbox",
+        tenant_fk("user_id", "users", ondelete="CASCADE"),
+        tenant_fk("credential_id", "credentials", ondelete="CASCADE"),
+        UniqueConstraint("kind", "credential_id"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    kind: Mapped[str] = mapped_column(choice("badge_awarded", "badge_revoked", name="kind"))
+    credential_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    status: Mapped[str] = mapped_column(
+        choice("pending", "sent", "skipped", "failed", name="status"), default="pending"
+    )
+    send_after: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    #: Why it was skipped or failed, in words for the administrator (never an address).
+    note: Mapped[str | None] = mapped_column(Text)

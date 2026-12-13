@@ -2526,3 +2526,44 @@ describe("Home page to-do list (product review recommendation 6)", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("Email choices on the home page (product review recommendation 5)", () => {
+  it("lets a person switch their own emails off, saving at once", async () => {
+    const calls = stubApi({
+      "PUT /api/v1/learners/me/email": (body: unknown) => ({
+        address: "lee@example.ac.uk",
+        badges: true,
+        tasks: false,
+        offer_tasks: true,
+        service_on: true,
+        ...(body as object),
+      }),
+    });
+    renderAt("/");
+    expect(
+      await screen.findByText("Emails go to lee@example.ac.uk, the address Canvas has for you."),
+    ).toBeInTheDocument();
+    const weekly = screen.getByRole("checkbox", { name: /On weekday mornings/ });
+    expect(weekly).toBeChecked();
+    await userEvent.click(weekly);
+    await waitFor(() => expect(weekly).not.toBeChecked());
+    expect(calls.find((c) => c.method === "PUT")?.body).toEqual({ tasks: false });
+  });
+
+  it("offers students only the email about their badges", async () => {
+    stubApi({
+      "GET /api/v1/learners/me": STUDENT_ME,
+      "GET /api/v1/learners/me/email": {
+        address: null,
+        badges: true,
+        tasks: true,
+        offer_tasks: false,
+        service_on: true,
+      },
+    });
+    renderAt("/");
+    expect(await screen.findByRole("checkbox", { name: /awarded a badge/ })).toBeChecked();
+    expect(screen.queryByRole("checkbox", { name: /weekday mornings/ })).toBeNull();
+    expect(screen.getByText(/no email can be sent/)).toBeInTheDocument();
+  });
+});

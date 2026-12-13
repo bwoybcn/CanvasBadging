@@ -422,6 +422,11 @@ def issue(
             )
         )
         decision.status = "issued"
+        # The student's "you have a new badge" email, sent in a batch by the worker.
+        from opencredential.mail import notices
+        from opencredential.settings import get_settings
+
+        notices.queue_badge(db, cred, "badge_awarded", get_settings(), now)
         audit.record(
             db,
             action="credential.issue",

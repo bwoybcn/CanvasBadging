@@ -22,6 +22,7 @@ interface Policy {
   revokers: string[];
   dept_admins_may_delegate: boolean;
   course_activation_required: boolean;
+  email_notifications: boolean;
 }
 
 const APPROVERS: Record<string, string> = {
@@ -154,6 +155,11 @@ function PolicyForm({ initial }: { initial: Policy }) {
           label="Courses take part only after course staff switch badges on"
           checked={p.course_activation_required}
           onChange={(e) => set({ course_activation_required: e.target.checked })}
+        />
+        <Checkbox
+          label="Email students about their badges, and staff about work waiting for them (each person can still switch their own emails off)"
+          checked={p.email_notifications}
+          onChange={(e) => set({ email_notifications: e.target.checked })}
         />
         <Checkbox
           label="Manual awards need a second member of staff to confirm (areas can set their own rule)"

@@ -113,6 +113,10 @@ def revoke(
         actor_user_id=actor.user_id,
         request_id=request_id,
     )
+    if result.changed:
+        from opencredential.mail import notices
+
+        notices.queue_badge(db, cred, "badge_revoked", settings)
     published = False
     if result.status_list_id is not None and result.changed:
         published = _publish(db, cred.institution_id, result.status_list_id, signer, settings)

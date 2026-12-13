@@ -414,6 +414,17 @@
             ],
             "title": "Dept Admins May Delegate"
           },
+          "email_notifications": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Notifications"
+          },
           "manual_awards_require_second_approval": {
             "anyOf": [
               {
@@ -2224,6 +2235,75 @@
           }
         },
         "title": "DraftFields",
+        "type": "object"
+      },
+      "EmailChoicesIn": {
+        "properties": {
+          "badges": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Badges"
+          },
+          "tasks": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tasks"
+          }
+        },
+        "title": "EmailChoicesIn",
+        "type": "object"
+      },
+      "EmailChoicesOut": {
+        "description": "Which emails this person gets (product review recommendation 5).",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "badges": {
+            "title": "Badges",
+            "type": "boolean"
+          },
+          "offer_tasks": {
+            "title": "Offer Tasks",
+            "type": "boolean"
+          },
+          "service_on": {
+            "title": "Service On",
+            "type": "boolean"
+          },
+          "tasks": {
+            "title": "Tasks",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "address",
+          "badges",
+          "tasks",
+          "offer_tasks",
+          "service_on"
+        ],
+        "title": "EmailChoicesOut",
         "type": "object"
       },
       "EraseIn": {
@@ -11476,6 +11556,66 @@
         "summary": "My Data Export",
         "tags": [
           "institutional administration"
+        ]
+      }
+    },
+    "/api/v1/learners/me/email": {
+      "get": {
+        "operationId": "my_email_choices_api_v1_learners_me_email_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChoicesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Email Choices",
+        "tags": [
+          "learners"
+        ]
+      },
+      "put": {
+        "operationId": "set_my_email_choices_api_v1_learners_me_email_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailChoicesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChoicesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set My Email Choices",
+        "tags": [
+          "learners"
         ]
       }
     },

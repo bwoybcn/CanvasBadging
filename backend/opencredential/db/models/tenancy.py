@@ -37,6 +37,9 @@ DEFAULT_POLICY: dict[str, Any] = {
     "max_snapshot_age_minutes": 120,
     "include_recipient_name_in_credential": False,
     "dept_admins_may_delegate": True,
+    #: Email to students about their badges and to staff about work waiting (migration 0020).
+    #: Each person can also switch either kind off for themselves.
+    "email_notifications": True,
 }
 
 DEFAULT_RETENTION: dict[str, Any] = {

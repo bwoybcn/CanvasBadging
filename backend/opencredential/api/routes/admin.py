@@ -43,6 +43,9 @@ class AwardPolicyIn(BaseModel):
     dept_admins_may_delegate: bool | None = None
     # W8: whether staff must switch each Canvas course on before it takes part (spec §4.1).
     course_activation_required: bool | None = None
+    # Product review recommendation 5: email students about their badges, and staff about work
+    # waiting for them. Off stops all email from this institution.
+    email_notifications: bool | None = None
 
 
 POLICY_KEYS = tuple(AwardPolicyIn.model_fields)
