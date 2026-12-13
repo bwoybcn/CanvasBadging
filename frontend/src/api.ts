@@ -68,6 +68,10 @@ export type Task = Api.TaskOut;
 export type Todo = Api.TodoOut;
 /** Which emails the signed-in person gets. */
 export type EmailChoices = Api.EmailChoicesOut;
+/** Access after leaving: the personal address, where to sign in, and an email session. */
+export type PersonalEmail = Api.PersonalEmailOut;
+export type SignInInstitution = Api.SignInInstitutionOut;
+export type EmailSession = Api.EmailSessionOut;
 
 /** The course a Canvas launch opened Badges in. */
 export type LaunchCourse = Api.LaunchCourseOut;

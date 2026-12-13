@@ -37,6 +37,8 @@ choice.
 | Canvas OAuth tokens (for the integration account) | Canvas | encrypted at rest | Nobody (server use only) | Until revoked |
 | Failed job records | System | job queue | Administrators | 90 days (`failed_job_days`) |
 | Emails owed to a student about their badges (which badge, issued or withdrawn, when sent; no address) | Issuance and revocation | `email_outbox` | Administrators | Kept with the credential; queued ones are cancelled on erasure |
+| A student's own email address, confirmed by a link (access after leaving) | The student | `users.personal_email` | The student | Until they remove it; removed on erasure |
+| Sign-in and confirmation links (digest of the secret, the address, expiry, when used) | System | `email_codes` | Nobody | Single use; 15 minutes to sign in, 24 hours to confirm; deleted on erasure or when the address is removed |
 | Email choices (badge emails on or off, "waiting for you" emails on or off, when the last one went) | The person | `users` | The person | While the account is active |
 | LTI launch state | System | `lti_launch_state` | Nobody | 10 minutes (`OC_LTI_STATE_TTL_SECONDS`; the clean-up job follows the same setting) |
 
@@ -50,6 +52,15 @@ Canvas identifier. The address is read at the moment of sending, so an erased pe
 emailed. Each person can switch either kind off (home page, or the link in every email), and
 the institution can switch all email off. The emails pass through the university's own mail
 relay; no other mail service is involved.
+
+**Access after leaving** (product review recommendation 15): a student may add an address of
+their own, which they confirm from a link sent to it, so they can still reach their badges
+after their Canvas account closes. It is their choice (they add and remove it themselves), it
+is used only to send them sign-in links and their badge emails, and it is removed on erasure.
+A session signed in this way sees only the person's own badges and holds no role. Asking for a
+sign-in link answers the same for every address, so the service cannot be used to find out who
+has an account; links are single use, short-lived and stored only as digests, and at most five
+are sent to one person an hour.
 
 ## 3. What goes into a credential, and what becomes public
 

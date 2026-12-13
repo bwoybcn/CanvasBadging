@@ -786,6 +786,21 @@
         "title": "CheckOut",
         "type": "object"
       },
+      "CodeIn": {
+        "properties": {
+          "code": {
+            "maxLength": 200,
+            "minLength": 20,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "CodeIn",
+        "type": "object"
+      },
       "CompromiseIn": {
         "properties": {
           "reason": {
@@ -957,6 +972,19 @@
           }
         },
         "title": "ConfirmIn",
+        "type": "object"
+      },
+      "ConfirmedOut": {
+        "properties": {
+          "institution_name": {
+            "title": "Institution Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "institution_name"
+        ],
+        "title": "ConfirmedOut",
         "type": "object"
       },
       "CourseActivationOut": {
@@ -2304,6 +2332,25 @@
           "service_on"
         ],
         "title": "EmailChoicesOut",
+        "type": "object"
+      },
+      "EmailSessionOut": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "expires_at"
+        ],
+        "title": "EmailSessionOut",
         "type": "object"
       },
       "EraseIn": {
@@ -3850,6 +3897,55 @@
         "title": "PackInstallIn",
         "type": "object"
       },
+      "PersonalEmailIn": {
+        "properties": {
+          "address": {
+            "maxLength": 254,
+            "title": "Address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "title": "PersonalEmailIn",
+        "type": "object"
+      },
+      "PersonalEmailOut": {
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "confirmed": {
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "sign_in_page": {
+            "title": "Sign In Page",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "confirmed",
+          "available",
+          "sign_in_page"
+        ],
+        "title": "PersonalEmailOut",
+        "type": "object"
+      },
       "ReasonIn": {
         "properties": {
           "reason": {
@@ -4258,6 +4354,19 @@
         "title": "RuleSet",
         "type": "object"
       },
+      "SentOut": {
+        "properties": {
+          "sent_to": {
+            "title": "Sent To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sent_to"
+        ],
+        "title": "SentOut",
+        "type": "object"
+      },
       "SessionOut": {
         "properties": {
           "expires_at": {
@@ -4408,6 +4517,57 @@
           "shared"
         ],
         "title": "ShareState",
+        "type": "object"
+      },
+      "SignInIn": {
+        "properties": {
+          "address": {
+            "maxLength": 254,
+            "title": "Address",
+            "type": "string"
+          },
+          "institution": {
+            "maxLength": 100,
+            "title": "Institution",
+            "type": "string"
+          }
+        },
+        "required": [
+          "institution",
+          "address"
+        ],
+        "title": "SignInIn",
+        "type": "object"
+      },
+      "SignInInstitutionOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name"
+        ],
+        "title": "SignInInstitutionOut",
+        "type": "object"
+      },
+      "SignInStartedOut": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "SignInStartedOut",
         "type": "object"
       },
       "Skill": {
@@ -11002,6 +11162,114 @@
         ]
       }
     },
+    "/api/v1/email-sign-in": {
+      "post": {
+        "operationId": "start_email_sign_in_api_v1_email_sign_in_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInStartedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Email Sign In",
+        "tags": [
+          "access after leaving"
+        ]
+      }
+    },
+    "/api/v1/email-sign-in/finish": {
+      "post": {
+        "operationId": "finish_email_sign_in_api_v1_email_sign_in_finish_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailSessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finish Email Sign In",
+        "tags": [
+          "access after leaving"
+        ]
+      }
+    },
+    "/api/v1/email-sign-in/institutions": {
+      "get": {
+        "description": "Where someone can sign in with a personal email: institutions that can send email.",
+        "operationId": "sign_in_institutions_api_v1_email_sign_in_institutions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SignInInstitutionOut"
+                  },
+                  "title": "Response Sign In Institutions Api V1 Email Sign In Institutions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Sign In Institutions",
+        "tags": [
+          "access after leaving"
+        ]
+      }
+    },
     "/api/v1/evaluations": {
       "get": {
         "operationId": "evaluation_history_api_v1_evaluations_get",
@@ -11619,6 +11887,86 @@
         ]
       }
     },
+    "/api/v1/learners/me/personal-email": {
+      "delete": {
+        "operationId": "remove_personal_email_api_v1_learners_me_personal_email_delete",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalEmailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Remove Personal Email",
+        "tags": [
+          "access after leaving"
+        ]
+      },
+      "get": {
+        "operationId": "my_personal_email_api_v1_learners_me_personal_email_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalEmailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Personal Email",
+        "tags": [
+          "access after leaving"
+        ]
+      },
+      "put": {
+        "description": "Send a confirmation link to ``address``. The address is added when the link is opened.",
+        "operationId": "add_personal_email_api_v1_learners_me_personal_email_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalEmailIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Personal Email",
+        "tags": [
+          "access after leaving"
+        ]
+      }
+    },
     "/api/v1/learners/me/todo": {
       "get": {
         "description": "What is waiting for me: awards to confirm, badges to review, my new badges, and so on.\n\nThe counts follow the same permission rules as the pages each line links to.",
@@ -11638,6 +11986,48 @@
         "summary": "My Todo",
         "tags": [
           "learners"
+        ]
+      }
+    },
+    "/api/v1/personal-email/confirm": {
+      "post": {
+        "description": "Open the link sent to a new address. Needs no session: it may be opened on a phone.",
+        "operationId": "confirm_personal_email_api_v1_personal_email_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Personal Email",
+        "tags": [
+          "access after leaving"
         ]
       }
     },

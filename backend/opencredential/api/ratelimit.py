@@ -49,6 +49,17 @@ MAX_TRACKED = 20_000
 MESSAGE = "Too many requests from your network just now. Wait a minute, then try again."
 
 
+#: Routes that send or open a link by email (``leavers``). Each one can send an email or test
+#: a guess at a link, so they get a small allowance of their own.
+EMAIL_LINK_PATHS = frozenset(
+    {
+        "/api/v1/email-sign-in",
+        "/api/v1/email-sign-in/finish",
+        "/api/v1/personal-email/confirm",
+    }
+)
+
+
 def group_for(method: str, path: str) -> str | None:
     """The limited group a request belongs to, or ``None`` when it is not limited."""
     if path == "/api/v1/verify":
@@ -62,6 +73,8 @@ def group_for(method: str, path: str) -> str | None:
         return None
     if path in ("/lti/login", "/lti/launch", "/dev/login"):
         return "signin"
+    if method == "POST" and path in EMAIL_LINK_PATHS:
+        return "email"
     return None
 
 

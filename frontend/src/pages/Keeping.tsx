@@ -4,13 +4,15 @@ import { Heading, Link, List, Text } from "@instructure/ui";
 
 import { AppLink } from "../components/AppLink";
 import { Page } from "../components/Page";
+import { PersonalEmail } from "./EmailAccess";
 
 export function Keeping() {
   return (
     <Page title="Keeping your badges">
       <Heading level="h2">Before you leave</Heading>
       <Text as="p">
-        Your Canvas account will close when you leave. Your badges do not depend on it. Before you go:
+        Your Canvas account will close when you leave. Your badges do not depend on it, and with an email address of your own
+        (below) you can still sign in to them. Before you go:
       </Text>
       <List as="ol">
         <List.Item>
@@ -23,6 +25,8 @@ export function Keeping() {
           account closes unless you or the university turn them off.
         </List.Item>
       </List>
+      <Heading level="h2">Keep signing in after you leave</Heading>
+      <PersonalEmail />
       <Heading level="h2">The certificate and the credential file</Heading>
       <Text as="p">
         The certificate is a one-page PDF to print or attach to an application. It is a copy for people to read. If your badge has a public

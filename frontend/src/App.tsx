@@ -25,6 +25,7 @@ import { CourseProgress } from "./pages/CourseProgress";
 import { CreateBadge } from "./pages/CreateBadge";
 import { CredentialDetail } from "./pages/CredentialDetail";
 import { DevLogin } from "./pages/DevLogin";
+import { ConfirmEmail, EmailSignIn, FinishEmailSignIn } from "./pages/EmailAccess";
 import { Help } from "./pages/Help";
 import { Home } from "./pages/Home";
 import { Keeping } from "./pages/Keeping";
@@ -40,6 +41,10 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/dev-login" element={<DevLogin />} />
+      {/* Access after leaving: these work without a session. */}
+      <Route path="/sign-in" element={<EmailSignIn />} />
+      <Route path="/email-sign-in" element={<FinishEmailSignIn />} />
+      <Route path="/confirm-email" element={<ConfirmEmail />} />
       <Route path="/launch" element={<Navigate to="/" replace />} />
       {(
         [

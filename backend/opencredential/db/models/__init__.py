@@ -29,6 +29,7 @@ from opencredential.db.models.awards import (
 from opencredential.db.models.identity import (
     CanvasAccount,
     Course,
+    EmailCode,
     ErasedIdentity,
     ExternalIdentity,
     Membership,
@@ -72,6 +73,7 @@ __all__ = [
     "CredentialStatusEvent",
     "DefinitionReview",
     "EligibilityEvaluation",
+    "EmailCode",
     "EmailOutbox",
     "ErasedIdentity",
     "ExternalIdentity",

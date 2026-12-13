@@ -5,7 +5,7 @@ interact with immutable credential records and public verification. This is that
 
 | Operation | Who | What changes | What does not |
 | --- | --- | --- | --- |
-| **Erase personal data** | Institution administrator, on the person's request | Name, email and Canvas identifiers removed; staff roles ended; Canvas progress and submission snapshots deleted; eligibility history deleted (or emptied where an award relies on it); notes on requirement approvals cleared; awards not yet issued cancelled; the account marked deleted; existing sessions ended; public share pages taken down | Credentials already issued and their revocation status |
+| **Erase personal data** | Institution administrator, on the person's request | Name, email (and any address of their own), sign-in links and Canvas identifiers removed; staff roles ended; Canvas progress and submission snapshots deleted; eligibility history deleted (or emptied where an award relies on it); notes on requirement approvals cleared; awards not yet issued cancelled; the account marked deleted; existing sessions ended; public share pages taken down | Credentials already issued and their revocation status |
 | **Revoke a credential** | A revoker under the institution policy | The credential's bit in the revocation list; verifiers report it revoked, including downloaded copies | The learner's personal data; the signed credential (immutable) |
 | **Withdraw public sharing** | The learner (W6), and automatically on erasure | The public share page stops working | The credential and its status |
 
@@ -15,6 +15,10 @@ Erasure takes effect at once. Any session the person already had stops working o
 request (it is refused with `ACCOUNT_INACTIVE`), rather than lasting until it expires, so they
 cannot view their collection, change sharing settings or export data afterwards. A new launch
 from Canvas is refused too. Public verification does not need a session and keeps working.
+
+Signing in with a personal email (access after leaving) is closed too: erasure removes the
+person's own address and every sign-in or confirmation link sent to it, so no link they still
+have works, and no new one can be sent. Emails still waiting to be sent to them are cancelled.
 
 ## Erasure while the person is still enrolled in Canvas
 

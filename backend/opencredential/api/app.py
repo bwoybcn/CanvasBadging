@@ -27,6 +27,7 @@ from opencredential.api.routes import (
     dev,
     governance,
     learners,
+    leavers,
     lti,
     session,
 )
@@ -65,6 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             {
                 "verify": settings.rate_limit_verify_per_minute,
                 "signin": settings.rate_limit_signin_per_minute,
+                "email": settings.rate_limit_email_per_minute,
             }
         ),
     )
@@ -72,6 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     errors.install(app)
     app.include_router(health.router)
     app.include_router(learners.router)
+    app.include_router(leavers.router)
     app.include_router(session.router)
     for module in (achievements, assets, courses, awards, admin, governance, lti, canvas):
         app.include_router(module.router)

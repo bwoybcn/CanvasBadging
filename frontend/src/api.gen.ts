@@ -146,6 +146,10 @@ export interface CheckOut {
   detail: string;
 }
 
+export interface CodeIn {
+  code: string;
+}
+
 export interface CompromiseIn {
   reason: string;
 }
@@ -178,6 +182,10 @@ export interface ConfirmAllRow {
 
 export interface ConfirmIn {
   note?: string | null;
+}
+
+export interface ConfirmedOut {
+  institution_name: string;
 }
 
 export interface CourseActivationOut {
@@ -389,6 +397,11 @@ export interface EmailChoicesOut {
   tasks: boolean;
   offer_tasks: boolean;
   service_on: boolean;
+}
+
+export interface EmailSessionOut {
+  token: string;
+  expires_at: string;
 }
 
 export interface EraseIn {
@@ -646,6 +659,17 @@ export interface PackInstallIn {
   org_unit_id?: string | null;
 }
 
+export interface PersonalEmailIn {
+  address: string;
+}
+
+export interface PersonalEmailOut {
+  address: string | null;
+  confirmed: boolean;
+  available: boolean;
+  sign_in_page: string;
+}
+
 export interface ReasonIn {
   reason: string;
 }
@@ -715,6 +739,10 @@ export interface RuleSet {
   rules: (ModuleCompleted | ModulesCompleted | AssignmentSubmitted | AssignmentScore | ManualApproval | Group)[];
 }
 
+export interface SentOut {
+  sent_to: string;
+}
+
 export interface SessionOut {
   token: string;
   expires_at: string;
@@ -746,6 +774,20 @@ export interface ShareState {
   show_name: boolean;
   show_evidence: boolean;
   shared_since: string | null;
+}
+
+export interface SignInIn {
+  institution: string;
+  address: string;
+}
+
+export interface SignInInstitutionOut {
+  slug: string;
+  name: string;
+}
+
+export interface SignInStartedOut {
+  message: string;
 }
 
 export interface Skill {

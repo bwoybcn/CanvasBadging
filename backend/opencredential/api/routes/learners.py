@@ -104,6 +104,10 @@ def me(claims: ClaimsDep, db: TenantDb) -> MeOut:
         )
     ).all()
     actor = policy.load_actor(db, user.id, institution.id)
+    if claims.method == "email":
+        # Signed in with a personal email after leaving: their own badges only, no roles.
+        rows = []
+        actor = policy.Actor(user.id, institution.id)
     course_ids = [m.scope_id for m in rows if m.scope_type == "course"]
     course_names = {
         c.id: c.title for c in db.scalars(select(Course).where(Course.id.in_(course_ids)))
@@ -164,7 +168,7 @@ def me(claims: ClaimsDep, db: TenantDb) -> MeOut:
     held = {m.role for m in rows}
     return MeOut(
         id=user.id,
-        is_student="student" in held,
+        is_student="student" in held or claims.method == "email",
         is_staff=roles.is_staff(held),
         is_admin=policy.is_admin(actor),
         is_inst_admin=actor.is_inst_admin,
@@ -261,7 +265,7 @@ def _email_choices(db: TenantDb, actor: policy.Actor, user: User) -> EmailChoice
     from opencredential.mail import notices
 
     return EmailChoicesOut(
-        address=user.email,
+        address=notices.address_of(user),
         badges=user.email_badges,
         tasks=user.email_tasks,
         offer_tasks=roles.is_staff({r for r, _, _ in actor.memberships}),
