@@ -17,7 +17,7 @@ from fastapi import APIRouter, Query, Response
 from pydantic import BaseModel, Field
 
 from opencredential.api.deps import ActorDep, RequestIdDep, SettingsDep, SignerDep, TenantDb
-from opencredential.authoring.attributes import HALLMARKS
+from opencredential.authoring.attributes import AWARD_CATEGORIES, HALLMARKS
 from opencredential.authz import policy as authz
 from opencredential.authz.roles import GrantableRole, ScopeType
 from opencredential.credentials.state import CredentialState
@@ -515,6 +515,27 @@ def save_hallmarks(
     return graduate_attributes.replace(db, actor, body.hallmarks, request_id=rid, kind=HALLMARKS)
 
 
+class AwardCategoriesIn(BaseModel):
+    award_categories: list[graduate_attributes.AttributeIn] = Field(max_length=20)
+
+
+@router.get("/admin/award-categories")
+def list_award_categories(db: TenantDb, actor: ActorDep) -> list[dict[str, Any]]:
+    authz.require_admin(actor)
+    return graduate_attributes.listing(db, actor, AWARD_CATEGORIES)
+
+
+@router.put("/admin/award-categories")
+def save_award_categories(
+    body: AwardCategoriesIn, db: TenantDb, actor: ActorDep, rid: RequestIdDep
+) -> list[dict[str, Any]]:
+    """Save the institution's whole Liverpool Advantage Award category list, in order, by the
+    same rules as graduate attributes."""
+    return graduate_attributes.replace(
+        db, actor, body.award_categories, request_id=rid, kind=AWARD_CATEGORIES
+    )
+
+
 @router.get("/admin/template-packs")
 def list_template_packs(actor: ActorDep) -> list[dict[str, Any]]:
     authz.require_admin(actor)
@@ -529,13 +550,15 @@ class PackInstallIn(BaseModel):
 def install_template_pack(
     pack_key: str, body: PackInstallIn, db: TenantDb, actor: ActorDep, rid: RequestIdDep
 ) -> dict[str, Any]:
-    """Add a pack's graduate attributes, hallmarks and templates that are not there yet."""
-    added_attributes, added_hallmarks, added_templates = packs.install(
+    """Add a pack's graduate attributes, hallmarks, award categories and templates that are not
+    there yet."""
+    added_attributes, added_hallmarks, added_categories, added_templates = packs.install(
         db, actor, pack_key, org_unit_id=body.org_unit_id, request_id=rid
     )
     return {
         "attributes": added_attributes,
         "hallmarks": added_hallmarks,
+        "award_categories": added_categories,
         "templates": [templates.out(db, t) for t in added_templates],
     }
 

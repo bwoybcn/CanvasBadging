@@ -541,6 +541,7 @@ describe("administration", () => {
           description: "Graduate attributes and six templates.",
           attributes: ["Confidence", "Digital Fluency", "Global Citizenship"],
           hallmarks: ["Research-connected teaching", "Active learning", "Authentic assessment"],
+          award_categories: ["Community", "Leadership"],
           templates: ["Confidence in practice", "AI literacy"],
         },
       ],
@@ -551,6 +552,7 @@ describe("administration", () => {
           { key: "active-learning", name: "Active learning" },
           { key: "authentic-assessment", name: "Authentic assessment" },
         ],
+        award_categories: [{ key: "community", name: "Community" }],
         templates: [{ id: "t-1", name: "AI literacy" }, { id: "t-2", name: "Confidence in practice" }],
       },
     });
@@ -560,7 +562,8 @@ describe("administration", () => {
     expect(
       screen.getByText("Liverpool Hallmarks: Research-connected teaching, Active learning, Authentic assessment."),
     ).toBeInTheDocument();
-    expect(await screen.findByText("Added 1 graduate attribute, 3 hallmarks and 2 templates.")).toBeInTheDocument();
+    expect(screen.getByText("Liverpool Advantage Award categories: Community, Leadership.")).toBeInTheDocument();
+    expect(await screen.findByText("Added 1 graduate attribute, 3 hallmarks, 1 award category and 2 templates.")).toBeInTheDocument();
     expect(calls.some((c) => c.method === "POST" && c.url.endsWith("/liverpool/install"))).toBe(true);
   });
 
@@ -606,6 +609,25 @@ describe("administration", () => {
     await waitFor(() => expect(calls.some((c) => c.method === "PUT")).toBe(true));
     expect(calls.find((c) => c.method === "PUT")!.body).toEqual({
       hallmarks: [{ key: null, name: "Active learning", description: null, framework: null, url: null }],
+    });
+  });
+  it("saves the Liverpool Advantage Award categories as a list of their own", async () => {
+    const calls = admin({
+      "GET /api/v1/admin/award-categories": [],
+      "PUT /api/v1/admin/award-categories": (body: unknown) =>
+        (body as { award_categories: { key: string | null; name: string }[] }).award_categories.map((a) => ({
+          ...a,
+          key: a.key ?? "community",
+        })),
+    });
+    renderAt("/admin/award-categories");
+    expect(await screen.findByText("No Liverpool Advantage Award categories yet.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Add a category" }));
+    await userEvent.type(screen.getByLabelText("Name"), "Community");
+    await userEvent.click(screen.getByRole("button", { name: "Save Liverpool Advantage Award categories" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PUT")).toBe(true));
+    expect(calls.find((c) => c.method === "PUT")!.body).toEqual({
+      award_categories: [{ key: null, name: "Community", description: null, framework: null, url: null }],
     });
   });
 });

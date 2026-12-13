@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Liverpool Hallmarks (migration 0018): a second list, beside graduate attributes.
+"""Liverpool Hallmarks (migration 0018) and Liverpool Advantage Award categories (0019): lists
+beside graduate attributes.
 
 It follows the same rules as graduate attributes (``test_graduate_attributes``): an institution
 administrator keeps the list, the Liverpool pack installs it, authors tag badges from it, a
@@ -177,3 +178,78 @@ def test_issued_badges_carry_hallmarks_and_my_badges_can_group_by_them(
     assert "<h2>Liverpool Hallmarks it reflects</h2>" in page
     assert "<li><strong>Active learning</strong>: Students learn by doing" in page
     assert urlsplit(url).path
+
+
+CATEGORIES = "/api/v1/admin/award-categories"
+
+
+def test_award_categories_are_a_third_list_and_templates_carry_them(client: TestClient) -> None:
+    w = build_world(client)
+    assert w.get("admin", CATEGORIES).json() == []
+    r = w.put("admin", CATEGORIES, {"award_categories": [{"name": "Community"}]})
+    assert r.status_code == 200, r.text
+    assert r.json() == [{"key": "community", "name": "Community"}]
+    assert w.get("admin", LIST).json() == []
+    assert w.put("lecturer", CATEGORIES, {"award_categories": []}).status_code == 403
+
+    added = w.post("admin", INSTALL, {}).json()
+    # "Community" was already there, so the pack adds the other 13.
+    assert len(added["award_categories"]) == 13
+    offered = w.get("lecturer", "/api/v1/templates", params={"course_id": w.course_id}).json()
+    yii = next(t for t in offered if t["name"] == "Year in Industry")
+    r = w.post(
+        "lecturer",
+        "/api/v1/achievements",
+        {"issuer_id": str(w.issuer_id), "course_id": str(w.course_id), "template_id": yii["id"]},
+    )
+    assert r.status_code == 201, r.text
+    assert [c["name"] for c in r.json()["working_version"]["award_categories"]] == [
+        "Industry Connected"
+    ]
+    items = w.get("lecturer", "/api/v1/achievements").json()["items"]
+    assert next(i for i in items if i["id"] == r.json()["id"])["award_category_names"] == [
+        "Industry Connected"
+    ]
+    r = w.post(
+        "lecturer",
+        "/api/v1/achievements",
+        {
+            "issuer_id": str(w.issuer_id),
+            "course_id": str(w.course_id),
+            "fields": {"award_categories": ["not-on-the-list"]},
+        },
+    )
+    assert r.status_code == 422
+    assert r.json()["code"] == "AWARD_CATEGORY_UNKNOWN"
+
+
+def test_issued_badges_carry_award_categories(client: TestClient, signer: SignerClient) -> None:
+    w = build_world(client)
+    _give_world_a_real_key(w, signer)
+    assert w.post("admin", INSTALL, {}).status_code == 201
+    with registry.override(w.lms):
+        w.publish(MODULE_RULES, award_categories=["community"])
+        w.lms.complete_module(COURSE_REF, "lms-s1", "m1")
+        assert w.sync_and_evaluate()["decisions"] == 1
+    (decision,) = w.decisions()
+    assert issue(w.iid, decision.id, signer=signer, settings=get_settings()).outcome == "issued"
+    with w.db() as db:
+        cred = db.scalar(select(m.Credential).where(m.Credential.user_id == w.users["s1"]))
+        assert cred is not None and cred.status_list_id is not None
+        status_service.publish(db, cred.status_list_id, signer, get_settings())
+        cred_id = cred.id
+    downloaded = w.get("s1", f"/api/v1/credentials/{cred_id}/export").json()
+    assert validate_achievement_credential(downloaded) == []
+    independent.verify(downloaded)
+    alignment = downloaded["credentialSubject"]["achievement"]["alignment"]
+    assert [(a["targetName"], a["targetType"]) for a in alignment] == [
+        ("Community", "ext:AwardCategory")
+    ]
+    mine = w.get("s1", "/api/v1/learners/me/credentials").json()
+    assert mine[0]["award_category_names"] == ["Community"]
+    detail = w.get("s1", f"/api/v1/credentials/{cred_id}").json()
+    assert [c["name"] for c in detail["award_categories"]] == ["Community"]
+    assert detail["skills"] == [] and detail["hallmarks"] == []
+    url = w.put("s1", f"/api/v1/credentials/{cred_id}/share", {}).json()["share"]["url"]
+    page = TestClient(client.app).get(f"/verify/{_share_id(url)}").text
+    assert "<h2>Liverpool Advantage Award categories</h2>" in page

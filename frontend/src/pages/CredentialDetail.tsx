@@ -401,6 +401,19 @@ export function CredentialDetail() {
                 </List>
               </>
             )}
+            {(d.award_categories ?? []).length > 0 && (
+              <>
+                <Heading level="h3">Liverpool Advantage Award categories</Heading>
+                <List>
+                  {(d.award_categories ?? []).map((a) => (
+                    <List.Item key={a.name ?? ""}>
+                      <Text weight="bold">{a.name}</Text>
+                      {a.description ? `: ${a.description}` : ""}
+                    </List.Item>
+                  ))}
+                </List>
+              </>
+            )}
             {d.evidence.length > 0 && (
               <>
                 <Heading level="h3">Evidence in this badge</Heading>

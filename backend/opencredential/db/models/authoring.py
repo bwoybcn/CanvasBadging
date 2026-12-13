@@ -143,6 +143,10 @@ class AchievementVersion(TenantMixin, Base):
     hallmarks: Mapped[list[dict[str, Any]]] = mapped_column(
         JSONB, default=list, server_default=text("'[]'::jsonb")
     )
+    #: The Liverpool Advantage Award categories this badge counts towards (migration 0019).
+    award_categories: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
     asset_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
     credit_claim_approved: Mapped[bool] = mapped_column(Boolean, default=False)
     #: Awarding policy chosen for this version. ``NULL`` while drafting means "use the

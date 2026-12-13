@@ -23,7 +23,7 @@
 [pack]
 key = "liverpool"
 name = "University of Liverpool"
-description = "The three graduate attributes of the Liverpool Curriculum Framework (Confidence, Digital Fluency, Global Citizenship), its three Liverpool Hallmarks (Research-connected teaching, Active learning, Authentic assessment) and six badge templates written around them: one for each attribute, plus sustainability literacy, AI literacy and Year in Industry."
+description = "The three graduate attributes of the Liverpool Curriculum Framework (Confidence, Digital Fluency, Global Citizenship), its three Liverpool Hallmarks (Research-connected teaching, Active learning, Authentic assessment), the 14 categories of the Liverpool Advantage Award and six badge templates written around them: one for each attribute, plus sustainability literacy, AI literacy and Year in Industry."
 
 # ---- graduate attributes ------------------------------------------------------------------
 # key: a short fixed identifier. Never change a key once badges use it; change the name instead.
@@ -74,9 +74,113 @@ framework = "Liverpool Curriculum Framework"
 url = "https://www.liverpool.ac.uk/centre-for-innovation-in-education/curriculum-resources/"
 description = "Tasks that mirror real work beyond university and ask students to apply what they know in a meaningful, joined-up way. A badge reflects it when the evidence is real-world work, such as a placement, a project for a partner or a public-facing role."
 
+# ---- Liverpool Advantage Award categories -------------------------------------------------
+# The 14 categories of the Liverpool Advantage Award, run by Careers and Employability (names as
+# listed on liverpool.ac.uk/careers/liverpooladvantageaward, checked 13 December 2026). A badge
+# carries the categories it counts towards. The descriptions are ours: a DRAFT to agree with the
+# Liverpool Advantage Award team. Never change a key once badges use it.
+
+[[award_categories]]
+key = "peer-to-peer"
+name = "Peer to Peer"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Supporting other students' study and personal development, for example as a mentor, peer guide or study buddy."
+
+[[award_categories]]
+key = "community"
+name = "Community"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Volunteering locally and contributing to the community in ways that show social responsibility."
+
+[[award_categories]]
+key = "digital-fluency"
+name = "Digital Fluency"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Building digital skills: communicating online and using digital tools well for study or work."
+
+[[award_categories]]
+key = "entrepreneur"
+name = "Entrepreneur"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Developing enterprising skills and ideas: innovation, starting a project or business, or taking part in enterprise activities."
+
+[[award_categories]]
+key = "equality"
+name = "Equality"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Promoting equality, diversity and inclusion, and helping to make the campus a supportive place for everyone."
+
+[[award_categories]]
+key = "professional-development"
+name = "Professional Development"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Taking part in workshops, seminars and other activities that build employability skills."
+
+[[award_categories]]
+key = "industry-connected"
+name = "Industry Connected"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Career-focused activity with employers: work experience, placements, employer projects or volunteering with an organisation."
+
+[[award_categories]]
+key = "publisher"
+name = "Publisher"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Contributing to academic or creative publications, for example by writing, editing or producing them."
+
+[[award_categories]]
+key = "university-advocate"
+name = "University Advocate"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Representing the University and promoting the interests and welfare of its community, for example as an ambassador or representative."
+
+[[award_categories]]
+key = "researcher"
+name = "Researcher"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Making a real contribution to research: a research project, a publication or another research activity."
+
+[[award_categories]]
+key = "global-citizenship"
+name = "Global Citizenship"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "International experience, cultural awareness and engagement with global issues."
+
+[[award_categories]]
+key = "leadership"
+name = "Leadership"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Leading events, student groups or societies, or speaking up on behalf of other students."
+
+[[award_categories]]
+key = "sustainability"
+name = "Sustainability"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Sustainable practice, environmental awareness and work to make the campus greener."
+
+[[award_categories]]
+key = "health-sport-wellbeing"
+name = "Health, Sport and Wellbeing"
+framework = "Liverpool Advantage Award"
+url = "https://www.liverpool.ac.uk/careers/liverpooladvantageaward/"
+description = "Initiatives or advocacy that support other students' physical, mental and emotional wellbeing."
+
 # ---- badge templates ----------------------------------------------------------------------
 # Each template pre-fills a new badge. "graduate_attributes" lists attribute keys from above,
-# and "hallmarks" lists hallmark keys.
+# "hallmarks" lists hallmark keys, and "award_categories" lists award category keys.
 # demonstration_kind: attending | participating | completing | demonstrating | assessed
 # award_policy (optional): automatic | lecturer_confirmed | manual. Left out, the institution's
 # default applies.
@@ -101,6 +205,7 @@ demonstration_kind = "demonstrating"
 evidence_description = "The presentation, role or task, confirmed by a member of staff, and the student's reflection."
 graduate_attributes = ["confidence"]
 hallmarks = ["active-learning"]
+award_categories = ["professional-development"]
 skills = [{ name = "Communication" }, { name = "Leadership" }, { name = "Resilience" }]
 
 [templates.defaults.artwork]
@@ -127,6 +232,7 @@ demonstration_kind = "demonstrating"
 evidence_description = "The digital artefact and the student's commentary, checked against the brief."
 graduate_attributes = ["digital-fluency"]
 hallmarks = ["active-learning"]
+award_categories = ["digital-fluency"]
 skills = [{ name = "Digital content creation" }, { name = "Information literacy" }]
 
 [templates.defaults.artwork]
@@ -153,6 +259,7 @@ demonstration_kind = "demonstrating"
 evidence_description = "Confirmation of the student's contribution from a member of staff or the project lead, and the student's reflection."
 graduate_attributes = ["global-citizenship"]
 hallmarks = ["authentic-assessment"]
+award_categories = ["global-citizenship", "community"]
 skills = [{ name = "Intercultural awareness" }, { name = "Ethical reasoning" }, { name = "Teamwork" }]
 
 [templates.defaults.artwork]
@@ -179,6 +286,7 @@ demonstration_kind = "demonstrating"
 evidence_description = "The student's analysis and proposal, checked against the brief."
 graduate_attributes = ["global-citizenship"]
 hallmarks = ["active-learning"]
+award_categories = ["sustainability"]
 skills = [{ name = "Sustainability" }, { name = "Critical thinking" }, { name = "Systems thinking" }]
 
 [templates.defaults.artwork]
@@ -206,6 +314,7 @@ demonstration_kind = "demonstrating"
 evidence_description = "The student's work and their AI-use log or commentary, checked against the brief."
 graduate_attributes = ["digital-fluency"]
 hallmarks = ["active-learning"]
+award_categories = ["digital-fluency"]
 skills = [{ name = "AI literacy" }, { name = "Critical evaluation" }, { name = "Academic integrity" }]
 
 [templates.defaults.artwork]
@@ -233,6 +342,7 @@ evidence_description = "Employer's end-of-placement report and the student's ref
 award_policy = "manual"
 graduate_attributes = ["confidence", "global-citizenship"]
 hallmarks = ["authentic-assessment"]
+award_categories = ["industry-connected"]
 skills = [{ name = "Professional practice" }, { name = "Teamwork" }, { name = "Communication" }]
 
 [templates.defaults.artwork]

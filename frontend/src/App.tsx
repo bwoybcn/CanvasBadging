@@ -9,7 +9,7 @@ import { StaffOnly } from "./components/Page";
 import { AdminHome } from "./pages/admin/AdminHome";
 import { Audit } from "./pages/admin/Audit";
 import { Credentials } from "./pages/admin/Credentials";
-import { GraduateAttributes, Hallmarks } from "./pages/admin/GraduateAttributes";
+import { AwardCategories, GraduateAttributes, Hallmarks } from "./pages/admin/GraduateAttributes";
 import { InstitutionSettings } from "./pages/admin/Institution";
 import { Issuers } from "./pages/admin/Issuers";
 import { AreaReviewPage, Areas, CoursePlacement, StaffRoles } from "./pages/admin/People";
@@ -69,6 +69,7 @@ export function AppRoutes() {
           ["/admin/people", <Navigate to="/admin/areas" replace />],
           ["/admin/attributes", <GraduateAttributes />],
           ["/admin/hallmarks", <Hallmarks />],
+          ["/admin/award-categories", <AwardCategories />],
           ["/admin/templates", <Templates />],
           ["/admin/credentials", <Credentials />],
           ["/admin/reports", <Reports />],

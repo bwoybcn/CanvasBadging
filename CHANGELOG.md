@@ -16,6 +16,11 @@ All notable changes to this project are documented here. The format follows
   its old title until it is pasted again from `oc lti config`.
 
 ### Added
+- **Liverpool Advantage Award categories** (migration 0019), a third list beside graduate
+  attributes and hallmarks with the same rules: Administration, Liverpool Advantage Award
+  categories; a tick list when authoring; alignments with `targetType` `ext:AwardCategory`;
+  grouping in My badges and the Badges list. The Liverpool pack adds the Award's 14 categories
+  with draft descriptions and tags its templates.
 - **Liverpool Hallmarks** beside graduate attributes (migration 0018). Institution administrators
   keep the list under Administration, Liverpool Hallmarks; authors tick the hallmarks a badge's
   activity reflects; issued badges carry them as Open Badges alignments with `targetType`

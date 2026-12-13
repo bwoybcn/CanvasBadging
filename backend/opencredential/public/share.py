@@ -298,6 +298,17 @@ def render_share_page(view: dict[str, Any], result: dict[str, Any], url: str, sh
             '<section class="card"><h2>Liverpool Hallmarks it reflects</h2>'
             f"<ul>{items}</ul></section>"
         )
+    if view.get("award_categories"):
+        items = "".join(
+            f"<li><strong>{escape(h['name'] or '')}</strong>"
+            + (f": {escape(h['description'])}" if h.get("description") else "")
+            + "</li>"
+            for h in view["award_categories"]
+        )
+        attributes += (
+            '<section class="card"><h2>Liverpool Advantage Award categories</h2>'
+            f"<ul>{items}</ul></section>"
+        )
     evidence = ""
     if view["evidence"]:
         items = "".join(

@@ -103,6 +103,7 @@ interface FormState {
     skills: Skill[];
     graduate_attributes: string[]; // keys from the institution's list
     hallmarks: string[]; // keys from the institution's hallmark list
+    award_categories: string[]; // keys from the institution's award category list
     asset_id: string | null;
     award_policy: string; // "" = institution default
   };
@@ -127,6 +128,7 @@ const EMPTY: FormState = {
     skills: [],
     graduate_attributes: [],
     hallmarks: [],
+    award_categories: [],
     asset_id: null,
     award_policy: "",
   },
@@ -155,6 +157,7 @@ function fromDefinition(d: Definition): FormState {
       skills: v.skills,
       graduate_attributes: (v.graduate_attributes ?? []).map((a) => a.key),
       hallmarks: (v.hallmarks ?? []).map((a) => a.key),
+      award_categories: (v.award_categories ?? []).map((a) => a.key),
       asset_id: v.asset_id,
       award_policy: v.award_policy ?? "",
     },
@@ -194,6 +197,9 @@ export function fromTemplate(t: BadgeTemplate, current: FormState): FormState {
       hallmarks: Array.isArray(d.hallmarks)
         ? d.hallmarks.filter((k): k is string => typeof k === "string")
         : [],
+      award_categories: Array.isArray(d.award_categories)
+        ? d.award_categories.filter((k): k is string => typeof k === "string")
+        : [],
       asset_id: current.fields.asset_id,
     },
   };
@@ -216,6 +222,7 @@ export function toDraftFields(f: FormState["fields"]): DraftFields {
     skills: f.skills.filter((k) => k.name.trim()),
     graduate_attributes: f.graduate_attributes,
     hallmarks: f.hallmarks,
+    award_categories: f.award_categories,
     asset_id: f.asset_id,
     award_policy: (f.award_policy || null) as DraftFields["award_policy"],
   };
@@ -1056,6 +1063,14 @@ export function CreateBadge() {
             current={existing.data?.working_version.hallmarks ?? []}
             onChange={(keys) => setF({ hallmarks: keys })}
           />
+          <GraduateAttributePicker
+            name="award-categories"
+            description="Liverpool Advantage Award categories this badge counts towards (optional)"
+            available={cat?.award_categories ?? []}
+            chosen={f.award_categories}
+            current={existing.data?.working_version.award_categories ?? []}
+            onChange={(keys) => setF({ award_categories: keys })}
+          />
           <NumberInput
             renderLabel="Valid for (days, leave empty if it does not expire)"
             showArrows={false}
@@ -1156,6 +1171,16 @@ export function CreateBadge() {
                   f.hallmarks,
                   cat?.hallmarks ?? [],
                   existing.data?.working_version.hallmarks ?? [],
+                ).join(", ")}
+              </List.Item>
+            )}
+            {f.award_categories.length > 0 && (
+              <List.Item>
+                Liverpool Advantage Award categories:{" "}
+                {attributeNames(
+                  f.award_categories,
+                  cat?.award_categories ?? [],
+                  existing.data?.working_version.award_categories ?? [],
                 ).join(", ")}
               </List.Item>
             )}

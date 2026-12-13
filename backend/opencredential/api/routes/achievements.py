@@ -47,6 +47,7 @@ class VersionOut(BaseModel):
     skills: list[dict[str, Any]]
     graduate_attributes: list[attributes.GraduateAttribute] = []
     hallmarks: list[attributes.GraduateAttribute] = []
+    award_categories: list[attributes.GraduateAttribute] = []
     asset_id: uuid.UUID | None
     award_policy: str | None
     credit_claim_approved: bool
@@ -127,6 +128,7 @@ class DefinitionSummary(BaseModel):
     #: Names of the graduate attributes and hallmarks on the version listed, for grouping.
     attribute_names: list[str] = []
     hallmark_names: list[str] = []
+    award_category_names: list[str] = []
 
 
 class DefinitionList(BaseModel):
@@ -310,6 +312,7 @@ def list_achievements(
                 can_award=can_award,
                 attribute_names=[a["name"] for a in v.graduate_attributes or []],
                 hallmark_names=[h["name"] for h in v.hallmarks or []],
+                award_category_names=[c["name"] for c in v.award_categories or []],
             )
         )
         if len(items) >= limit:
@@ -503,6 +506,10 @@ def list_categories(db: TenantDb, actor: ActorDep) -> dict[str, Any]:
         "graduate_attributes": attributes.institution_list(db, actor.institution_id),
         # And its hallmarks (migration 0018).
         "hallmarks": attributes.institution_list(db, actor.institution_id, attributes.HALLMARKS),
+        # And its Liverpool Advantage Award categories (migration 0019).
+        "award_categories": attributes.institution_list(
+            db, actor.institution_id, attributes.AWARD_CATEGORIES
+        ),
     }
 
 

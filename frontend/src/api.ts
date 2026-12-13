@@ -121,6 +121,8 @@ export interface Catalogue {
   graduate_attributes?: GraduateAttribute[];
   /** The institution's Liverpool Hallmarks, to tag a badge with (same shape). */
   hallmarks?: GraduateAttribute[];
+  /** The institution's Liverpool Advantage Award categories (same shape). */
+  award_categories?: GraduateAttribute[];
 }
 
 export type Skill = Api.Skill;
@@ -134,6 +136,7 @@ export interface TemplatePack {
   description: string;
   attributes: string[];
   hallmarks?: string[];
+  award_categories?: string[];
   templates: string[];
 }
 
@@ -153,6 +156,8 @@ export interface DraftFields {
   graduate_attributes?: string[] | null;
   /** Keys from the institution's hallmark list. */
   hallmarks?: string[] | null;
+  /** Keys from the institution's Liverpool Advantage Award category list. */
+  award_categories?: string[] | null;
   asset_id?: string | null;
   award_policy?: AwardPolicy | null;
 }
@@ -208,6 +213,7 @@ export interface Version {
   skills: Skill[];
   graduate_attributes: GraduateAttribute[];
   hallmarks?: GraduateAttribute[];
+  award_categories?: GraduateAttribute[];
   asset_id: string | null;
   award_policy: AwardPolicy | null;
   credit_claim_approved: boolean;
@@ -266,6 +272,7 @@ export interface DefinitionSummary {
   /** Graduate attribute and hallmark names on the version listed, for grouping. */
   attribute_names?: string[];
   hallmark_names?: string[];
+  award_category_names?: string[];
 }
 
 export type Asset = Api.AssetOut;
@@ -508,6 +515,7 @@ export interface CredentialDetail extends CredentialSummary {
   skills: { name: string | null; url: string | null; framework?: string | null }[];
   graduate_attributes?: { name: string | null; description?: string | null; framework?: string | null }[];
   hallmarks?: { name: string | null; description?: string | null; framework?: string | null }[];
+  award_categories?: { name: string | null; description?: string | null; framework?: string | null }[];
   evidence: Evidence[];
   issuer: { name: string; id: string; url: string | null; institution: string };
   verification: Verification;

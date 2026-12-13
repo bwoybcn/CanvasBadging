@@ -792,6 +792,11 @@ export function BadgeDetail() {
           {(v.hallmarks ?? []).length > 0 && (
             <Text as="p">Liverpool Hallmarks: {(v.hallmarks ?? []).map((a) => a.name).join(", ")}</Text>
           )}
+          {(v.award_categories ?? []).length > 0 && (
+            <Text as="p">
+              Liverpool Advantage Award categories: {(v.award_categories ?? []).map((a) => a.name).join(", ")}
+            </Text>
+          )}
           <Heading level="h2">Requirements</Heading>
           {def.rules ? (
             <Text as="p">

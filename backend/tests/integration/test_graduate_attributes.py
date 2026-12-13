@@ -118,6 +118,7 @@ def test_the_liverpool_pack_installs_once_and_its_templates_tag_new_badges(
     assert w.post("admin", INSTALL, {}).json() == {
         "attributes": [],
         "hallmarks": [],
+        "award_categories": [],
         "templates": [],
     }
     assert w.post("admin", "/api/v1/admin/template-packs/nope/install", {}).status_code == 404

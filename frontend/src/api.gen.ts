@@ -68,6 +68,10 @@ export interface AuthoriseIn {
   authority_basis: string;
 }
 
+export interface AwardCategoriesIn {
+  award_categories: AttributeIn[];
+}
+
 export interface AwardPolicyIn {
   score_rules_default_policy?: "automatic" | "lecturer_confirmed" | null;
   score_rules_force_confirmation?: boolean | null;
@@ -222,6 +226,7 @@ export interface CredentialDetail {
   share: ShareState;
   attribute_names: string[];
   hallmark_names: string[];
+  award_category_names: string[];
   withdrawal: Withdrawal | null;
   description: string;
   criteria: string;
@@ -230,6 +235,7 @@ export interface CredentialDetail {
   skills: Record<string, unknown>[];
   graduate_attributes: Record<string, unknown>[];
   hallmarks: Record<string, unknown>[];
+  award_categories: Record<string, unknown>[];
   evidence: Record<string, unknown>[];
   issuer: Record<string, unknown>;
   verification: Record<string, unknown>;
@@ -249,6 +255,7 @@ export interface CredentialSummary {
   share: ShareState;
   attribute_names: string[];
   hallmark_names: string[];
+  award_category_names: string[];
 }
 
 export interface DecideRequestIn {
@@ -316,6 +323,7 @@ export interface DefinitionSummary {
   can_award: boolean;
   attribute_names: string[];
   hallmark_names: string[];
+  award_category_names: string[];
 }
 
 export interface DelegationIn {
@@ -361,6 +369,8 @@ export interface DraftFields {
   graduate_attributes?: string[] | null;
   /** Keys from the institution's hallmark list */
   hallmarks?: string[] | null;
+  /** Keys from the institution's Liverpool Advantage Award category list */
+  award_categories?: string[] | null;
   asset_id?: string | null;
   /** automatic | lecturer_confirmed | manual | null (default) */
   award_policy?: string | null;
@@ -765,6 +775,8 @@ export interface TemplateDefaults {
   graduate_attributes?: string[] | null;
   /** Keys from the institution's hallmark list */
   hallmarks?: string[] | null;
+  /** Keys from the institution's Liverpool Advantage Award category list */
+  award_categories?: string[] | null;
   asset_id?: string | null;
   /** automatic | lecturer_confirmed | manual | null (default) */
   award_policy?: string | null;
@@ -824,6 +836,7 @@ export interface VersionOut {
   skills: Record<string, unknown>[];
   graduate_attributes: GraduateAttribute[];
   hallmarks: GraduateAttribute[];
+  award_categories: GraduateAttribute[];
   asset_id: string | null;
   award_policy: string | null;
   credit_claim_approved: boolean;

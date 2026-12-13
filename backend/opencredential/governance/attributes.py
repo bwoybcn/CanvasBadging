@@ -56,7 +56,9 @@ def replace(
     """Save the whole list, in the order given. A new entry gets a key from its name."""
     authz.require_inst_admin(actor)
     if len(items) > MAX_ATTRIBUTES:
-        raise Invalid(f"{kind.code}S_TOO_MANY", f"List at most {MAX_ATTRIBUTES} {kind.plural}.")
+        raise Invalid(
+            f"{kind.plural_code}_TOO_MANY", f"List at most {MAX_ATTRIBUTES} {kind.plural}."
+        )
     taken = {i.key for i in items if i.key}
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
