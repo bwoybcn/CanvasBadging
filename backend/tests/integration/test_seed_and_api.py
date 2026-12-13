@@ -70,7 +70,15 @@ def test_seed_content(seeded: seed.SeedResult) -> None:
         assert "(DEVELOPMENT)" in issuer.name
         key = db.scalars(select(m.IssuerKey)).one()
         assert key.is_dev and key.state == "active"
-        assert db.scalar(select(func.count()).select_from(m.Credential)) == 0  # no fake issuance
+        # No fake issuance: the seed writes no credentials. Other tests issue real ones in this
+        # shared demonstration institution (the worker tests do), so in a shuffled run a count
+        # of zero only held when this test happened to run first. Every credential present must
+        # be really signed, with a key, after an award decision.
+        for cred in db.scalars(select(m.Credential)):
+            assert cred.status in ("issued", "pending_signature", "failed")
+            if cred.status == "issued":
+                assert cred.signed_json and cred.issuer_key_id is not None
+            assert db.get(m.AwardDecision, cred.award_decision_id) is not None
         outcomes = dict(
             db.execute(
                 select(m.EligibilityEvaluation.outcome, func.count()).group_by(

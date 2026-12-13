@@ -16,6 +16,12 @@ All notable changes to this project are documented here. The format follows
   its old title until it is pasted again from `oc lti config`.
 
 ### Added
+- **The home page starts with what is waiting for you** (product review recommendation 6).
+  Staff see awards to confirm, badges to review, their badges sent back by a reviewer, badges
+  whose Canvas requirement changed and, for institution administrators, unfinished setup steps;
+  students see the badges they received in the last 30 days. Each line links to the page where
+  it is done, and its count follows that page's own permission rules
+  (`GET /api/v1/learners/me/todo`, `opencredential/worklist`).
 - **Liverpool Advantage Award categories** (migration 0019), a third list beside graduate
   attributes and hallmarks with the same rules: Administration, Liverpool Advantage Award
   categories; a tick list when authoring; alignments with `targetType` `ext:AwardCategory`;

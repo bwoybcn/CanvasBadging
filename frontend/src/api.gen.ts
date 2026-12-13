@@ -754,6 +754,18 @@ export interface SubmitOut {
   warnings: Issue[];
 }
 
+/** One line of a person's to-do list (``worklist.Task``). */
+export interface TaskOut {
+  key: "awards_to_confirm" | "badges_to_review" | "badges_sent_back" | "requirements_to_fix" | "setup_unfinished" | "new_badges";
+  title: string;
+  detail: string;
+  count: number;
+  to: string;
+  oldest_at: string | null;
+  newest_at: string | null;
+  examples: string[];
+}
+
 export interface TeamMemberIn {
   role: "editor" | "awarder";
 }
@@ -788,6 +800,10 @@ export interface TemplatePatch {
   description?: string | null;
   defaults?: TemplateDefaults | null;
   status?: "active" | "archived" | null;
+}
+
+export interface TodoOut {
+  tasks: TaskOut[];
 }
 
 export interface UploadIn {

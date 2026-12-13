@@ -23,6 +23,13 @@ where a module develops something worth recognising beyond its mark.
 
 Liverpool Advantage Badging only reads Canvas. It never changes marks, submissions or modules.
 
+## What is waiting for you
+
+The first thing on the home page is **Waiting for you**: awards to confirm, badges a colleague
+has sent you to review, your own badges a reviewer has sent back, and badges whose Canvas module
+or assignment has changed. Each line says how many there are and how long the oldest has
+waited, and links to the page where you deal with it. When nothing is waiting, it says so.
+
 ## Create a badge
 
 Choose **Badges → Create a badge**. The wizard has seven steps. You cannot move on

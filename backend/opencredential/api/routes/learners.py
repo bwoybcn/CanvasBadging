@@ -11,12 +11,14 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from sqlalchemy import func, or_, select
 
-from opencredential.api.deps import ClaimsDep, TenantDb
+from opencredential import worklist
+from opencredential.api.deps import ActorDep, ClaimsDep, TenantDb
 from opencredential.api.errors import ApiError
 from opencredential.authz import policy, roles
 from opencredential.authz.roles import Role, ScopeType
 from opencredential.db.models import Course, Institution, Membership, User
 from opencredential.eligibility import progress
+from opencredential.settings import get_settings
 from opencredential.sync import lifecycle
 
 router = APIRouter(prefix="/api/v1/learners", tags=["learners"])
@@ -197,3 +199,38 @@ def my_achievements(claims: ClaimsDep, db: TenantDb) -> list[dict[str, Any]]:
     """
     actor = policy.load_actor(db, claims.user_id, claims.institution_id)
     return progress.learner_achievements(db, actor.user_id, actor.course_ids({"student"}))
+
+
+class TaskOut(BaseModel):
+    """One line of a person's to-do list (``worklist.Task``)."""
+
+    key: Literal[
+        "awards_to_confirm",
+        "badges_to_review",
+        "badges_sent_back",
+        "requirements_to_fix",
+        "setup_unfinished",
+        "new_badges",
+    ]
+    title: str
+    detail: str
+    count: int
+    #: Page in the app where it is done.
+    to: str
+    oldest_at: datetime | None = None
+    newest_at: datetime | None = None
+    examples: list[str] = []
+
+
+class TodoOut(BaseModel):
+    tasks: list[TaskOut]
+
+
+@router.get("/me/todo", response_model=TodoOut)
+def my_todo(actor: ActorDep, db: TenantDb) -> TodoOut:
+    """What is waiting for me: awards to confirm, badges to review, my new badges, and so on.
+
+    The counts follow the same permission rules as the pages each line links to.
+    """
+    tasks = worklist.for_actor(db, actor, production=get_settings().is_production)
+    return TodoOut(tasks=[TaskOut.model_validate(t, from_attributes=True) for t in tasks])

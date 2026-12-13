@@ -4444,6 +4444,80 @@
         "title": "SubmitOut",
         "type": "object"
       },
+      "TaskOut": {
+        "description": "One line of a person's to-do list (``worklist.Task``).",
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "examples": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Examples",
+            "type": "array"
+          },
+          "key": {
+            "enum": [
+              "awards_to_confirm",
+              "badges_to_review",
+              "badges_sent_back",
+              "requirements_to_fix",
+              "setup_unfinished",
+              "new_badges"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "newest_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newest At"
+          },
+          "oldest_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oldest At"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "detail",
+          "count",
+          "to"
+        ],
+        "title": "TaskOut",
+        "type": "object"
+      },
       "TeamMemberIn": {
         "properties": {
           "role": {
@@ -4741,6 +4815,22 @@
           }
         },
         "title": "TemplatePatch",
+        "type": "object"
+      },
+      "TodoOut": {
+        "properties": {
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/TaskOut"
+            },
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks"
+        ],
+        "title": "TodoOut",
         "type": "object"
       },
       "UploadIn": {
@@ -11386,6 +11476,28 @@
         "summary": "My Data Export",
         "tags": [
           "institutional administration"
+        ]
+      }
+    },
+    "/api/v1/learners/me/todo": {
+      "get": {
+        "description": "What is waiting for me: awards to confirm, badges to review, my new badges, and so on.\n\nThe counts follow the same permission rules as the pages each line links to.",
+        "operationId": "my_todo_api_v1_learners_me_todo_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TodoOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Todo",
+        "tags": [
+          "learners"
         ]
       }
     },
