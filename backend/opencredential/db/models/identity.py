@@ -57,6 +57,27 @@ class User(TenantMixin, Base):
     #: When the last "waiting for you" email went to this person. Only work that arrived since
     #: then makes another one, so nobody is sent the same list every morning.
     tasks_emailed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    #: An address of the student's own, confirmed by a link sent to it (migration 0021,
+    #: product review recommendation 15). It lets them sign in to their badges after their
+    #: Canvas account closes, and badge emails go to it. Removed by the student or on erasure.
+    personal_email: Mapped[str | None] = mapped_column(Text)
+    personal_email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EmailCode(TenantMixin, Base):
+    """A one-time link sent by email (migration 0021): to confirm a personal address, or to
+    sign in with one. Only a digest of the link's secret is stored; it works once, briefly."""
+
+    __tablename__ = "email_codes"
+    __table_args__ = tenant_args("email_codes", tenant_fk("user_id", "users", ondelete="CASCADE"))
+
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    purpose: Mapped[str] = mapped_column(choice("confirm", "sign_in", name="purpose"))
+    #: The address the link went to: for ``confirm``, the one being confirmed.
+    email: Mapped[str] = mapped_column(Text)
+    code_digest: Mapped[str] = mapped_column(Text, unique=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ExternalIdentity(TenantMixin, Base):

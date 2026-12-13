@@ -35,6 +35,7 @@ files marked "signer" use the real signer too.
 | Review by a colleague, badge teams, two people editing one draft | `integration/test_area_review.py`, `integration/test_badge_teams.py`, `integration/test_draft_edit_conflict.py` |
 | Form errors, restoring an archived badge | `integration/test_form_errors.py`, `integration/test_restore_archived.py` |
 | The home page's to-do list ("Waiting for you") | `integration/test_todo_list.py` |
+| Access after leaving: an address of one's own, signing in with it | `integration/test_access_after_leaving.py` |
 | Email to students and staff, unsubscribing | `integration/test_email_notifications.py`, `unit/test_mail.py` |
 | Awarding to a list, confirming all waiting awards | `integration/test_bulk_award.py`, `integration/test_confirm_all.py` |
 | Canvas's Test Student | `integration/test_test_student.py` |

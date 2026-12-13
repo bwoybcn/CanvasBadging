@@ -34,6 +34,13 @@ PARAM = re.compile(r"{(\w+)}")
 PUBLIC_API = {
     ("POST", "/api/v1/verify"),  # anyone may check a credential (spec §16.2)
     ("GET", "/api/v1/artwork-templates"),  # the fixed catalogue of artwork shapes; no data
+    # Access after leaving (recommendation 15): asking for a sign-in link by email and opening
+    # it, and confirming an address from its link, happen without a session by design. The
+    # first answers the same for every address; the others need the secret from the email.
+    ("GET", "/api/v1/email-sign-in/institutions"),
+    ("POST", "/api/v1/email-sign-in"),
+    ("POST", "/api/v1/email-sign-in/finish"),
+    ("POST", "/api/v1/personal-email/confirm"),
 }
 
 # Actions any enrolled learner may take on their own course: asking for a (rate-limited)
@@ -45,7 +52,10 @@ STUDENT_OWN_COURSE = {("POST", "/api/v1/courses/{course_id}/sync")}
 OWN_SESSION = {("POST", "/api/v1/session/renew")}
 # Anyone signed in may change which emails they themselves get (recommendation 5). The route
 # takes no ids, so it can only ever change the caller's own choices.
-OWN_SETTINGS = {("PUT", "/api/v1/learners/me/email")}
+OWN_SETTINGS = {
+    ("PUT", "/api/v1/learners/me/email"),
+    ("DELETE", "/api/v1/learners/me/personal-email"),
+}
 
 # Mutating routes a student may legitimately call. With another learner's ids they must still
 # answer 404 (checked below); with their own they succeed.
@@ -170,7 +180,7 @@ def test_student_cannot_change_anything_that_is_not_theirs(two_worlds: dict[str,
             continue
         r = _call(a.client, method, _fill(path, ids), a.h("s1"))
         if (method, path) in OWN_SESSION | OWN_SETTINGS:
-            assert r.status_code == 200, (path, r.status_code)
+            assert r.status_code in (200, 204), (path, r.status_code)
             continue
         if (method, path) in STUDENT_OWN_COURSE:
             assert r.status_code in (202, 429), (path, r.status_code)

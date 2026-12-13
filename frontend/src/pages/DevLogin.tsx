@@ -10,6 +10,7 @@ import { useNavigate } from "react-router";
 
 import { ApiError, apiFetch, type DevUser, roleLabel } from "../api";
 import { useAuth } from "../auth";
+import { AppLink } from "../components/AppLink";
 import { TableScroll } from "../components/TableScroll";
 
 export const DEMO_INSTITUTION = "demo-university";
@@ -56,6 +57,9 @@ export function DevLogin() {
         <Text as="p">
           If you were already using Badges, your session has ended. Go back to Canvas and open
           Badges again to carry on where you left off.
+        </Text>
+        <Text as="p">
+          Left the university? <AppLink to="/sign-in">Sign in with your own email address</AppLink>.
         </Text>
         {noDemoData && (
           <Alert variant="info" margin="medium 0 0">

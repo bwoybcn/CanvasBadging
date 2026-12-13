@@ -20,15 +20,51 @@ from opencredential.signer_client import SignerClient
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 
 
+#: What a session signed in with a personal email may do (product review recommendation 15):
+#: see and manage the person's own badges and email choices, nothing else. Everything not
+#: listed is refused, so a route added later is closed to these sessions until it is added.
+EMAIL_SESSION_ROUTES: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("GET", "/api/v1/learners/me"),
+        ("GET", "/api/v1/learners/me/todo"),
+        ("GET", "/api/v1/learners/me/email"),
+        ("PUT", "/api/v1/learners/me/email"),
+        ("GET", "/api/v1/learners/me/personal-email"),
+        ("PUT", "/api/v1/learners/me/personal-email"),
+        ("DELETE", "/api/v1/learners/me/personal-email"),
+        ("GET", "/api/v1/learners/me/credentials"),
+        ("GET", "/api/v1/credentials/{credential_id}"),
+        ("GET", "/api/v1/credentials/{credential_id}/image"),
+        ("GET", "/api/v1/credentials/{credential_id}/certificate"),
+        ("GET", "/api/v1/credentials/{credential_id}/export"),
+        ("POST", "/api/v1/credentials/{credential_id}/share/preview"),
+        ("GET", "/api/v1/credentials/{credential_id}/share"),
+        ("PUT", "/api/v1/credentials/{credential_id}/share"),
+        ("DELETE", "/api/v1/credentials/{credential_id}/share"),
+        ("POST", "/api/v1/session/renew"),
+    }
+)
+
+
 def current_claims(request: Request, settings: SettingsDep) -> sessions.SessionClaims:
     header = request.headers.get("authorization", "")
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer" or not token:
         raise ApiError(401, "UNAUTHENTICATED", "Sign in through Canvas to continue")
     try:
-        return sessions.verify(settings, token)
+        claims = sessions.verify(settings, token)
     except sessions.InvalidSession as exc:
         raise ApiError(401, "SESSION_INVALID", "Your session has expired or is invalid") from exc
+    if claims.method == "email":
+        route = getattr(request.scope.get("route"), "path", None)
+        if (request.method, route) not in EMAIL_SESSION_ROUTES:
+            raise ApiError(
+                403,
+                "EMAIL_SESSION_LIMITED",
+                "Signed in with your personal email, you can see and share your own badges. "
+                "For anything else, open Badges from Canvas.",
+            )
+    return claims
 
 
 ClaimsDep = Annotated[sessions.SessionClaims, Depends(current_claims)]
@@ -59,7 +95,13 @@ TenantDb = Annotated[Session, Depends(tenant_db, scope="function")]
 
 
 def current_actor(claims: ClaimsDep, db: TenantDb) -> policy.Actor:
-    """The caller with roles freshly read from ``memberships`` (ADR-0013)."""
+    """The caller with roles freshly read from ``memberships`` (ADR-0013).
+
+    A session signed in with a personal email holds no role at all: whatever the person may do
+    as staff, they do from Canvas.
+    """
+    if claims.method == "email":
+        return policy.Actor(claims.user_id, claims.institution_id)
     return policy.load_actor(db, claims.user_id, claims.institution_id)
 
 

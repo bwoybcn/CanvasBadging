@@ -2567,3 +2567,56 @@ describe("Email choices on the home page (product review recommendation 5)", () 
     expect(screen.getByText(/no email can be sent/)).toBeInTheDocument();
   });
 });
+
+describe("Access after leaving (product review recommendation 15)", () => {
+  it("asks for a sign-in link and gives the same answer for every address", async () => {
+    const calls = stubApi({
+      "GET /api/v1/email-sign-in/institutions": [{ slug: "liv", name: "Liverpool" }],
+      "POST /api/v1/email-sign-in": {
+        message: "If that address belongs to a Badges account here, a sign-in link is on its way to it.",
+      },
+    });
+    renderAt("/sign-in");
+    const input = await screen.findByLabelText("Your email address");
+    await userEvent.type(input, "sam@personal.example");
+    await userEvent.click(screen.getByRole("button", { name: "Email me a sign-in link" }));
+    expect(await screen.findByText(/a sign-in link is on its way/)).toBeInTheDocument();
+    expect(calls.find((c) => c.method === "POST")?.body).toEqual({
+      institution: "liv",
+      address: "sam@personal.example",
+    });
+  });
+
+  it("opens a sign-in link and takes the student to their badges", async () => {
+    window.location.hash = "#code=abc.def-ghi-jkl-mno-pqr";
+    const calls = stubApi({
+      "POST /api/v1/email-sign-in/finish": { token: "email-token", expires_at: "2026-12-13T10:00:00Z" },
+      "GET /api/v1/learners/me/credentials": [],
+    });
+    renderAt("/email-sign-in");
+    await waitFor(() =>
+      expect(calls.some((c) => c.url === "/api/v1/learners/me/credentials")).toBe(true),
+    );
+    expect(calls.find((c) => c.method === "POST")?.body).toEqual({ code: "abc.def-ghi-jkl-mno-pqr" });
+    expect(window.location.hash).toBe("");
+    expect(window.sessionStorage.getItem("oc.session")).toBe("email-token");
+  });
+
+  it("lets a student add an address of their own on Keeping your badges", async () => {
+    const calls = stubApi({
+      "GET /api/v1/learners/me": STUDENT_ME,
+      "GET /api/v1/learners/me/personal-email": {
+        address: null,
+        confirmed: false,
+        available: true,
+        sign_in_page: "https://badges.example/app/sign-in?institution=liv",
+      },
+      "PUT /api/v1/learners/me/personal-email": { sent_to: "sam@personal.example" },
+    });
+    renderAt("/me/keeping");
+    await userEvent.type(await screen.findByLabelText("Your own email address"), "sam@personal.example");
+    await userEvent.click(screen.getByRole("button", { name: "Send me a link to confirm it" }));
+    expect(await screen.findByText(/We sent a link to sam@personal.example/)).toBeInTheDocument();
+    expect(calls.find((c) => c.method === "PUT")?.body).toEqual({ address: "sam@personal.example" });
+  });
+});

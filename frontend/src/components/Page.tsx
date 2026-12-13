@@ -46,7 +46,10 @@ export function Nav() {
     <View as="nav" aria-label={PRODUCT_NAME} display="block" padding="small 0" borderWidth="0 0 small 0" margin="0 0 medium">
       <Flex wrap="wrap">
         <NavLink to="/">Home</NavLink>
-        {f.isStudent && <NavLink to="/me/progress">Badges in my courses</NavLink>}
+        {/* Signed in by email after leaving there are no courses, only the badges themselves. */}
+        {f.isStudent && me.data?.session_method !== "email" && (
+          <NavLink to="/me/progress">Badges in my courses</NavLink>
+        )}
         {f.isStudent && <NavLink to="/me/credentials">My badges</NavLink>}
         {f.isStaff && <NavLink to="/badges">Badges</NavLink>}
         {f.isStaff && <NavLink to="/awards">Award badges</NavLink>}

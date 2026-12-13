@@ -71,6 +71,8 @@ class Settings(BaseSettings):
     #: The same for the LTI login and launch steps. A whole campus can arrive from one address,
     #: so this is generous: 600 is 300 people opening Badges from one network in one minute.
     rate_limit_signin_per_minute: int = Field(default=600, ge=0)
+    #: The same for asking for, or opening, a sign-in or confirmation link sent by email.
+    rate_limit_email_per_minute: int = Field(default=10, ge=0)
     #: API processes ``oc api`` starts. One process serves one slow burst at a time.
     api_workers: int = Field(default=1, ge=1, le=64)
     #: Addresses whose ``X-Forwarded-For`` and ``X-Forwarded-Proto`` uvicorn believes: the

@@ -100,6 +100,7 @@ was created in development or is wrapped with the committed development key-encr
 | `OC_MAIL_FROM` / `OC_MAIL_REPLY_TO` | `Badges <badges@liverpool.ac.uk>` / the badges help address | with `smtp` |
 | `OC_SMTP_HOST` / `OC_SMTP_PORT` / `OC_SMTP_SECURITY` | the university relay, `587`, `starttls` (or `465` and `tls`) | with `smtp` |
 | `OC_SMTP_USERNAME` / `OC_SMTP_PASSWORD` | the relay account, if it needs one | no |
+| `OC_RATE_LIMIT_EMAIL_PER_MINUTE` | `10`: requests for a sign-in link, and openings of one, one client address may make a minute (access after leaving). `0` switches it off. | no |
 | `OC_MAIL_BATCH_MINUTES` | `10`: how long a badge email waits, so awards made together arrive as one email | no |
 
 ### Email
@@ -122,6 +123,10 @@ Administration, Awarding policy. While `OC_MAIL_BACKEND` is `off`, badge emails 
 and go once email is switched on. Production refuses `file`, the placeholder sender address,
 and `OC_SMTP_SECURITY=none` except for a relay on the same host. The unsubscribe links use
 `OC_PUBLIC_BASE_URL`.
+
+**Access after leaving** needs email too: students add an address of their own and, after
+their Canvas account closes, sign in at `OC_PUBLIC_BASE_URL/app/sign-in` with a link sent to it.
+With email off the screens say it is not available.
 
 Signer: `OC_ENV`, `SIGNER_DATABASE_URL` (as `oc_signer`), `SIGNER_KEK` (32 bytes, base64),
 `OC_SIGNER_SHARED_SECRET`, and optionally `SIGNER_PORT`.

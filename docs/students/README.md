@@ -88,11 +88,16 @@ See [wallets.md](wallets.md) for tested import routes and known limits.
 
 Your Canvas account closes when you leave. Your badges do not depend on it.
 
-1. Open every badge in **My badges**, download its certificate and its credential file, and keep
+1. Add an email address of your own under **Keeping your badges** (from the home page or My
+   badges), and open the link Badges sends to it. After you leave, go to the sign-in page it
+   shows you (bookmark it), enter that address, and open the link that arrives. You can then
+   see, download and share your badges as before. Badge emails go to that address too. You can
+   remove it at any time.
+2. Open every badge in **My badges**, download its certificate and its credential file, and keep
    them somewhere personal (cloud storage, a personal email to yourself, a wallet app).
-2. Keep any public link you have used on a CV or LinkedIn turned on. Links keep working after
+3. Keep any public link you have used on a CV or LinkedIn turned on. Links keep working after
    your Canvas account closes, unless you or the university turn them off.
-3. To check a file later, upload it at `https://<verification host>/verify` or use any Open
+4. To check a file later, upload it at `https://<verification host>/verify` or use any Open
    Badges 3.0 verifier, for example [VerifierPlus](https://verifierplus.org/).
 
 Checking a file relies on the university keeping its public verification information online (its

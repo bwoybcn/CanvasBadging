@@ -16,6 +16,14 @@ All notable changes to this project are documented here. The format follows
   its old title until it is pasted again from `oc lti config`.
 
 ### Added
+- **Access after leaving** (product review recommendation 15, migration 0021). A student adds an
+  email address of their own on Keeping your badges and confirms it from a link sent there.
+  After their Canvas account closes they sign in at `/app/sign-in` with a single-use, 15-minute
+  link sent to it, and can see, download and share their badges. Such a session holds no role
+  and reaches only the person's own badges (`EMAIL_SESSION_ROUTES`, everything else refused).
+  Asking for a link answers the same for every address; at most five links an hour per person;
+  a new rate-limit group (`OC_RATE_LIMIT_EMAIL_PER_MINUTE`). Badge emails go to the confirmed
+  address. Erasure removes the address and every link.
 - **Email notifications** (product review recommendation 5, migration 0020). Students are
   emailed when a badge is issued to them or withdrawn (batched: one email per person for
   everything waiting, after `OC_MAIL_BATCH_MINUTES`); staff get a weekday

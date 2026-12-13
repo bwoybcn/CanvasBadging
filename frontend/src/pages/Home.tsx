@@ -100,6 +100,13 @@ export function Home() {
             You are using demonstration data. Nothing here is a real badge.
           </Alert>
         )}
+        {user.session_method === "email" && (
+          <Alert variant="info" margin="small 0">
+            You signed in with your own email address, so you can see, download
+            and share your badges here. For anything else, open Badges from
+            Canvas.
+          </Alert>
+        )}
         <Heading level="h2" margin="medium 0 small">
           Your roles
         </Heading>

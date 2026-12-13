@@ -181,6 +181,12 @@ def badge_email(
             "The badge is yours to keep. You can download its certificate and credential file, "
             "share it, or add it to LinkedIn. " + _open_badges()
         )
+        if not (user.personal_email and user.personal_email_verified_at):
+            parts.append(
+                "Your badges stay yours after you leave. To keep signing in to them once your "
+                "Canvas account closes, add an email address of your own under Keeping your "
+                "badges."
+            )
     if revoked:
         if not awarded:
             subject = (
@@ -210,7 +216,7 @@ def badge_email(
         )
     )
     return mail.Email(
-        to=user.email or "",
+        to=address_of(user) or "",
         subject=subject,
         text=text,
         unsubscribe_url=unsubscribe_url(settings, user, "badges"),
@@ -240,18 +246,26 @@ def tasks_email(
         + _footer(inst, unsubscribe_url(settings, user, "tasks"), "you work on badges")
     )
     return mail.Email(
-        to=user.email or "",
+        to=address_of(user) or "",
         subject=subject,
         text=text,
         unsubscribe_url=unsubscribe_url(settings, user, "tasks"),
     )
 
 
+def address_of(user: User) -> str | None:
+    """Where this person's emails go: the address of their own they confirmed (recommendation
+    15), which outlives their university account, or else the one Canvas gave."""
+    if user.personal_email and user.personal_email_verified_at is not None:
+        return user.personal_email
+    return user.email
+
+
 def _can_email(settings: Settings, inst: Institution, user: User | None) -> str | None:
     """Why this person cannot be emailed now, or ``None`` if they can."""
     if user is None or user.status != "active":
         return "the person's account is closed or erased"
-    if not user.email:
+    if not address_of(user):
         return "Canvas gave no email address for this person"
     if user.is_test_user:
         return "Canvas Test Student"

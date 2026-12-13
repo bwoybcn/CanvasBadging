@@ -33,6 +33,7 @@ from opencredential.db.models import (
     CredentialEvidence,
     CredentialStatus,
     EligibilityEvaluation,
+    EmailCode,
     EmailOutbox,
     ErasedIdentity,
     ExternalIdentity,
@@ -262,6 +263,12 @@ def erase(
     user.family_name = None
     user.email = None
     user.email_verified_by = None
+    # Their own address and any link sent to it: an erased person cannot sign in by email.
+    user.personal_email = None
+    user.personal_email_verified_at = None
+    counts["email_links_deleted"] = _n(
+        db.execute(delete(EmailCode).where(EmailCode.user_id == user_id))
+    )
     user.status = "deleted"
     user.deleted_at = now
 
