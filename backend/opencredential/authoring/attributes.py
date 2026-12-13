@@ -2,10 +2,11 @@
 """Graduate attributes and Liverpool Hallmarks: the institution's own lists that badges are
 grouped by.
 
-There are two lists of the same shape (:class:`ListKind`): graduate attributes, the qualities a
+There are three lists of the same shape (:class:`ListKind`): graduate attributes, the qualities a
 badge develops (migration 0017), and hallmarks, the University of Liverpool's hallmarks of its
-curriculum framework that a badge's activity reflects (migration 0018). Everything below works
-on either; the default is graduate attributes.
+curriculum framework that a badge's activity reflects (migration 0018), and the categories of
+the Liverpool Advantage Award (migration 0019). Everything below works on any of them; the
+default is graduate attributes.
 
 An institution administrator keeps the list (``Institution.graduate_attributes``); an author
 tags a badge with attributes from it by key. The draft stores a copy of each chosen attribute,
@@ -34,6 +35,8 @@ MAX_ATTRIBUTES = 20
 GRADUATE_ATTRIBUTE_TYPE = "ext:GraduateAttribute"
 #: Open Badges ``Alignment.targetType`` for a hallmark (an extension value).
 HALLMARK_TYPE = "ext:Hallmark"
+#: Open Badges ``Alignment.targetType`` for a Liverpool Advantage Award category.
+AWARD_CATEGORY_TYPE = "ext:AwardCategory"
 KEY_RE = r"^[a-z0-9][a-z0-9-]{0,39}$"
 
 
@@ -45,6 +48,7 @@ class ListKind:
     singular: str  #: "graduate attribute"
     plural: str  #: "graduate attributes"
     code: str  #: prefix of error codes, "GRADUATE_ATTRIBUTE"
+    plural_code: str  #: "GRADUATE_ATTRIBUTES", for "too many"
     alignment_type: str  #: Open Badges ``Alignment.targetType``
     anchor: str  #: fragment prefix of an alignment's fallback ``targetUrl``
 
@@ -54,11 +58,25 @@ GRADUATE_ATTRIBUTES = ListKind(
     "graduate attribute",
     "graduate attributes",
     "GRADUATE_ATTRIBUTE",
+    "GRADUATE_ATTRIBUTES",
     GRADUATE_ATTRIBUTE_TYPE,
     "attribute",
 )
-HALLMARKS = ListKind("hallmarks", "hallmark", "hallmarks", "HALLMARK", HALLMARK_TYPE, "hallmark")
-KINDS = (GRADUATE_ATTRIBUTES, HALLMARKS)
+HALLMARKS = ListKind(
+    "hallmarks", "hallmark", "hallmarks", "HALLMARK", "HALLMARKS", HALLMARK_TYPE, "hallmark"
+)
+#: The categories of the University of Liverpool's Liverpool Advantage Award, run by Careers and
+#: Employability (migration 0019), such as Community or Leadership.
+AWARD_CATEGORIES = ListKind(
+    "award_categories",
+    "award category",
+    "Liverpool Advantage Award categories",
+    "AWARD_CATEGORY",
+    "AWARD_CATEGORIES",
+    AWARD_CATEGORY_TYPE,
+    "award",
+)
+KINDS = (GRADUATE_ATTRIBUTES, HALLMARKS, AWARD_CATEGORIES)
 
 
 class GraduateAttribute(BaseModel):
@@ -108,5 +126,5 @@ def snapshot(
             )
         out.append(GraduateAttribute.model_validate(attribute).model_dump(exclude_none=True))
     if len(out) > MAX_ATTRIBUTES:
-        raise Invalid(f"{kind.code}S_TOO_MANY", f"Choose at most 20 {kind.plural}.")
+        raise Invalid(f"{kind.plural_code}_TOO_MANY", f"Choose at most 20 {kind.plural}.")
     return out

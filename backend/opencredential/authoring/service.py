@@ -107,6 +107,7 @@ CONTENT_FIELDS = (
     "skills",
     "graduate_attributes",
     "hallmarks",
+    "award_categories",
     "asset_id",
     "award_policy",
 )
@@ -145,6 +146,11 @@ class DraftFields(BaseModel):
         default=None,
         max_length=20,
         description="Keys from the institution's hallmark list",
+    )
+    award_categories: list[str] | None = Field(
+        default=None,
+        max_length=20,
+        description="Keys from the institution's Liverpool Advantage Award category list",
     )
     asset_id: uuid.UUID | None = None
     award_policy: str | None = Field(
@@ -227,6 +233,14 @@ def _apply(db: Session, version: AchievementVersion, fields: DraftFields) -> Non
             value = attributes.snapshot(
                 db, version.institution_id, value or [], version.hallmarks, attributes.HALLMARKS
             )
+        if key == "award_categories":
+            value = attributes.snapshot(
+                db,
+                version.institution_id,
+                value or [],
+                version.award_categories,
+                attributes.AWARD_CATEGORIES,
+            )
         if key == "achievement_type":
             value = value or "Badge"
         if key == "demonstration_kind":
@@ -287,6 +301,7 @@ def create(
         skills=[],
         graduate_attributes=[],
         hallmarks=[],
+        award_categories=[],
     )
     _apply(db, version, fields)
     db.add(version)
@@ -662,9 +677,10 @@ def _content_hash(db: Session, version: AchievementVersion) -> str:
     # the hash they were reviewed with.
     if not content["graduate_attributes"]:
         del content["graduate_attributes"]
-    # Likewise for hallmarks (0018).
-    if not content["hallmarks"]:
-        del content["hallmarks"]
+    # Likewise for hallmarks (0018) and award categories (0019).
+    for later in ("hallmarks", "award_categories"):
+        if not content[later]:
+            del content[later]
     content["rules"] = rules_store.strip_ids(rules) if rules else None
     blob = json.dumps(content, sort_keys=True, default=str, separators=(",", ":"))
     return hashlib.sha256(blob.encode()).hexdigest()

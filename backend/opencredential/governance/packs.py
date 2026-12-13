@@ -18,7 +18,12 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from opencredential.authoring.attributes import GRADUATE_ATTRIBUTES, HALLMARKS, GraduateAttribute
+from opencredential.authoring.attributes import (
+    AWARD_CATEGORIES,
+    GRADUATE_ATTRIBUTES,
+    HALLMARKS,
+    GraduateAttribute,
+)
 from opencredential.authz import policy as authz
 from opencredential.db.models import BadgeTemplate
 from opencredential.errors import NotFound
@@ -46,6 +51,7 @@ class Pack(BaseModel):
     pack: PackInfo
     attributes: list[GraduateAttribute] = []
     hallmarks: list[GraduateAttribute] = []
+    award_categories: list[GraduateAttribute] = []
     templates: list[PackTemplate] = []
 
 
@@ -71,6 +77,7 @@ def listing() -> list[dict[str, Any]]:
             **p.pack.model_dump(),
             "attributes": [a.name for a in p.attributes],
             "hallmarks": [h.name for h in p.hallmarks],
+            "award_categories": [c.name for c in p.award_categories],
             "templates": [t.name for t in p.templates],
         }
         for p in load_all().values()
@@ -84,9 +91,10 @@ def install(
     *,
     org_unit_id: uuid.UUID | None = None,
     request_id: str | None = None,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[BadgeTemplate]]:
-    """Add the pack's missing attributes and hallmarks (institution admins only, as the lists
-    are institution-wide) and its missing templates. Returns what was added."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[BadgeTemplate]]:
+    """Add the pack's missing attributes, hallmarks and award categories (institution admins
+    only, as the lists are institution-wide) and its missing templates. Returns what was
+    added."""
     pack = get(key)
     authz.require_inst_admin(actor)
     added_attributes = attributes.add_missing(
@@ -95,6 +103,9 @@ def install(
     added_hallmarks = attributes.add_missing(
         db, actor, pack.hallmarks, request_id=request_id, kind=HALLMARKS
     )
+    added_categories = attributes.add_missing(
+        db, actor, pack.award_categories, request_id=request_id, kind=AWARD_CATEGORIES
+    )
     added_templates = templates.install(
         db,
         actor,
@@ -102,4 +113,4 @@ def install(
         org_unit_id=org_unit_id,
         request_id=request_id,
     )
-    return added_attributes, added_hallmarks, added_templates
+    return added_attributes, added_hallmarks, added_categories, added_templates

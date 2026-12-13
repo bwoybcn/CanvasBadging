@@ -31,6 +31,7 @@ function form(fields: Record<string, unknown> = {}) {
       skills: [],
       graduate_attributes: [],
       hallmarks: [],
+      award_categories: [],
       asset_id: null,
       award_policy: "",
       ...fields,

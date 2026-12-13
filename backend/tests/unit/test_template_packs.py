@@ -11,7 +11,7 @@ from opencredential.governance import packs
 
 def _texts(pack: packs.Pack) -> list[str]:
     out = [pack.pack.description]
-    for a in [*pack.attributes, *pack.hallmarks]:
+    for a in [*pack.attributes, *pack.hallmarks, *pack.award_categories]:
         out += [a.name, a.description or ""]
     for t in pack.templates:
         d = t.defaults
@@ -38,6 +38,8 @@ def test_every_pack_loads_and_its_templates_use_its_own_attributes() -> None:
         for t in pack.templates:
             assert set(t.defaults.graduate_attributes or []) <= keys, t.name
             assert set(t.defaults.hallmarks or []) <= hallmarks, t.name
+            categories = {c.key for c in pack.award_categories}
+            assert set(t.defaults.award_categories or []) <= categories, t.name
             # Something real is demonstrated and evidenced (no badges for logging in).
             assert t.defaults.evidence_description, t.name
             assert t.defaults.criteria_narrative, t.name
@@ -67,4 +69,7 @@ def test_the_liverpool_pack_has_the_six_starter_templates() -> None:
         "Active learning",
         "Authentic assessment",
     ]
+    # The Careers team's own names for the Liverpool Advantage Award categories.
+    assert len(pack.award_categories) == 14
+    assert {c.name for c in pack.award_categories} >= {"Community", "Leadership", "Researcher"}
     assert len(pack.templates) == 6

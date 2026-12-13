@@ -53,7 +53,7 @@ export function toAttributesIn(rows: Row[]): GraduateAttributeIn[] {
 /** How one of the institution's lists is fetched, saved and named on screen. */
 interface ListKind {
   path: string;
-  bodyKey: "attributes" | "hallmarks";
+  bodyKey: "attributes" | "hallmarks" | "award_categories";
   queryKey: string;
   singular: string; // "attribute"
   plural: string; // "graduate attributes"
@@ -73,6 +73,14 @@ const HALLMARKS: ListKind = {
   queryKey: "hallmarks",
   singular: "hallmark",
   plural: "Liverpool Hallmarks",
+};
+
+const AWARD_CATEGORIES: ListKind = {
+  path: "/api/v1/admin/award-categories",
+  bodyKey: "award_categories",
+  queryKey: "award-categories",
+  singular: "category",
+  plural: "Liverpool Advantage Award categories",
 };
 
 function useList(kind: ListKind) {
@@ -99,6 +107,26 @@ export function Hallmarks() {
       {q.isPending && <Loading what="hallmarks" />}
       {q.isError && <ErrorAlert error={q.error} />}
       {q.data && <Editor key={q.data.map((a) => a.key).join()} initial={q.data} kind={HALLMARKS} />}
+    </AdminPage>
+  );
+}
+
+export function AwardCategories() {
+  const q = useList(AWARD_CATEGORIES);
+  return (
+    <AdminPage title="Liverpool Advantage Award categories" instOnly>
+      <Text as="p">
+        The categories of the Liverpool Advantage Award, run by Careers and Employability, such as Community or
+        Leadership. Authors tick the categories a badge counts towards, every badge awarded from it names them, and
+        students can group their badges by them. Changing this list never changes a badge that is already published.
+      </Text>
+      <Text as="p">
+        To add all 14 categories with draft descriptions, install the University of Liverpool pack on{" "}
+        <AppLink to="/admin/templates">Badge templates</AppLink>.
+      </Text>
+      {q.isPending && <Loading what="award categories" />}
+      {q.isError && <ErrorAlert error={q.error} />}
+      {q.data && <Editor key={q.data.map((a) => a.key).join()} initial={q.data} kind={AWARD_CATEGORIES} />}
     </AdminPage>
   );
 }
@@ -194,7 +222,7 @@ function Editor({ initial, kind }: { initial: GraduateAttribute[]; kind: ListKin
         interaction={rows.length >= MAX ? "disabled" : "enabled"}
         onClick={() => setRows([...rows, { key: null, name: "", description: "", framework: "", url: "" }])}
       >
-        Add {kind.singular === "attribute" ? "an attribute" : "a hallmark"}
+        Add {kind.singular === "attribute" ? "an attribute" : `a ${kind.singular}`}
       </Button>
       {save.isError && <ErrorAlert error={save.error} />}
       {save.isSuccess && (

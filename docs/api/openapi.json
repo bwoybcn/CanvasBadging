@@ -316,6 +316,23 @@
         "title": "AuthoriseIn",
         "type": "object"
       },
+      "AwardCategoriesIn": {
+        "properties": {
+          "award_categories": {
+            "items": {
+              "$ref": "#/components/schemas/AttributeIn"
+            },
+            "maxItems": 20,
+            "title": "Award Categories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "award_categories"
+        ],
+        "title": "AwardCategoriesIn",
+        "type": "object"
+      },
       "AwardPolicyIn": {
         "properties": {
           "approver_roles": {
@@ -1134,6 +1151,23 @@
             "title": "Attribute Names",
             "type": "array"
           },
+          "award_categories": {
+            "default": [],
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Award Categories",
+            "type": "array"
+          },
+          "award_category_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Award Category Names",
+            "type": "array"
+          },
           "course": {
             "anyOf": [
               {
@@ -1316,6 +1350,14 @@
               "type": "string"
             },
             "title": "Attribute Names",
+            "type": "array"
+          },
+          "award_category_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Award Category Names",
             "type": "array"
           },
           "course": {
@@ -1750,6 +1792,14 @@
             "title": "Attribute Names",
             "type": "array"
           },
+          "award_category_names": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Award Category Names",
+            "type": "array"
+          },
           "award_policy": {
             "title": "Award Policy",
             "type": "string"
@@ -1985,6 +2035,22 @@
               }
             ],
             "title": "Asset Id"
+          },
+          "award_categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Keys from the institution's Liverpool Advantage Award category list",
+            "title": "Award Categories"
           },
           "award_policy": {
             "anyOf": [
@@ -4432,6 +4498,22 @@
             ],
             "title": "Asset Id"
           },
+          "award_categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Keys from the institution's Liverpool Advantage Award category list",
+            "title": "Award Categories"
+          },
           "award_policy": {
             "anyOf": [
               {
@@ -4863,6 +4945,14 @@
               }
             ],
             "title": "Asset Id"
+          },
+          "award_categories": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/GraduateAttribute"
+            },
+            "title": "Award Categories",
+            "type": "array"
           },
           "award_policy": {
             "anyOf": [
@@ -6685,6 +6775,77 @@
           }
         },
         "summary": "Audit Categories",
+        "tags": [
+          "institutional administration"
+        ]
+      }
+    },
+    "/api/v1/admin/award-categories": {
+      "get": {
+        "operationId": "list_award_categories_api_v1_admin_award_categories_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Award Categories Api V1 Admin Award Categories Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Award Categories",
+        "tags": [
+          "institutional administration"
+        ]
+      },
+      "put": {
+        "description": "Save the institution's whole Liverpool Advantage Award category list, in order, by the\nsame rules as graduate attributes.",
+        "operationId": "save_award_categories_api_v1_admin_award_categories_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AwardCategoriesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Save Award Categories Api V1 Admin Award Categories Put",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Award Categories",
         "tags": [
           "institutional administration"
         ]
@@ -8715,7 +8876,7 @@
     },
     "/api/v1/admin/template-packs/{pack_key}/install": {
       "post": {
-        "description": "Add a pack's graduate attributes, hallmarks and templates that are not there yet.",
+        "description": "Add a pack's graduate attributes, hallmarks, award categories and templates that are not\nthere yet.",
         "operationId": "install_template_pack_api_v1_admin_template_packs__pack_key__install_post",
         "parameters": [
           {

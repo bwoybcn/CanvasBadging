@@ -102,7 +102,13 @@ describe("student collection", () => {
       "GET /api/v1/learners/me": STUDENT_ME,
       "GET /api/v1/learners/me/credentials": [
         summary({ attribute_names: ["Confidence", "Digital Fluency"], hallmark_names: ["Active learning"] }),
-        summary({ id: "cr-2", name: "Library Volunteer", course: { id: "c-9", title: "Library" }, attribute_names: ["Confidence"] }),
+        summary({
+          id: "cr-2",
+          name: "Library Volunteer",
+          course: { id: "c-9", title: "Library" },
+          attribute_names: ["Confidence"],
+          award_category_names: ["Community"],
+        }),
       ],
     });
     renderAt("/me/credentials");
@@ -118,6 +124,10 @@ describe("student collection", () => {
     expect(screen.getByRole("region", { name: "Active learning" })).toBeInTheDocument();
     const none = screen.getByRole("region", { name: "No Liverpool Hallmark" });
     expect(within(none).getByRole("heading", { level: 3 })).toHaveTextContent("Library Volunteer");
+    await userEvent.click(screen.getByRole("radio", { name: "Liverpool Advantage Award category" }));
+    const community = screen.getByRole("region", { name: "Community" });
+    expect(within(community).getByRole("heading", { level: 3 })).toHaveTextContent("Library Volunteer");
+    expect(screen.getByRole("region", { name: "No Liverpool Advantage Award category" })).toBeInTheDocument();
   });
 
   it("offers no grouping when no badge has an attribute or hallmark", async () => {
