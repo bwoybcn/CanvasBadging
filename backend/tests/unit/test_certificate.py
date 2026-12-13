@@ -73,7 +73,8 @@ def test_certificate_is_one_landscape_a4_page_with_the_facts() -> None:
         "Does not expire",
         "urn:uuid:3f0c2d3e-7a54-4b5e-9a1e-2f6b8f1c9d10",
         "Scan to check this badge",
-        "Liverpool Advantage Badging",
+        "LIVERPOOL ADVANTAGE BADGING",  # the wordmark, set in capitals
+        "BADGE CERTIFICATE",
         PUBLIC,
         "Produced on 15 November 2026",
         "This certificate is a copy for printing",
@@ -191,3 +192,32 @@ def test_a_long_line_of_chinese_breaks_between_characters() -> None:
     assert len(lines) > 1
     assert all(cert._width(line, cert.BOLD, 20) <= 300 for line in lines)
     assert "".join(lines) == "研究データ管理" * 20
+
+
+def test_certificate_lists_what_the_badge_is_linked_to() -> None:
+    links = (
+        ("Graduate attributes", ("Confidence", "Digital Fluency")),
+        ("Liverpool Hallmarks", ("Active learning",)),
+        ("Liverpool Advantage Award categories", ()),
+    )
+    text = _text(cert.render(_certificate(links=links)))
+    assert "Graduate attributes" in text
+    assert "Confidence · Digital Fluency" in text
+    assert "Liverpool Hallmarks Active learning" in text
+    # A heading with nothing under it is left out.
+    assert "Award categories" not in text
+
+
+def test_name_is_set_in_the_serif_and_falls_back_for_other_scripts() -> None:
+    pdf = cert.render(_certificate(recipient_name="Ελένη Иванова 王伟"))
+    reader = PdfReader(io.BytesIO(pdf))
+    fonts = reader.pages[0]["/Resources"]["/Font"]
+    names = " ".join(str(f.get_object()["/BaseFont"]) for f in fonts.values())
+    assert "SourceSerif4" in names and "DroidSans" in names
+    assert "Ελένη Иванова 王伟" in _text(pdf)
+
+
+def test_certificate_without_artwork_draws_a_seal_and_stays_one_page() -> None:
+    for image in (None, b"not an image"):
+        pdf = cert.render(_certificate(image_png=image, links=()))
+        assert len(PdfReader(io.BytesIO(pdf)).pages) == 1
