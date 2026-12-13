@@ -102,6 +102,8 @@ def _badge_with_artwork(t: Tenant) -> uuid.UUID:
             achievement_type="Badge",
             demonstration_kind="completing",
             asset_id=asset.id,
+            graduate_attributes=[{"key": "confidence", "name": "Confidence"}],
+            hallmarks=[{"key": "active-learning", "name": "Active learning"}],
             published_at=datetime.now(UTC),
             published_by=t.admin_id,
         )
@@ -157,6 +159,9 @@ def test_holder_downloads_a_certificate_with_and_without_name_and_link(
     assert "Research Data Management" in text
     assert "Planning, storing and sharing research data responsibly." in text
     assert "Ask the holder for the credential file" in text and "/verify" in text
+    # What the badge is linked to, under the same headings as the badge's page.
+    assert "Graduate attributes Confidence" in text
+    assert "Liverpool Hallmarks Active learning" in text
     assert "Scan to check" not in text and links == set()
     # The artwork was drawn into the page.
     assert len(list(PdfReader(io.BytesIO(r.content)).pages[0].images)) == 1

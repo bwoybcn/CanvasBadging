@@ -362,6 +362,14 @@ def certificate(
             "The certificate cannot print some of the characters in this badge's name or "
             "description yet. The public link and the credential file work as usual.",
         )
+    links = []
+    for heading, field in CERTIFICATE_LINKS:
+        printed_names = [
+            certificates.tidy(str(item.get("name", ""))) for item in getattr(version, field) or []
+        ]
+        kept = tuple(n for n in printed_names if n and certificates.printable(n))
+        if kept:
+            links.append((heading, kept))
     grant = svc.active_grant(db, cred.id)
     base = base_url(institution, settings)
     pdf = certificates.render(
@@ -376,9 +384,19 @@ def certificate(
             check_url=f"{base}/verify",
             image_png=_badge_png(db, version),
             produced_on=datetime.now(UTC).date(),
+            links=tuple(links),
         )
     )
     return _attachment(pdf, "application/pdf", f"{_file_stem(version)}-certificate.pdf")
+
+
+#: What a certificate lists under the badge, with the same headings as the badge's page. A name
+#: that cannot be printed is left out rather than stopping the certificate.
+CERTIFICATE_LINKS = (
+    ("Graduate attributes", "graduate_attributes"),
+    ("Liverpool Hallmarks", "hallmarks"),
+    ("Liverpool Advantage Award categories", "award_categories"),
+)
 
 
 class ShareIn(BaseModel):
